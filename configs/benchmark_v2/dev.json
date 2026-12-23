@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "split": "dev",
+  "generator_commit": "0031e3c67cccbe0f2ea9e528dad6292839a65721",
+  "rooms": [
+    {
+      "room_id": "dev-00",
+      "seed": 71001
+    },
+    {
+      "room_id": "dev-01",
+      "seed": 71002
+    },
+    {
+      "room_id": "dev-02",
+      "seed": 71003
+    },
+    {
+      "room_id": "dev-03",
+      "seed": 71004
+    },
+    {
+      "room_id": "dev-04",
+      "seed": 71005
+    },
+    {
+      "room_id": "dev-05",
+      "seed": 71006
+    },
+    {
+      "room_id": "dev-06",
+      "seed": 71007
+    },
+    {
+      "room_id": "dev-07",
+      "seed": 71008
+    },
+    {
+      "room_id": "dev-08",
+      "seed": 71009
+    },
+    {
+      "room_id": "dev-09",
+      "seed": 71010
+    },
+    {
+      "room_id": "dev-10",
+      "seed": 71011
+    },
+    {
+      "room_id": "dev-11",
+      "seed": 71012
+    },
+    {
+      "room_id": "dev-12",
+      "seed": 71013
+    },
+    {
+      "room_id": "dev-13",
+      "seed": 71014
+    },
+    {
+      "room_id": "dev-14",
+      "seed": 71015
+    },
+    {
+      "room_id": "dev-15",
+      "seed": 71016
+    },
+    {
+      "room_id": "dev-16",
+      "seed": 71017
+    },
+    {
+      "room_id": "dev-17",
+      "seed": 71018
+    },
+    {
+      "room_id": "dev-18",
+      "seed": 71019
+    },
+    {
+      "room_id": "dev-19",
+      "seed": 71020
+    },
+    {
+      "room_id": "dev-20",
+      "seed": 71021
+    },
+    {
+      "room_id": "dev-21",
+      "seed": 71022
+    },
+    {
+      "room_id": "dev-22",
+      "seed": 71023
+    },
+    {
+      "room_id": "dev-23",
+      "seed": 71024
+    },
+    {
+      "room_id": "dev-24",
+      "seed": 71025
+    },
+    {
+      "room_id": "dev-25",
+      "seed": 71026
+    },
+    {
+      "room_id": "dev-26",
+      "seed": 71027
+    },
+    {
+      "room_id": "dev-27",
+      "seed": 71028
+    },
+    {
+      "room_id": "dev-28",
+      "seed": 71029
+    },
+    {
+      "room_id": "dev-29",
+      "seed": 71030
+    },
+    {
+      "room_id": "dev-30",
+      "seed": 71031
+    },
+    {
+      "room_id": "dev-31",
+      "seed": 71032
+    }
+  ]
+}

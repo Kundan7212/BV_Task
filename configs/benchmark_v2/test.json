@@ -1,0 +1,135 @@
+{
+  "version": 2,
+  "split": "test",
+  "generator_commit": "0031e3c67cccbe0f2ea9e528dad6292839a65721",
+  "rooms": [
+    {
+      "room_id": "test-00",
+      "seed": 93201
+    },
+    {
+      "room_id": "test-01",
+      "seed": 93202
+    },
+    {
+      "room_id": "test-02",
+      "seed": 93203
+    },
+    {
+      "room_id": "test-03",
+      "seed": 93204
+    },
+    {
+      "room_id": "test-04",
+      "seed": 93205
+    },
+    {
+      "room_id": "test-05",
+      "seed": 93206
+    },
+    {
+      "room_id": "test-06",
+      "seed": 93207
+    },
+    {
+      "room_id": "test-07",
+      "seed": 93208
+    },
+    {
+      "room_id": "test-08",
+      "seed": 93209
+    },
+    {
+      "room_id": "test-09",
+      "seed": 93210
+    },
+    {
+      "room_id": "test-10",
+      "seed": 93211
+    },
+    {
+      "room_id": "test-11",
+      "seed": 93212
+    },
+    {
+      "room_id": "test-12",
+      "seed": 93213
+    },
+    {
+      "room_id": "test-13",
+      "seed": 93214
+    },
+    {
+      "room_id": "test-14",
+      "seed": 93215
+    },
+    {
+      "room_id": "test-15",
+      "seed": 93216
+    },
+    {
+      "room_id": "test-16",
+      "seed": 93217
+    },
+    {
+      "room_id": "test-17",
+      "seed": 93218
+    },
+    {
+      "room_id": "test-18",
+      "seed": 93219
+    },
+    {
+      "room_id": "test-19",
+      "seed": 93220
+    },
+    {
+      "room_id": "test-20",
+      "seed": 93221
+    },
+    {
+      "room_id": "test-21",
+      "seed": 93222
+    },
+    {
+      "room_id": "test-22",
+      "seed": 93223
+    },
+    {
+      "room_id": "test-23",
+      "seed": 93224
+    },
+    {
+      "room_id": "test-24",
+      "seed": 93225
+    },
+    {
+      "room_id": "test-25",
+      "seed": 93226
+    },
+    {
+      "room_id": "test-26",
+      "seed": 93227
+    },
+    {
+      "room_id": "test-27",
+      "seed": 93228
+    },
+    {
+      "room_id": "test-28",
+      "seed": 93229
+    },
+    {
+      "room_id": "test-29",
+      "seed": 93230
+    },
+    {
+      "room_id": "test-30",
+      "seed": 93231
+    },
+    {
+      "room_id": "test-31",
+      "seed": 93232
+    }
+  ]
+}
