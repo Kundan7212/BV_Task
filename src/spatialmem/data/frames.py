@@ -36,20 +36,31 @@ class Detection(Record):
         return self
 
 
-class Frame(Record):
-    """Aligned RGB and depth with an OpenCV camera-to-room pose."""
-
-    # Preserve NaN depth when serializing a frame for deterministic replay.
-    model_config = ConfigDict(ser_json_inf_nan="constants")
+class FrameInfo(Record):
+    """Observation metadata available without opening any image payload."""
 
     frame_id: Identifier
     visit_id: Identifier
     timestamp: int
-    rgb: tuple[tuple[RGBPixel, ...], ...]
-    depth: tuple[tuple[float, ...], ...]
     intrinsics: Intrinsics
     camera_to_world: Pose
     boxes: tuple[Detection, ...]
+
+    @model_validator(mode="after")
+    def check_geometry(self) -> Self:
+        if self.camera_to_world[-1] != (0.0, 0.0, 0.0, 1.0):
+            raise ValueError("camera_to_world must be a homogeneous transform")
+        if len({box.det_id for box in self.boxes}) != len(self.boxes):
+            raise ValueError("detection IDs must be unique within a frame")
+        return self
+
+
+class Frame(FrameInfo):
+    """Legacy in-memory RGB-D records used by v1 fixtures."""
+
+    model_config = ConfigDict(ser_json_inf_nan="constants")
+    rgb: tuple[tuple[RGBPixel, ...], ...]
+    depth: tuple[tuple[float, ...], ...]
 
     @model_validator(mode="after")
     def check_observations(self) -> Self:
@@ -64,8 +75,4 @@ class Frame(Record):
             for value in row
         ):
             raise ValueError("depth must be nonnegative metres or NaN")
-        if self.camera_to_world[-1] != (0.0, 0.0, 0.0, 1.0):
-            raise ValueError("camera_to_world must be a homogeneous transform")
-        if len({box.det_id for box in self.boxes}) != len(self.boxes):
-            raise ValueError("detection IDs must be unique within a frame")
         return self

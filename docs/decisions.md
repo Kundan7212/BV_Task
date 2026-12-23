@@ -46,3 +46,50 @@
   look-alikes, hidden tags after an unobserved gap leave identity-dependent
   answers unknown. Once tags can be linked across visits, labels resolve from
   the rendered scene and the query cutoff.
+
+## Benchmark v2
+
+- **Store.** Public JSONL holds frame metadata and queries. Per-frame NPZ files
+  hold aligned uint8 RGB and float32 camera-axis depth in metres. The store
+  checks query time and references before opening payloads. It uses
+  `allow_pickle=False` and caches at most eight immutable byte buffers.
+  Reads create independent read-only array views. Determinism checks hash array
+  contents. The legacy tuple store is retained for v1 dev regression fixtures.
+- **Trial design.** Each of the 32 rooms per split has four paired look-alike
+  trials, with one short and one long trial per pair. Two pairs swap and two are
+  no-swap controls. Order, auxiliary events, layout, textures, and camera path
+  parameters come from room and trial seeds. Short gaps are 1–3 s and long
+  gaps are 30–90 s. The gap is measured separately for both bins from their
+  last visible RGB-D sighting to their next sighting. Both gap groups have the
+  same swap rate by construction. Pair membership and outcomes are private.
+- **Oracle.** A usable sighting has at least 12 valid RGB-D surface pixels.
+  A distinctive mark counts at 12 or more visible pixels on its face. The
+  oracle receives only visible regions, their observable appearance class,
+  room-space points, marks, and associated detection references. It uses
+  frames through the query cutoff. Within a camera path, continuity alone
+  supports identity when adjacent sightings are at most 150 ms apart and
+  each is the other's unique appearance-compatible candidate within 0.55 m
+  of their rendered surface centroids. An ambiguous or missing link breaks
+  the chain. Across such a break, corresponding visible marks can restore
+  identity. Gap duration alone reveals no identity. These are annotation rules
+  for this synthetic benchmark. They are independent of future matching code
+  and its thresholds.
+- **Current position.** For `left_right`, use the most recent frame through
+  query time, at most 150 ms old. Both reference objects must be identifiable
+  in that same frame and have non-overlapping x extents from valid depth.
+  Physical truth uses their room x coordinates at query time. Missing objects
+  and exact ties have null truth and are unanswerable. For `last_seen`, a
+  visible RGB-D sighting can count even if the detector missed it. Abstain if
+  a more recent plausible sighting cannot be tied to the reference object.
+- **Scoring.** Private labels store `true_answer` and `answerable` separately.
+  Accuracy compares every answered prediction with physical truth, including
+  guesses on unanswerable queries. Coverage is the fraction answered.
+  Correct abstention is counted among unanswerable queries. Last-seen scoring
+  takes the eventual frozen position tolerance explicitly and checks the
+  timestamp. Swap rates will compare accepted paired trials at equal coverage,
+  with uncertainty estimated by resampling rooms to keep their trials together.
+- **Release.** V1 test is retired. V2 manifests reference the earlier generator
+  commit. The v2 test manifest stays sealed until a recorded freeze ties that
+  generator commit to a dev selection commit, confidence threshold, and
+  position tolerance. Only public dev query records and split metadata go into
+  Git. Frame arrays and private labels stay outside the checkout history.

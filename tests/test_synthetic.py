@@ -232,18 +232,7 @@ def test_system_loader_opens_only_public_files(
             Frame.model_validate_json(line)
 
 
-def test_split_configs_change_layout_and_object_appearances() -> None:
-    dev = read_config(CONFIGS / "dev.json")
-    test = read_config(CONFIGS / "test.json")
-    assert dev.room_id != test.room_id and dev.seed != test.seed
-    assert dev.size != test.size and dev.rack != test.rack
-    assert (dev.left, dev.right, dev.removed, dev.added) != (
-        test.left,
-        test.right,
-        test.removed,
-        test.added,
-    )
-    assert dev.bin_size != test.bin_size
-    assert set((*dev.tags, dev.pair, dev.removed_color, dev.added_color)).isdisjoint(
-        (*test.tags, test.pair, test.removed_color, test.added_color)
-    )
+def test_v1_test_is_retired(tmp_path: Path) -> None:
+    assert not (CONFIGS / "test.json").exists()
+    with pytest.raises(ValueError, match="test split is retired"):
+        generate(CONFIGS, tmp_path / "retired", ("test",))

@@ -10,7 +10,7 @@ from spatialmem.data.synthetic.benchmark import examples
 from spatialmem.data.synthetic.room import make_observations, read_config
 from spatialmem.query.records import LastSeen
 
-SPLITS = ("dev", "test")
+SPLITS = ("dev",)
 
 
 def _write_lines(path: Path, lines: Iterable[str]) -> None:
@@ -72,7 +72,7 @@ def generate(config_dir: Path, output: Path, splits: tuple[str, ...] = SPLITS) -
     if output.exists():
         raise FileExistsError(f"Output already exists: {output}")
     if not splits or not set(splits) <= set(SPLITS) or len(set(splits)) != len(splits):
-        raise ValueError("Select dev, test, or both, without duplicates")
+        raise ValueError("Only legacy dev is available. The v1 test split is retired.")
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix=".synthetic-", dir=output.parent) as temporary:
         staged = Path(temporary) / "dataset"
@@ -89,11 +89,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config-dir", type=Path, default=Path("configs/synthetic"))
     parser.add_argument("--output", type=Path, default=Path("datasets/synthetic"))
-    parser.add_argument("--split", choices=(*SPLITS, "both"), default="both")
+    parser.add_argument("--split", choices=SPLITS, default="dev")
     args = parser.parse_args()
-    generate(
-        args.config_dir, args.output, SPLITS if args.split == "both" else (args.split,)
-    )
+    generate(args.config_dir, args.output, SPLITS)
     print(f"Generated {args.split} RGB-D data at {args.output}")
 
 

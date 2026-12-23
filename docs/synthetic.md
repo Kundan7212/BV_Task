@@ -1,6 +1,10 @@
 # Synthetic RGB-D rooms
 
-Generate both splits with the pinned Python 3.11 environment.
+Benchmark v2 supersedes the v1 dataset below. Use the
+[benchmark v2 guide](benchmark-v2.md) for generation. The v1 test split is
+retired. The old generator accepts dev only for regression fixtures.
+
+Generate the legacy dev fixture with the pinned Python 3.11 environment.
 
 ```sh
 uv run --locked python -m spatialmem.data.synthetic.generate
@@ -10,8 +14,7 @@ The default destination is `datasets/synthetic`. Use `--split dev` to create
 dev data for inspection and `--output` to choose a fresh destination. The
 generator publishes the dataset directory after generation completes and
 refuses to overwrite an existing destination. Room settings and detector seeds
-are in `configs/synthetic/dev.json` and `configs/synthetic/test.json`. Use dev
-for debugging and calibration. Keep test observations for final evaluation.
+are in `configs/synthetic/dev.json`.
 
 | Files | Contents | Reader |
 | --- | --- | --- |
