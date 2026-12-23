@@ -1,0 +1,587 @@
+{
+  "layouts": [
+    "v3dev-25",
+    "v3dev-20",
+    "v3dev-29",
+    "v3dev-31",
+    "v3dev-10",
+    "v3dev-13",
+    "v3dev-08",
+    "v3dev-11",
+    "v3dev-00",
+    "v3dev-23",
+    "v3dev-30",
+    "v3dev-22",
+    "v3dev-07",
+    "v3dev-01",
+    "v3dev-18",
+    "v3dev-02"
+  ],
+  "prediction_s": {
+    "memory": 19.108,
+    "greedy": 13.395,
+    "latest-view": 1.7,
+    "last-sighting": 7.605
+  },
+  "cpu_peak_rss_mib": 114.49,
+  "peak_gpu_memory_mib": 0,
+  "position_tolerance_m": 0.33,
+  "results": {
+    "memory": {
+      "all": {
+        "queries": 5120,
+        "accuracy": {
+          "value": 0.8608870967741935,
+          "ci95": [
+            0.8463244555386358,
+            0.8750856707367791
+          ]
+        },
+        "coverage": {
+          "value": 0.58125,
+          "ci95": [
+            0.5712841796875,
+            0.5914111328125
+          ]
+        },
+        "correct_abstentions": 1164,
+        "unanswerable": 1819,
+        "abstention_on_unanswerable": {
+          "value": 0.639912039582188,
+          "ci95": [
+            0.6221472723075739,
+            0.6594455801434974
+          ]
+        },
+        "at_80": null
+      },
+      "same_object": {
+        "queries": 1024,
+        "accuracy": {
+          "value": 0.7301587301587301,
+          "ci95": [
+            0.7100667282650355,
+            0.7531846808826393
+          ]
+        },
+        "coverage": {
+          "value": 0.7998046875,
+          "ci95": [
+            0.7666015625,
+            0.8369384765625
+          ]
+        },
+        "correct_abstentions": 67,
+        "unanswerable": 292,
+        "abstention_on_unanswerable": {
+          "value": 0.22945205479452055,
+          "ci95": [
+            0.19130361832506565,
+            0.2689819936448158
+          ]
+        },
+        "at_80": null
+      },
+      "left_right": {
+        "queries": 3072,
+        "accuracy": {
+          "value": 0.9709724238026125,
+          "ci95": [
+            0.9565830868936009,
+            0.9825847145236599
+          ]
+        },
+        "coverage": {
+          "value": 0.4485677083333333,
+          "ci95": [
+            0.4348958333333333,
+            0.46225585937499997
+          ]
+        },
+        "correct_abstentions": 988,
+        "unanswerable": 1242,
+        "abstention_on_unanswerable": {
+          "value": 0.7954911433172303,
+          "ci95": [
+            0.76710047140227,
+            0.8228699072292762
+          ]
+        },
+        "at_80": null
+      },
+      "last_seen": {
+        "queries": 1024,
+        "accuracy": {
+          "value": 0.803594351732991,
+          "ci95": [
+            0.7797168335419273,
+            0.8282320148774326
+          ]
+        },
+        "coverage": {
+          "value": 0.7607421875,
+          "ci95": [
+            0.7265380859375,
+            0.796875
+          ]
+        },
+        "correct_abstentions": 109,
+        "unanswerable": 285,
+        "abstention_on_unanswerable": {
+          "value": 0.3824561403508772,
+          "ci95": [
+            0.3043440255396777,
+            0.4533356143159634
+          ]
+        },
+        "at_80": null
+      }
+    },
+    "greedy": {
+      "all": {
+        "queries": 5120,
+        "accuracy": {
+          "value": 0.8603042876901799,
+          "ci95": [
+            0.8511614217612575,
+            0.868311462480096
+          ]
+        },
+        "coverage": {
+          "value": 0.847265625,
+          "ci95": [
+            0.832421875,
+            0.859775390625
+          ]
+        },
+        "correct_abstentions": 496,
+        "unanswerable": 1819,
+        "abstention_on_unanswerable": {
+          "value": 0.2726772952171523,
+          "ci95": [
+            0.24586413653442638,
+            0.30132458094403813
+          ]
+        },
+        "at_80": {
+          "min_confidence": 1.0,
+          "answered": 4338,
+          "coverage": {
+            "value": 0.847265625,
+            "ci95": [
+              0.832421875,
+              0.859775390625
+            ]
+          },
+          "risk": {
+            "value": 0.1396957123098202,
+            "ci95": [
+              0.13168853751990392,
+              0.1488385782387425
+            ]
+          }
+        }
+      },
+      "same_object": {
+        "queries": 1024,
+        "accuracy": {
+          "value": 0.82421875,
+          "ci95": [
+            0.806640625,
+            0.8388671875
+          ]
+        },
+        "coverage": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "correct_abstentions": 0,
+        "unanswerable": 292,
+        "abstention_on_unanswerable": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "at_80": {
+          "min_confidence": 1.0,
+          "answered": 1024,
+          "coverage": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "risk": {
+            "value": 0.17578125,
+            "ci95": [
+              0.1611328125,
+              0.193359375
+            ]
+          }
+        }
+      },
+      "left_right": {
+        "queries": 3072,
+        "accuracy": {
+          "value": 0.9283842794759826,
+          "ci95": [
+            0.9190576888448726,
+            0.9387768671298307
+          ]
+        },
+        "coverage": {
+          "value": 0.7454427083333334,
+          "ci95": [
+            0.720703125,
+            0.7662923177083333
+          ]
+        },
+        "correct_abstentions": 496,
+        "unanswerable": 1242,
+        "abstention_on_unanswerable": {
+          "value": 0.3993558776167472,
+          "ci95": [
+            0.3650044903457566,
+            0.4355306199408912
+          ]
+        },
+        "at_80": null
+      },
+      "last_seen": {
+        "queries": 1024,
+        "accuracy": {
+          "value": 0.744140625,
+          "ci95": [
+            0.724609375,
+            0.7626953125
+          ]
+        },
+        "coverage": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "correct_abstentions": 0,
+        "unanswerable": 285,
+        "abstention_on_unanswerable": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "at_80": {
+          "min_confidence": 1.0,
+          "answered": 1024,
+          "coverage": {
+            "value": 1.0,
+            "ci95": [
+              1.0,
+              1.0
+            ]
+          },
+          "risk": {
+            "value": 0.255859375,
+            "ci95": [
+              0.2373046875,
+              0.275390625
+            ]
+          }
+        }
+      }
+    },
+    "latest-view": {
+      "all": {
+        "queries": 5120,
+        "accuracy": {
+          "value": 0.9678770949720671,
+          "ci95": [
+            0.9608107330361112,
+            0.9750378812073726
+          ]
+        },
+        "coverage": {
+          "value": 0.2796875,
+          "ci95": [
+            0.2734375,
+            0.2859423828125
+          ]
+        },
+        "correct_abstentions": 1811,
+        "unanswerable": 1819,
+        "abstention_on_unanswerable": {
+          "value": 0.9956019791094007,
+          "ci95": [
+            0.9902022703227343,
+            1.0
+          ]
+        },
+        "at_80": null
+      },
+      "same_object": {
+        "queries": 1024,
+        "accuracy": {
+          "value": null,
+          "ci95": null
+        },
+        "coverage": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "correct_abstentions": 292,
+        "unanswerable": 292,
+        "abstention_on_unanswerable": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "at_80": null
+      },
+      "left_right": {
+        "queries": 3072,
+        "accuracy": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "coverage": {
+          "value": 0.3294270833333333,
+          "ci95": [
+            0.326171875,
+            0.33203125
+          ]
+        },
+        "correct_abstentions": 1234,
+        "unanswerable": 1242,
+        "abstention_on_unanswerable": {
+          "value": 0.9935587761674718,
+          "ci95": [
+            0.9856447846889953,
+            1.0
+          ]
+        },
+        "at_80": null
+      },
+      "last_seen": {
+        "queries": 1024,
+        "accuracy": {
+          "value": 0.8904761904761904,
+          "ci95": [
+            0.8689240663312309,
+            0.9138768093997941
+          ]
+        },
+        "coverage": {
+          "value": 0.41015625,
+          "ci95": [
+            0.3818115234375,
+            0.4375244140625
+          ]
+        },
+        "correct_abstentions": 285,
+        "unanswerable": 285,
+        "abstention_on_unanswerable": {
+          "value": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "at_80": null
+      }
+    },
+    "last-sighting": {
+      "all": {
+        "queries": 5120,
+        "accuracy": {
+          "value": 0.8323499491353001,
+          "ci95": [
+            0.8258457826439579,
+            0.8380896001387805
+          ]
+        },
+        "coverage": {
+          "value": 0.9599609375,
+          "ci95": [
+            0.9537060546875,
+            0.9669921875
+          ]
+        },
+        "correct_abstentions": 113,
+        "unanswerable": 1819,
+        "abstention_on_unanswerable": {
+          "value": 0.06212204507971413,
+          "ci95": [
+            0.04587528535383876,
+            0.08134026510434929
+          ]
+        },
+        "at_80": {
+          "min_confidence": 0.5925082552995078,
+          "answered": 4099,
+          "coverage": {
+            "value": 0.8005859375,
+            "ci95": [
+              0.7746044921875,
+              0.8252001953125
+            ]
+          },
+          "risk": {
+            "value": 0.14369358380092706,
+            "ci95": [
+              0.13487911779325432,
+              0.15254096218225596
+            ]
+          }
+        }
+      },
+      "same_object": {
+        "queries": 1024,
+        "accuracy": {
+          "value": 0.8250244379276638,
+          "ci95": [
+            0.8131069698752805,
+            0.8367546432062561
+          ]
+        },
+        "coverage": {
+          "value": 0.9990234375,
+          "ci95": [
+            0.9970703125,
+            1.0
+          ]
+        },
+        "correct_abstentions": 1,
+        "unanswerable": 292,
+        "abstention_on_unanswerable": {
+          "value": 0.003424657534246575,
+          "ci95": [
+            0.0,
+            0.011676598547749622
+          ]
+        },
+        "at_80": {
+          "min_confidence": 0.65,
+          "answered": 937,
+          "coverage": {
+            "value": 0.9150390625,
+            "ci95": [
+              0.8955078125,
+              0.9345703125
+            ]
+          },
+          "risk": {
+            "value": 0.16862326574172892,
+            "ci95": [
+              0.15694176087855205,
+              0.18066621122412832
+            ]
+          }
+        }
+      },
+      "left_right": {
+        "queries": 3072,
+        "accuracy": {
+          "value": 0.8689895470383275,
+          "ci95": [
+            0.8634446932513569,
+            0.8746479366394444
+          ]
+        },
+        "coverage": {
+          "value": 0.9342447916666666,
+          "ci95": [
+            0.9231770833333334,
+            0.9453125
+          ]
+        },
+        "correct_abstentions": 112,
+        "unanswerable": 1242,
+        "abstention_on_unanswerable": {
+          "value": 0.09017713365539452,
+          "ci95": [
+            0.06676298935679874,
+            0.11775865317756463
+          ]
+        },
+        "at_80": {
+          "min_confidence": 0.3819006280825316,
+          "answered": 2458,
+          "coverage": {
+            "value": 0.8001302083333334,
+            "ci95": [
+              0.7630208333333334,
+              0.835302734375
+            ]
+          },
+          "risk": {
+            "value": 0.11065907241659886,
+            "ci95": [
+              0.10033153969142866,
+              0.11961187361351486
+            ]
+          }
+        }
+      },
+      "last_seen": {
+        "queries": 1024,
+        "accuracy": {
+          "value": 0.7367906066536204,
+          "ci95": [
+            0.7119070222766984,
+            0.7583296880395993
+          ]
+        },
+        "coverage": {
+          "value": 0.998046875,
+          "ci95": [
+            0.9951171875,
+            1.0
+          ]
+        },
+        "correct_abstentions": 0,
+        "unanswerable": 285,
+        "abstention_on_unanswerable": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "at_80": {
+          "min_confidence": 0.6840659340659341,
+          "answered": 820,
+          "coverage": {
+            "value": 0.80078125,
+            "ci95": [
+              0.7734130859375,
+              0.8281494140625
+            ]
+          },
+          "risk": {
+            "value": 0.2121951219512195,
+            "ci95": [
+              0.18531332442377116,
+              0.24134124486406155
+            ]
+          }
+        }
+      }
+    }
+  }
+}

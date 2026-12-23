@@ -7,7 +7,7 @@
 - [x] Baselines, scorer
 - [x] Benchmark v3 generation, position calibration, and dev evaluation
 - [ ] Benchmark v3 metadata leakage margin met
-- [ ] Memory, matching, three queries, abstention
+- [x] Memory, matching, three queries, abstention
 - [ ] Alternative design, threshold selection, freeze
 - [ ] Final test, 4 failures, 2 bonuses
 - [ ] Report PDF, clean-clone check, reviewer access
@@ -179,3 +179,57 @@ and 73.2%, 73.5% and 73.7% for last-sighting.
 Local checks returned `All checks passed!`, `Success: no issues found in
 43 source files`, and `39 passed in 29.87s`. See [Benchmark v3](benchmark-v3.md)
 for commands and [dev artifacts](../benchmarks/v3) for the saved outputs.
+
+## Corrected probe and memory on held-back v3 dev
+
+The corrected structural probe excludes box coordinates, camera pose and
+intrinsics. It scored 50.46% on defined left/right truth and 51.09% on
+answerable same-object truth. The per-type and latest-frame answerability
+breakdown is in [the corrected probe output](../benchmarks/v3/metadata-no-geometry.json).
+The prior geometry-inclusive results remain recorded in decisions.
+
+`python -m spatialmem.eval.memory_dev calibrate` logged nine gate
+configurations. The selected settings were committed in `1d11759`
+before `python -m spatialmem.eval.memory_dev held-back` ran. On calibration,
+the B, R, G rerun changed zero of 5,120 answers. The held-back results use
+5,120 queries from the other 16 layouts. The v3 generator, labels and
+manifests were unchanged and the test split stayed sealed.
+
+| Method | Overall accuracy | Coverage | Correct abstentions | Accuracy at 80% target |
+| --- | ---: | ---: | ---: | ---: |
+| K-best memory | 86.1% | 58.1% | 1,164 / 1,819 | Unattainable |
+| Hard greedy | 86.0% | 84.7% | 496 / 1,819 | 86.0% at 84.7% |
+| Latest-view | 96.8% | 28.0% | 1,811 / 1,819 | Unattainable |
+| Last-sighting | 83.2% | 96.0% | 113 / 1,819 | 85.6% at 80.1% |
+
+Memory same-object coverage is 819/1,024, just below 80% before rounding.
+The full table reports per-type accuracy, coverage, abstention and
+whole-layout intervals. The logged memory run revised 207 earlier
+links and recorded pruning on 1,729 frame events.
+
+| Memory score band | Answered | Mean score | Empirical accuracy |
+| --- | ---: | ---: | ---: |
+| 0.4–0.6 | 134 | 58.5% | 47.0% |
+| 0.6–0.8 | 688 | 68.7% | 77.6% |
+| 0.8–1.0 | 2,154 | 96.1% | 91.2% |
+
+The reliability bins show that the reported score is imperfectly calibrated.
+All 4,338 answered greedy predictions scored 1.0 and had 86.0% empirical
+accuracy. The full reliability artifact includes all methods and query types.
+
+On 112 paired eligible episodes per gap group, greedy and last-sighting
+were comparable at 70/112 coverage. Greedy swapped 9/70 after both gaps.
+Last-sighting swapped 14/70 short and 11/70 long. Memory formed one eligible
+bijection after a short gap and zero after a long gap. Latest-view formed
+zero after either gap. Their equal-coverage swap rates are undefined.
+
+Prediction and diagnostic time was 19.108 s for memory, 13.395 s for greedy,
+1.700 s for latest-view and 7.605 s for last-sighting. Peak CPU RSS for the
+evaluation process was 114.49 MiB. In the controlled scaling run, traced
+allocation peaked at 0.256 MiB for 2 objects and 12 frames and 1.183 MiB
+for 8 objects and 36 frames. The retained assignment count stayed within 12.
+
+Local `pytest` returned `44 passed in 31.96s`. Ruff passed and mypy
+returned `Success: no issues found in 52 source files` on the committed
+implementation. See [memory commands](memory.md) and
+[held-back results](../benchmarks/memory/held-back/results.md).

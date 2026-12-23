@@ -1,0 +1,650 @@
+{
+  "memory": [
+    {
+      "kind": "all",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "all",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "all",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 134,
+      "mean_confidence": 0.5853901909271098,
+      "empirical_accuracy": 0.4701492537313433
+    },
+    {
+      "kind": "all",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 688,
+      "mean_confidence": 0.6870268518106083,
+      "empirical_accuracy": 0.7761627906976745
+    },
+    {
+      "kind": "all",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 2154,
+      "mean_confidence": 0.960523855464619,
+      "empirical_accuracy": 0.9122562674094707
+    },
+    {
+      "kind": "same_object",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 74,
+      "mean_confidence": 0.5876182701804888,
+      "empirical_accuracy": 0.21621621621621623
+    },
+    {
+      "kind": "same_object",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 298,
+      "mean_confidence": 0.6819991143090695,
+      "empirical_accuracy": 0.6610738255033557
+    },
+    {
+      "kind": "same_object",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 447,
+      "mean_confidence": 0.8729697186964027,
+      "empirical_accuracy": 0.8612975391498882
+    },
+    {
+      "kind": "left_right",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "left_right",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "left_right",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 52,
+      "mean_confidence": 0.5833489969684132,
+      "empirical_accuracy": 0.7692307692307693
+    },
+    {
+      "kind": "left_right",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 272,
+      "mean_confidence": 0.6912770883534488,
+      "empirical_accuracy": 0.8970588235294118
+    },
+    {
+      "kind": "left_right",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 1054,
+      "mean_confidence": 0.9922398136294418,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 8,
+      "mean_confidence": 0.578048218564878,
+      "empirical_accuracy": 0.875
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 118,
+      "mean_confidence": 0.6899268639784519,
+      "empirical_accuracy": 0.788135593220339
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 653,
+      "mean_confidence": 0.9692651712834095,
+      "empirical_accuracy": 0.8055130168453293
+    }
+  ],
+  "greedy": [
+    {
+      "kind": "all",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "all",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "all",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "all",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "all",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 4338,
+      "mean_confidence": 1.0,
+      "empirical_accuracy": 0.8603042876901799
+    },
+    {
+      "kind": "same_object",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 1024,
+      "mean_confidence": 1.0,
+      "empirical_accuracy": 0.82421875
+    },
+    {
+      "kind": "left_right",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "left_right",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "left_right",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "left_right",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "left_right",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 2290,
+      "mean_confidence": 1.0,
+      "empirical_accuracy": 0.9283842794759826
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 1024,
+      "mean_confidence": 1.0,
+      "empirical_accuracy": 0.744140625
+    }
+  ],
+  "latest-view": [
+    {
+      "kind": "all",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 42,
+      "mean_confidence": 0.12586126262016623,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "all",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 15,
+      "mean_confidence": 0.2523035947005271,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "all",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 5,
+      "mean_confidence": 0.5713725490196078,
+      "empirical_accuracy": 0.8
+    },
+    {
+      "kind": "all",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 179,
+      "mean_confidence": 0.7137819389903161,
+      "empirical_accuracy": 0.7486033519553073
+    },
+    {
+      "kind": "all",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 1191,
+      "mean_confidence": 0.9351311241504504,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "same_object",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "left_right",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 42,
+      "mean_confidence": 0.12586126262016623,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "left_right",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 14,
+      "mean_confidence": 0.2495982392199525,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "left_right",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 4,
+      "mean_confidence": 0.5759803921568627,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "left_right",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 118,
+      "mean_confidence": 0.7160916562962398,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "left_right",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 834,
+      "mean_confidence": 0.9291451031825024,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 1,
+      "mean_confidence": 0.2901785714285714,
+      "empirical_accuracy": 1.0
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 1,
+      "mean_confidence": 0.5529411764705883,
+      "empirical_accuracy": 0.0
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 61,
+      "mean_confidence": 0.7093139612509873,
+      "empirical_accuracy": 0.26229508196721313
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 357,
+      "mean_confidence": 0.9491152739747348,
+      "empirical_accuracy": 1.0
+    }
+  ],
+  "last-sighting": [
+    {
+      "kind": "all",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 122,
+      "mean_confidence": 0.04333749129794625,
+      "empirical_accuracy": 0.4262295081967213
+    },
+    {
+      "kind": "all",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 431,
+      "mean_confidence": 0.3346105521378005,
+      "empirical_accuracy": 0.8306264501160093
+    },
+    {
+      "kind": "all",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 305,
+      "mean_confidence": 0.5071404670796912,
+      "empirical_accuracy": 0.6950819672131148
+    },
+    {
+      "kind": "all",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 1304,
+      "mean_confidence": 0.6717053523774758,
+      "empirical_accuracy": 0.821319018404908
+    },
+    {
+      "kind": "all",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 2753,
+      "mean_confidence": 0.9251816376019961,
+      "empirical_accuracy": 0.8710497638939338
+    },
+    {
+      "kind": "same_object",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "same_object",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 20,
+      "mean_confidence": 0.3168947952428483,
+      "empirical_accuracy": 0.65
+    },
+    {
+      "kind": "same_object",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 26,
+      "mean_confidence": 0.4869877889345155,
+      "empirical_accuracy": 0.6153846153846154
+    },
+    {
+      "kind": "same_object",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 576,
+      "mean_confidence": 0.6513769130858957,
+      "empirical_accuracy": 0.8211805555555556
+    },
+    {
+      "kind": "same_object",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 401,
+      "mean_confidence": 0.9739291508560333,
+      "empirical_accuracy": 0.8528678304239401
+    },
+    {
+      "kind": "left_right",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 122,
+      "mean_confidence": 0.04333749129794625,
+      "empirical_accuracy": 0.4262295081967213
+    },
+    {
+      "kind": "left_right",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 316,
+      "mean_confidence": 0.33417576828731643,
+      "empirical_accuracy": 0.8860759493670886
+    },
+    {
+      "kind": "left_right",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 250,
+      "mean_confidence": 0.5128253959284922,
+      "empirical_accuracy": 0.752
+    },
+    {
+      "kind": "left_right",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 570,
+      "mean_confidence": 0.685930413150908,
+      "empirical_accuracy": 0.9368421052631579
+    },
+    {
+      "kind": "left_right",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 1612,
+      "mean_confidence": 0.9084911265668093,
+      "empirical_accuracy": 0.8933002481389578
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.0,
+      "high": 0.2,
+      "answered": 0,
+      "mean_confidence": null,
+      "empirical_accuracy": null
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.2,
+      "high": 0.4,
+      "answered": 95,
+      "mean_confidence": 0.33978641355519124,
+      "empirical_accuracy": 0.6842105263157895
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.4,
+      "high": 0.6,
+      "answered": 29,
+      "mean_confidence": 0.47620037809950344,
+      "empirical_accuracy": 0.27586206896551724
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.6,
+      "high": 0.8,
+      "answered": 158,
+      "mean_confidence": 0.6944958358654446,
+      "empirical_accuracy": 0.4050632911392405
+    },
+    {
+      "kind": "last_seen",
+      "low": 0.8,
+      "high": 1.0,
+      "answered": 740,
+      "mean_confidence": 0.9351240037828819,
+      "empirical_accuracy": 0.8324324324324325
+    }
+  ]
+}

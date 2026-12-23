@@ -1,0 +1,101 @@
+{
+  "common_selection_per_gap": 70,
+  "comparable_methods": [
+    "greedy",
+    "last-sighting"
+  ],
+  "methods": {
+    "memory": {
+      "short": {
+        "eligible": 112,
+        "available": 1,
+        "answered": 0,
+        "coverage": 0.0,
+        "swaps": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "long": {
+        "eligible": 112,
+        "available": 0,
+        "answered": 0,
+        "coverage": 0.0,
+        "swaps": 0,
+        "rate": null,
+        "ci95": null
+      }
+    },
+    "greedy": {
+      "short": {
+        "eligible": 112,
+        "available": 77,
+        "answered": 70,
+        "coverage": 0.625,
+        "swaps": 9,
+        "rate": 0.12857142857142856,
+        "ci95": [
+          0.07352941176470588,
+          0.18181818181818182
+        ]
+      },
+      "long": {
+        "eligible": 112,
+        "available": 77,
+        "answered": 70,
+        "coverage": 0.625,
+        "swaps": 9,
+        "rate": 0.12857142857142856,
+        "ci95": [
+          0.07462686567164178,
+          0.17647058823529413
+        ]
+      }
+    },
+    "latest-view": {
+      "short": {
+        "eligible": 112,
+        "available": 0,
+        "answered": 0,
+        "coverage": 0.0,
+        "swaps": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "long": {
+        "eligible": 112,
+        "available": 0,
+        "answered": 0,
+        "coverage": 0.0,
+        "swaps": 0,
+        "rate": null,
+        "ci95": null
+      }
+    },
+    "last-sighting": {
+      "short": {
+        "eligible": 112,
+        "available": 86,
+        "answered": 70,
+        "coverage": 0.625,
+        "swaps": 14,
+        "rate": 0.2,
+        "ci95": [
+          0.16176470588235295,
+          0.23809523809523808
+        ]
+      },
+      "long": {
+        "eligible": 112,
+        "available": 70,
+        "answered": 70,
+        "coverage": 0.625,
+        "swaps": 11,
+        "rate": 0.15714285714285714,
+        "ci95": [
+          0.10524351924587588,
+          0.2033898305084746
+        ]
+      }
+    }
+  }
+}
