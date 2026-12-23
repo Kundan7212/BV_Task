@@ -4,7 +4,7 @@
 - [x] Synthetic RGB-D room generator, dev/test splits
 - [x] Benchmark v2, lazy frame storage and sealed split manifests
 - [ ] Real RGB-D check (3RScan, access pending)
-- [ ] Baselines, scorer
+- [x] Baselines, scorer
 - [ ] Memory, matching, three queries, abstention
 - [ ] Alternative design, threshold selection, freeze
 - [ ] Final test, 4 failures, 2 bonuses
@@ -96,3 +96,42 @@ truth sequences. No swap-rate or accuracy values have been computed.
 - `pytest` returned `28 passed in 30.31s` on Python 3.11.18.
 
 See [Benchmark v2](benchmark-v2.md) for access and profiling details.
+
+## CPU baseline dev evaluation
+
+`python -m spatialmem.eval.dev` regenerated predictions and a results table
+for 2,784 queries from 32 dev rooms. The scorer read the saved predictions
+and the existing labels. The held-out split remains sealed.
+
+| Baseline | Accuracy [95% CI] | Coverage | Correct abstentions |
+| --- | ---: | ---: | ---: |
+| Latest-view | 97.1% [96.1%, 98.0%] | 19.5% | 1,184 / 1,440 |
+| Last-sighting | 60.6% [58.7%, 62.6%] | 99.8% | 6 / 1,440 |
+
+Last-sighting reached 80.0% overall coverage with 58.6% accuracy
+[56.4%, 60.7%]. Latest-view could not reach the 80% target. The generated
+table and risk-coverage CSV are under `results/baselines-dev`.
+
+| Left/right oracle decision | Count |
+| --- | ---: |
+| Answerable | 256 |
+| Latest frame stale | 256 |
+| Look-alike marks hidden | 256 |
+| Cross-gap auxiliary identity unresolved | 160 |
+| Object absent | 32 |
+| Object occluded or out of view | 32 |
+
+The 256 stale cases were all answered correctly against physical truth by
+latest-view. The oracle marks these cases unanswerable because the latest
+frame is outside the current-position window.
+
+Prediction time was 8.081 s for latest-view and 42.144 s for last-sighting.
+Scoring, including the left/right audit for the first method, took 1.799 s
+and 0.880 s respectively. The run used CPU only.
+
+`ruff check .` returned `All checks passed!`. `mypy` returned
+`Success: no issues found in 35 source files`. `pytest` returned
+`34 passed in 28.12s` on Python 3.11.18. The memory method and final
+threshold selection are pending.
+
+See [Baseline evaluation](baselines.md) for reproduction and scoring rules.

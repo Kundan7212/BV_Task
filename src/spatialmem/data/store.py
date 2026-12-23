@@ -79,6 +79,12 @@ class QueryFrames(Generic[T]):
     def frame(self, frame_id: str) -> T:
         return self._read(frame_id)
 
+    def frame_ids(self) -> tuple[str, ...]:
+        return tuple(self._frames)
+
+    def latest_info(self) -> FrameInfo:
+        return self._frames[next(reversed(self._frames))].model_copy(deep=True)
+
     def frames(self) -> tuple[T, ...]:
         return tuple(self._read(frame_id) for frame_id in self._frames)
 

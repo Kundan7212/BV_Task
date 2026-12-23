@@ -93,3 +93,18 @@
   generator commit to a dev selection commit, confidence threshold, and
   position tolerance. Only public dev query records and split metadata go into
   Git. Frame arrays and private labels stay outside the checkout history.
+
+## CPU baselines and dev evaluation
+
+- **Latest-view.** A box can identify an object for this baseline only if
+  it comes from the latest available frame. Its depth is used as that
+  frame's position estimate. This baseline treats the snapshot as current.
+- **Last-sighting.** Greedy one-to-one distance and chromaticity association
+  updates the last sighting. A missing detection leaves the last sighting
+  in place. Its coordinates are used as the current position with declining
+  confidence as the sighting ages.
+- **Scoring.** The scorer reads saved predictions and independent private
+  labels. The 0.40 m position tolerance is provisional for dev. Risk curves
+  keep confidence ties intact and report the actual coverage reached at the
+  80% target. Percentile confidence intervals sample whole rooms with
+  replacement while holding each curve cutoff fixed.

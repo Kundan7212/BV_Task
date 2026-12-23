@@ -1,0 +1,5 @@
+{
+  "position_tolerance_m": 0.4,
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 70291
+}
