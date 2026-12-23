@@ -24,6 +24,7 @@ class Signal:
     mark: RGBPixel | None = None
     mark_pixels: int = 0
     detection: str | None = None
+    protected_appearance: bool = False
 
 
 @dataclass(frozen=True)
@@ -82,6 +83,8 @@ def answerable(query: Query, observations: tuple[Evidence, ...]) -> bool:
             return True
         if signals[a].signature != signals[b].signature:
             return False
+        if signals[a].protected_appearance and signals[b].protected_appearance:
+            return True
         mark_a, mark_b = marks.get(roots[a], set()), marks.get(roots[b], set())
         if len(mark_a) == len(mark_b) == 1:
             return mark_a == mark_b

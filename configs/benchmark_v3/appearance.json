@@ -1,0 +1,14 @@
+{
+  "dev": {
+    "red": [22, 65],
+    "texture": "weave",
+    "protected_texture": "woven_serial",
+    "mark_style": "split_stripe"
+  },
+  "test": {
+    "red": [221, 249],
+    "texture": "stipple",
+    "protected_texture": "stipple_serial",
+    "mark_style": "diamond"
+  }
+}

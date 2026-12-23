@@ -18,6 +18,9 @@ class Surface:
     instance: str | None = None
     signature: str = ""
     mark: RGBPixel | None = None
+    texture_style: str = "legacy"
+    mark_style: str = "legacy"
+    mark_on_positive_x: bool = True
 
 
 @dataclass(frozen=True)
@@ -87,6 +90,18 @@ def render(
             + 6 * np.cos(21 * point[:, 1] - 5 * point[:, 0] + 9 * phase)
             + 5 * ((np.floor(9 * point[:, 0] + 7 * point[:, 2] + phase) % 2) * 2 - 1)
         )
+        if block.texture_style in ("weave", "woven_serial"):
+            pattern = 10 * np.sin(19 * point[:, 1] + 9 * point[:, 2] + 6 * phase)
+            pattern += 6 * np.cos(25 * point[:, 0] - 11 * point[:, 1])
+            if block.texture_style == "woven_serial":
+                pattern += 5 * np.sin(36 * point[:, 1])
+        elif block.texture_style in ("stipple", "stipple_serial"):
+            cells = np.floor(point * 16)
+            pattern = (
+                19 * ((cells @ np.array([17, 29, 47]) + block.texture) % 13 < 4) - 6
+            )
+            if block.texture_style == "stipple_serial":
+                pattern += 4 * np.cos(26 * point[:, 1])
         shade = np.choose(axes, (0.78, 1.0, 0.90))
         if block.instance is not None:
             shade *= np.where(
@@ -95,12 +110,16 @@ def render(
         colors = (np.asarray(block.color) + pattern[:, None]) * shade[:, None]
         tag = (
             (axes == 0)
-            & positive[visible]
+            & (positive[visible] == block.mark_on_positive_x)
             & (point[:, 2] >= 0.18)
             & (point[:, 2] <= 0.78)
             & (point[:, 1] >= 0.28)
             & (point[:, 1] <= 0.76)
         )
+        if block.mark_style == "split_stripe":
+            tag &= (point[:, 2] < 0.40) | (point[:, 2] > 0.48)
+        elif block.mark_style == "diamond":
+            tag &= np.abs(point[:, 2] - 0.48) + np.abs(point[:, 1] - 0.50) <= 0.28
         if block.mark is not None:
             colors[tag] = block.mark
         rgb[visible] = np.clip(np.rint(colors), 0, 255).astype(np.uint8)
