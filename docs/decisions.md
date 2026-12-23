@@ -147,3 +147,36 @@
   commits. Test stays sealed pending matching threshold selection. Only
   dev evaluation artifacts go into Git. The generator and answerability
   oracle remain independent of matching and use no matcher thresholds.
+
+## Corrected metadata probe
+
+We changed the probe after seeing its original v3 results. Box coordinates,
+camera pose, and intrinsics are observations available to the system.
+They can legitimately reveal spatial order and support identity tracking.
+The corrected probe excludes those fields and keeps the existing dev split,
+forest settings, and seed.
+
+| Original v3 check with geometry | Probe | Fit-majority |
+| --- | ---: | ---: |
+| Answerability | 73.40% | 64.47% |
+| Answerable same-object truth | 66.12% | 50.41% |
+| Defined left/right truth | 95.31% | 50.00% |
+| Answerable left/right truth | 95.46% | 50.00% |
+| Last-seen answerability | 76.37% | 72.17% |
+
+The corrected run measured 50.46% on defined left/right truth and 51.09%
+on answerable same-object truth, against 50.00% and 50.41% majority.
+The independent review reported 50.0% and 50.7%. Our run reproduced the
+near-majority result, with differences of 0.46 and 0.39 percentage points.
+
+| Corrected answerability check | Probe | Fit-majority |
+| --- | ---: | ---: |
+| Same-object | 71.68% | 71.48% |
+| Left/right | 71.78% | 59.57% |
+| Last seen | 72.46% | 72.17% |
+| Left/right, both boxes from latest frame | 99.02% | 99.02% |
+| Left/right, other references | 56.84% | 60.16% |
+
+The aggregate left/right answerability probe still exceeds its majority
+reference. Neither latest-frame stratum exceeds its own majority reference.
+The full output is in [the corrected audit](../benchmarks/v3/metadata-no-geometry.json).

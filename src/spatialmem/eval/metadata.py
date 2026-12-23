@@ -104,7 +104,6 @@ def features(
     def describe(ref: BoxRef) -> list[float]:
         order, frame = by_id[ref.frame_id]
         det = next(box for box in frame.boxes if box.det_id == ref.det_id)
-        k = frame.intrinsics
         return [
             order,
             len(frames) - order - 1,
@@ -115,15 +114,9 @@ def features(
             len(frame.boxes),
             frame.boxes.index(det),
             sum(f.visit_id == frame.visit_id for f in frames),
-            *det.xyxy,
             *(_id(ref.frame_id)),
             *(_id(ref.det_id)),
             *(_id(frame.visit_id)),
-            k.fx,
-            k.fy,
-            k.cx,
-            k.cy,
-            *(v for row in frame.camera_to_world[:3] for v in row),
         ]
 
     a = describe(query.a)
@@ -152,6 +145,7 @@ class Row:
     kind: str
     answerable: bool
     truth: bool | str | None
+    both_latest: bool
 
 
 def rows(dataset: Path, layouts: tuple[str, ...]) -> list[Row]:
@@ -177,18 +171,22 @@ def rows(dataset: Path, layouts: tuple[str, ...]) -> list[Row]:
             if label.query_index != index or label.kind != query.kind:
                 raise ValueError("metadata audit query and label differ")
             truth = label.true_answer
+            prefix = frames[: bisect_right(times, query.t)]
+            latest = prefix[-1].frame_id
             result.append(
                 Row(
                     layout,
                     features(
                         query,
-                        frames[: bisect_right(times, query.t)],
+                        prefix,
                         index,
                         len(queries),
                     ),
                     query.kind,
                     label.answerable,
                     truth if isinstance(truth, (str, bool)) else None,
+                    not isinstance(query, LastSeenQuery)
+                    and query.a.frame_id == query.b.frame_id == latest,
                 )
             )
     return result
@@ -290,6 +288,22 @@ def audit(dataset: Path, manifest: Path) -> dict[str, object]:
     def targets(items: list[Row]) -> dict[str, list[tuple[list[float], bool]]]:
         return {
             "answerability": [(r.x, r.answerable) for r in items],
+            **{
+                f"{kind}_answerability": [
+                    (r.x, r.answerable) for r in items if r.kind == kind
+                ]
+                for kind in ("same_object", "left_right", "last_seen")
+            },
+            "left_right_answerability_both_latest": [
+                (r.x, r.answerable)
+                for r in items
+                if r.kind == "left_right" and r.both_latest
+            ],
+            "left_right_answerability_other": [
+                (r.x, r.answerable)
+                for r in items
+                if r.kind == "left_right" and not r.both_latest
+            ],
             "same_object_truth_answerable": [
                 (r.x, r.truth is True)
                 for r in items
@@ -304,9 +318,6 @@ def audit(dataset: Path, manifest: Path) -> dict[str, object]:
                 (r.x, r.truth == "left")
                 for r in items
                 if r.kind == "left_right" and r.answerable
-            ],
-            "last_seen_answerability": [
-                (r.x, r.answerable) for r in items if r.kind == "last_seen"
             ],
         }
 

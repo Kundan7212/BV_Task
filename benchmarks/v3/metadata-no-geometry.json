@@ -1,0 +1,112 @@
+{
+  "calibration_layouts": [
+    "v3dev-26",
+    "v3dev-04",
+    "v3dev-05",
+    "v3dev-09",
+    "v3dev-27",
+    "v3dev-06",
+    "v3dev-19",
+    "v3dev-28",
+    "v3dev-03",
+    "v3dev-16",
+    "v3dev-15",
+    "v3dev-21",
+    "v3dev-17",
+    "v3dev-14",
+    "v3dev-24",
+    "v3dev-12"
+  ],
+  "held_back_layouts": [
+    "v3dev-25",
+    "v3dev-20",
+    "v3dev-29",
+    "v3dev-31",
+    "v3dev-10",
+    "v3dev-13",
+    "v3dev-08",
+    "v3dev-11",
+    "v3dev-00",
+    "v3dev-23",
+    "v3dev-30",
+    "v3dev-22",
+    "v3dev-07",
+    "v3dev-01",
+    "v3dev-18",
+    "v3dev-02"
+  ],
+  "checks": {
+    "answerability": {
+      "fit": 5120,
+      "held_back": 5120,
+      "accuracy": 0.728125,
+      "majority_accuracy": 0.6447265625,
+      "excess_points": 8.33984375,
+      "passed": false
+    },
+    "same_object_answerability": {
+      "fit": 1024,
+      "held_back": 1024,
+      "accuracy": 0.716796875,
+      "majority_accuracy": 0.71484375,
+      "excess_points": 0.1953125,
+      "passed": true
+    },
+    "left_right_answerability": {
+      "fit": 3072,
+      "held_back": 3072,
+      "accuracy": 0.7177734375,
+      "majority_accuracy": 0.595703125,
+      "excess_points": 12.20703125,
+      "passed": false
+    },
+    "last_seen_answerability": {
+      "fit": 1024,
+      "held_back": 1024,
+      "accuracy": 0.724609375,
+      "majority_accuracy": 0.7216796875,
+      "excess_points": 0.29296875,
+      "passed": true
+    },
+    "left_right_answerability_both_latest": {
+      "fit": 1024,
+      "held_back": 1024,
+      "accuracy": 0.990234375,
+      "majority_accuracy": 0.990234375,
+      "excess_points": 0.0,
+      "passed": true
+    },
+    "left_right_answerability_other": {
+      "fit": 2048,
+      "held_back": 2048,
+      "accuracy": 0.568359375,
+      "majority_accuracy": 0.6015625,
+      "excess_points": -3.3203125,
+      "passed": true
+    },
+    "same_object_truth_answerable": {
+      "fit": 757,
+      "held_back": 732,
+      "accuracy": 0.5109289617486339,
+      "majority_accuracy": 0.5040983606557377,
+      "excess_points": 0.6830601092896175,
+      "passed": true
+    },
+    "left_right_truth_defined": {
+      "fit": 2816,
+      "held_back": 2816,
+      "accuracy": 0.5046164772727273,
+      "majority_accuracy": 0.5,
+      "excess_points": 0.4616477272727273,
+      "passed": true
+    },
+    "left_right_truth_answerable": {
+      "fit": 1956,
+      "held_back": 1830,
+      "accuracy": 0.47650273224043715,
+      "majority_accuracy": 0.5,
+      "excess_points": -2.349726775956284,
+      "passed": true
+    }
+  }
+}
