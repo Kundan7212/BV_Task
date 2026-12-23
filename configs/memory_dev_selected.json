@@ -1,0 +1,29 @@
+{
+  "memory": {
+    "within_distance": 0.6,
+    "within_appearance": 0.25,
+    "gap_distance": 3.0,
+    "gap_appearance": 0.25,
+    "appearance_weight": 2.6,
+    "position_weight": 0.38,
+    "birth_cost": 0.9,
+    "miss_cost": 0.55,
+    "empty_clearance": 0.09,
+    "current_window_ms": 160,
+    "left_right_margin": 0.12,
+    "minimum_confidence": 0.57,
+    "k": 12
+  },
+  "latest_view": {
+    "distance": 0.85,
+    "appearance": 0.2,
+    "quality": 0.0,
+    "margin": 0.04
+  },
+  "last_sighting": {
+    "distance": 1.25,
+    "appearance": 0.26,
+    "quality": 0.58,
+    "margin": 0.2
+  }
+}

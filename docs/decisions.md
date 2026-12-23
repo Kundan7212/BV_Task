@@ -180,3 +180,50 @@ near-majority result, with differences of 0.46 and 0.39 percentage points.
 The aggregate left/right answerability probe still exceeds its majority
 reference. Neither latest-frame stratum exceeds its own majority reference.
 The full output is in [the corrected audit](../benchmarks/v3/metadata-no-geometry.json).
+
+## Memory method and held-back dev protocol
+
+- **Public input and causal state.** Inference depends on the public RGB-D
+  store and frozen size prior. Per-frame descriptors and immutable prefix
+  snapshots may be cached. A query reads its own prefix, with identical
+  answers regardless of query order. The descriptor pools chromaticity
+  and spatial colour patterns in a grid on visible faces. No particular
+  palette, texture, or mark determines identity.
+- **Association.** Within a visit, use gated position and appearance costs
+  to form tracklets. At visit boundaries, score one-to-one matches, new
+  tracklets, and unmatched past tracks. Depth that clears the remembered
+  volume reduces the cost of leaving that old track unmatched. A vacated
+  spot contradicts its position and can still be consistent with moving.
+  The best-first search returns the configured k best per parent. The
+  cross-visit beam retains at most k worlds and logs frames where it
+  prunes. The hard greedy alternative uses the same evidence and costs.
+- **Positions and confidence.** Classify positions as observed, remembered,
+  contradicted, or unknown. A missed detection, invalid depth, occlusion,
+  or out-of-view projection leaves a remembered position unresolved.
+  Left/right requires valid estimates of both matched objects in the
+  latest frame within the configured current window, with x separation
+  greater than the configured margin. Votes sum normalized retained-world
+  weights supporting each answer. Unsupported worlds contribute no vote.
+  Held-back reliability compares mean reported confidence with empirical
+  answered accuracy in fixed-width bins.
+- **Selection.** Search on the 16 calibration layouts. Pick each baseline's
+  gates and the memory settings by mean per-type utility, which rewards
+  correct answers on answerable queries and abstentions on unanswerable
+  ones. The greedy method uses the selected memory settings. Commit the
+  settings and every trial before evaluating the other 16 layouts. The
+  selected memory window is 160 ms, x margin is 0.12 m, and k is 12.
+  Repeat the selected descriptor run on calibration only with RGB reordered
+  to B, R, G. These are dev settings, with the benchmark test gate still closed.
+- **Identity-swap metric.** An eligible episode has both persistent target
+  bins detected in the last frame of the first visit and last frame of
+  the second visit. Retain layout/event pairs where both short and long
+  episodes qualify. Predict every public cross-frame pair before joining
+  the private identities. A decision requires exactly one of the two
+  complete two-link bijections to be positive. A swap is the wrong
+  bijection, with both identities crossed. Rate is swaps divided by
+  accepted decisions. Coverage is accepted decisions divided by paired
+  eligible episodes in the gap group. Rank decisions by the weaker link
+  confidence and break ties with a fixed layout/event hash. Use the same
+  accepted count in each group and across methods with decisions in both
+  groups. Report zero available coverage separately for methods that
+  cannot form a decision. Resample layouts for the reported intervals.

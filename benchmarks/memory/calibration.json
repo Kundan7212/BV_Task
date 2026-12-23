@@ -1,0 +1,184 @@
+{
+  "layouts": [
+    "v3dev-26",
+    "v3dev-04",
+    "v3dev-05",
+    "v3dev-09",
+    "v3dev-27",
+    "v3dev-06",
+    "v3dev-19",
+    "v3dev-28",
+    "v3dev-03",
+    "v3dev-16",
+    "v3dev-15",
+    "v3dev-21",
+    "v3dev-17",
+    "v3dev-14",
+    "v3dev-24",
+    "v3dev-12"
+  ],
+  "objective": "macro supported correct or correct abstention",
+  "trials": [
+    {
+      "name": "memory-default",
+      "method": "memory",
+      "settings": {
+        "within_distance": 0.6,
+        "within_appearance": 0.25,
+        "gap_distance": 3.0,
+        "gap_appearance": 0.25,
+        "appearance_weight": 2.6,
+        "position_weight": 0.38,
+        "birth_cost": 0.9,
+        "miss_cost": 0.55,
+        "empty_clearance": 0.09,
+        "current_window_ms": 160,
+        "left_right_margin": 0.12,
+        "minimum_confidence": 0.57,
+        "k": 12
+      },
+      "permute": false,
+      "utility": 0.5951605902777778,
+      "prediction_s": 17.834
+    },
+    {
+      "name": "memory-wide",
+      "method": "memory",
+      "settings": {
+        "within_distance": 0.8,
+        "within_appearance": 0.25,
+        "gap_distance": 3.0,
+        "gap_appearance": 0.33,
+        "appearance_weight": 3.5,
+        "position_weight": 0.38,
+        "birth_cost": 0.9,
+        "miss_cost": 0.55,
+        "empty_clearance": 0.09,
+        "current_window_ms": 220,
+        "left_right_margin": 0.1,
+        "minimum_confidence": 0.47,
+        "k": 12
+      },
+      "permute": false,
+      "utility": 0.5782335069444445,
+      "prediction_s": 5.943
+    },
+    {
+      "name": "memory-strict",
+      "method": "memory",
+      "settings": {
+        "within_distance": 0.46,
+        "within_appearance": 0.25,
+        "gap_distance": 3.0,
+        "gap_appearance": 0.17,
+        "appearance_weight": 5.0,
+        "position_weight": 0.22,
+        "birth_cost": 0.9,
+        "miss_cost": 0.55,
+        "empty_clearance": 0.09,
+        "current_window_ms": 120,
+        "left_right_margin": 0.18,
+        "minimum_confidence": 0.68,
+        "k": 12
+      },
+      "permute": false,
+      "utility": 0.5627170138888888,
+      "prediction_s": 5.732
+    },
+    {
+      "name": "latest-0",
+      "method": "latest-view",
+      "settings": {
+        "distance": 0.85,
+        "appearance": 0.2,
+        "quality": 0.0,
+        "margin": 0.04
+      },
+      "permute": false,
+      "utility": 0.5241970486111112,
+      "prediction_s": 1.168
+    },
+    {
+      "name": "latest-1",
+      "method": "latest-view",
+      "settings": {
+        "distance": 0.85,
+        "appearance": 0.2,
+        "quality": 0.45,
+        "margin": 0.12
+      },
+      "permute": false,
+      "utility": 0.5190972222222222,
+      "prediction_s": 0.437
+    },
+    {
+      "name": "latest-2",
+      "method": "latest-view",
+      "settings": {
+        "distance": 0.85,
+        "appearance": 0.2,
+        "quality": 0.62,
+        "margin": 0.2
+      },
+      "permute": false,
+      "utility": 0.5154079861111112,
+      "prediction_s": 0.439
+    },
+    {
+      "name": "sighting-0",
+      "method": "last-sighting",
+      "settings": {
+        "distance": 0.85,
+        "appearance": 0.2,
+        "quality": 0.0,
+        "margin": 0.04
+      },
+      "permute": false,
+      "utility": 0.6015625,
+      "prediction_s": 6.443
+    },
+    {
+      "name": "sighting-1",
+      "method": "last-sighting",
+      "settings": {
+        "distance": 0.55,
+        "appearance": 0.14,
+        "quality": 0.45,
+        "margin": 0.12
+      },
+      "permute": false,
+      "utility": 0.5967881944444445,
+      "prediction_s": 1.335
+    },
+    {
+      "name": "sighting-2",
+      "method": "last-sighting",
+      "settings": {
+        "distance": 1.25,
+        "appearance": 0.26,
+        "quality": 0.58,
+        "margin": 0.2
+      },
+      "permute": false,
+      "utility": 0.6065538194444445,
+      "prediction_s": 1.399
+    }
+  ],
+  "selected": [
+    "memory-default",
+    "latest-0",
+    "sighting-2"
+  ],
+  "rgb_permutation": {
+    "channels": [
+      2,
+      0,
+      1
+    ],
+    "queries": 5120,
+    "different_exact_answers": 0,
+    "different_discrete_or_abstention_answers": 0,
+    "normal_utility": 0.5951605902777778,
+    "permuted_utility": 0.5951605902777778
+  }
+}
