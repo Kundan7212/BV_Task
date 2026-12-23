@@ -11,6 +11,7 @@ RUN --mount=from=wheelhouse,target=/wheels \
     && python -m pip install --no-cache-dir --require-hashes --find-links /wheels -r /tmp/requirements.txt
 COPY src ./src
 COPY tests ./tests
+COPY configs ./configs
 
 ENV PYTHONPATH=/app/src
 CMD ["python", "-m", "pytest"]

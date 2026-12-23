@@ -29,3 +29,20 @@
 - **Local files.** The Git and Docker ignore rules exclude datasets and
   generated outputs. The supplied assignment PDF is marked confidential and
   stays local.
+
+## Synthetic benchmark
+
+- **Rendering.** Axis-aligned surfaces, a shared room coordinate frame and a
+  moving pinhole camera provide reproducible occlusion without a GPU. Camera
+  depth measures the forward coordinate in metres.
+- **Detection noise.** Boxes come from the visible pixels of each instance.
+  The configured seed controls jitter and detection order. A scripted miss
+  leaves its RGB and depth unchanged.
+- **Labels and splits.** Public observations and requests share no files with
+  the oracle. Query indices join to labels on the scoring side. The held-out
+  config changes the room dimensions, rack, bin placements, bin geometry and
+  bin palette. Development checks render dev only.
+- **Ambiguity.** A bin's distinctive tag occupies only one face. For the
+  look-alikes, hidden tags after an unobserved gap leave identity-dependent
+  answers unknown. Once tags can be linked across visits, labels resolve from
+  the rendered scene and the query cutoff.

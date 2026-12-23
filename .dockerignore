@@ -1,6 +1,8 @@
 *
 !pyproject.toml
 !uv.lock
+!configs/
+!configs/**
 !src/
 !src/**
 !tests/

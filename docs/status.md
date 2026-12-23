@@ -1,7 +1,7 @@
 # Status
 - [x] Repo skeleton, CI, data contract, causal frame store
 - [ ] Survey + one reproduced result (released code)
-- [ ] Synthetic RGB-D room generator, dev/test splits
+- [x] Synthetic RGB-D room generator, dev/test splits
 - [ ] Real RGB-D check (3RScan, access pending)
 - [ ] Baselines, scorer
 - [ ] Memory, matching, three queries, abstention
@@ -29,3 +29,20 @@
 The store tests compare the bytes returned for an earlier query after future
 frames are added, changed and deleted. The end-to-end check on serialized
 answers remains pending until query execution exists. Matching is pending.
+
+## Synthetic generator verification
+
+- `docker run --rm spatialmem-synthetic` ran the full pytest suite under
+  Python 3.11.18 and returned `21 passed in 20.24s`.
+- `docker run --rm spatialmem-synthetic sh -ec 'ruff check . && mypy'`
+  returned `All checks passed!` and `Success: no issues found in 19 source files`.
+- Generated both frozen splits with
+  `python -m spatialmem.data.synthetic.generate --output /datasets/synthetic`
+  in the CPU container. It returned `Generated both RGB-D data at /datasets/synthetic`.
+  Tests rendered the dev config only. Held-out frames and labels were left for final evaluation.
+- A read-only container with only the dev input directory mounted reported
+  `Resolved 12 dev queries with only /inputs mounted`.
+- The dev preview uses the same frame bytes as the final generated dev set.
+  The data and preview are local ignored outputs.
+
+See [Synthetic RGB-D rooms](synthetic.md) for generation and file access.
