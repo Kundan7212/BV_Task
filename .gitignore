@@ -1,0 +1,20 @@
+.venv/
+.tooling/
+__pycache__/
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+/data/
+/datasets/
+/artifacts/
+/generated/
+/output/
+/outputs/
+/results/
+/runs/
+/build/
+/dist/
+/.coverage
+# The supplied assignment is marked confidential.
+/docs/assignment.pdf
