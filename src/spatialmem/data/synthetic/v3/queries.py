@@ -107,11 +107,26 @@ def examples(episode: Episode) -> list[Example]:
                     template,
                 )
 
+        latest = later[-1]
+        visible = sorted(latest.detections)
+        if len(visible) >= 2:
+            recent_a, recent_b = rng.sample(visible, 2)
+            for a, b in ((recent_a, recent_b), (recent_b, recent_a)):
+                x, y = latest.positions[a][0], latest.positions[b][0]
+                truth = ("left" if x < y else "right") if x != y else None
+                add(
+                    LeftRightQuery(t=t, a=latest.ref(a), b=latest.ref(b)),
+                    truth,
+                    "observed_order",
+                )
+
         for key in (rng.choice(("a", "b")), "u"):
             refs = [shot for shot in before if key in shot.detections]
             if not refs:
                 continue
             source = rng.choice(refs) if key == "u" else start
+            if key in latest.detections and rng.random() < .45:
+                source = latest
             last = next(
                 shot
                 for shot in reversed(episode.shots)
