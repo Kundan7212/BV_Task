@@ -1,0 +1,6 @@
+{
+  "position_tolerance_m": 0.33,
+  "sensitivity_tolerances_m": [0.20, 0.33, 0.50],
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 70291
+}

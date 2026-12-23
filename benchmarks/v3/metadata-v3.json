@@ -1,0 +1,80 @@
+{
+  "calibration_layouts": [
+    "v3dev-26",
+    "v3dev-04",
+    "v3dev-05",
+    "v3dev-09",
+    "v3dev-27",
+    "v3dev-06",
+    "v3dev-19",
+    "v3dev-28",
+    "v3dev-03",
+    "v3dev-16",
+    "v3dev-15",
+    "v3dev-21",
+    "v3dev-17",
+    "v3dev-14",
+    "v3dev-24",
+    "v3dev-12"
+  ],
+  "held_back_layouts": [
+    "v3dev-25",
+    "v3dev-20",
+    "v3dev-29",
+    "v3dev-31",
+    "v3dev-10",
+    "v3dev-13",
+    "v3dev-08",
+    "v3dev-11",
+    "v3dev-00",
+    "v3dev-23",
+    "v3dev-30",
+    "v3dev-22",
+    "v3dev-07",
+    "v3dev-01",
+    "v3dev-18",
+    "v3dev-02"
+  ],
+  "checks": {
+    "answerability": {
+      "fit": 5120,
+      "held_back": 5120,
+      "accuracy": 0.733984375,
+      "majority_accuracy": 0.6447265625,
+      "excess_points": 8.92578125,
+      "passed": false
+    },
+    "same_object_truth_answerable": {
+      "fit": 757,
+      "held_back": 732,
+      "accuracy": 0.6612021857923497,
+      "majority_accuracy": 0.5040983606557377,
+      "excess_points": 15.710382513661203,
+      "passed": false
+    },
+    "left_right_truth_defined": {
+      "fit": 2816,
+      "held_back": 2816,
+      "accuracy": 0.953125,
+      "majority_accuracy": 0.5,
+      "excess_points": 45.3125,
+      "passed": false
+    },
+    "left_right_truth_answerable": {
+      "fit": 1956,
+      "held_back": 1830,
+      "accuracy": 0.9546448087431694,
+      "majority_accuracy": 0.5,
+      "excess_points": 45.46448087431694,
+      "passed": false
+    },
+    "last_seen_answerability": {
+      "fit": 1024,
+      "held_back": 1024,
+      "accuracy": 0.763671875,
+      "majority_accuracy": 0.7216796875,
+      "excess_points": 4.19921875,
+      "passed": true
+    }
+  }
+}

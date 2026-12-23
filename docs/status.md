@@ -5,6 +5,8 @@
 - [x] Benchmark v2, lazy frame storage and sealed split manifests
 - [ ] Real RGB-D check (3RScan, access pending)
 - [x] Baselines, scorer
+- [x] Benchmark v3 generation, position calibration, and dev evaluation
+- [ ] Benchmark v3 metadata leakage margin met
 - [ ] Memory, matching, three queries, abstention
 - [ ] Alternative design, threshold selection, freeze
 - [ ] Final test, 4 failures, 2 bonuses
@@ -135,3 +137,45 @@ and 0.880 s respectively. The run used CPU only.
 threshold selection are pending.
 
 See [Baseline evaluation](baselines.md) for reproduction and scoring rules.
+
+## Benchmark v3 verification
+
+Dev generation produced 32 layouts, 512 independent episode stores, 7,481
+frames and 10,240 queries. Each of the eight events had 32 short and 32 long
+episodes. The dev render checked observed gap lengths on bins seen across the
+gap. The held-out CLI exited with code 2 before reading the test manifest.
+
+The metadata probe was committed as `99d68bd` before generating v3.
+The unchanged probe fit on 16 dev layouts and evaluated the other 16.
+
+| Held-back v3 task | Probe | Fit-majority | Excess |
+| --- | ---: | ---: | ---: |
+| Answerability | 73.40% | 64.47% | 8.93 pp |
+| Same-object truth on answerable queries | 66.12% | 50.41% | 15.71 pp |
+| Left/right defined truth | 95.31% | 50.00% | 45.31 pp |
+| Left/right truth on answerable queries | 95.46% | 50.00% | 45.46 pp |
+| Last-seen answerability | 76.37% | 72.17% | 4.20 pp |
+
+Only last-seen answerability met the five-point margin. The v3 benchmark
+still exposes substantial left/right truth through public metadata.
+
+The size prior pooled 832 visible instances from the calibration layouts.
+Held-back position errors use the same 11,025 eligible box pairs. The primary
+tolerance is the task's 0.33 m.
+
+| Held-back estimator and boxes | Median error | P90 | P95 | Within 0.33 m |
+| --- | ---: | ---: | ---: | ---: |
+| Near surface, oracle | 0.381 m | 0.457 m | 1.122 m | 5.0% |
+| Near surface, jittered | 0.381 m | 0.465 m | 1.116 m | 6.0% |
+| Bin centre, oracle | 0.031 m | 0.128 m | 0.980 m | 92.2% |
+| Bin centre, jittered | 0.033 m | 0.131 m | 0.973 m | 92.3% |
+
+At 0.33 m on v3 dev, latest-view achieved 97.0% accuracy at 28.0%
+coverage. Last-sighting achieved 83.2% at 99.2% coverage. At 80.0% coverage
+last-sighting achieved 84.3% accuracy [83.6%, 85.0%]. Last-seen accuracy
+at 0.20, 0.33 and 0.50 m was 89.7%, 90.0% and 90.1% for latest-view,
+and 73.2%, 73.5% and 73.7% for last-sighting.
+
+Local checks returned `All checks passed!`, `Success: no issues found in
+43 source files`, and `39 passed in 29.87s`. See [Benchmark v3](benchmark-v3.md)
+for commands and [dev artifacts](../benchmarks/v3) for the saved outputs.

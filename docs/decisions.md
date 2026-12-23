@@ -108,3 +108,42 @@
   keep confidence ties intact and report the actual coverage reached at the
   80% target. Percentile confidence intervals sample whole rooms with
   replacement while holding each curve cutoff fixed.
+
+## Benchmark v3
+
+- **Metadata probe.** Freeze the feature extraction, split seed, forest, and
+  five-point acceptance margin before rendering v3. The probe reads only
+  causal public metadata and private dev labels. Features include query
+  type and order, query and frame times, gaps, IDs and their numeric
+  components, frame and box counts, box coordinates, calibration, and poses.
+  Fit on 16 dev layouts and check the other 16 against a majority classifier
+  fitted on the same rooms. Report answerability, answerable same-object
+  truth, defined and answerable left/right truth, and last-seen answerability.
+  Keep the measured result even if the margin is missed.
+- **Episode isolation.** A layout contributes separate two-visit stores.
+  Each event has one short and one long episode per layout. Actual gaps are
+  measured between usable sightings of each look-alike that persists across
+  the gap. Camera path length, visits, marked side, query references and
+  query times vary. Binary identity requests are balanced within each
+  template. Defined left/right requests occur in mirrored pairs. The paired
+  gap design and whole-layout bootstrap keep all related episodes together.
+- **Appearance.** Palette ranges, texture families, and mark styles are
+  disjoint across splits. An ordinary colour or texture that is unique so
+  far can still belong to an unseen or newly added replacement. It does
+  not resolve a broken identity chain. A visible protected finish uses a
+  recognizably distinct material family reserved for one item per episode.
+  That documented scene constraint permits re-identification by appearance.
+  Look-alike marks and continuous sightings remain separate evidence.
+- **Position calibration.** Score against the bin center. The primary
+  tolerance is 0.33 m, half the smallest 0.66 m bin width. The 0.20 m and
+  0.50 m values are sensitivity checks. These values do not depend on the
+  estimator's residuals or baseline scores. Fit the shared width, height,
+  and depth prior by per-instance medians on calibration layouts only.
+  Compare near-surface and centre estimates with oracle visible boxes and
+  the corresponding jittered boxes. Report errors and missed estimates on
+  both dev halves. The centre estimate assumes floor-supported,
+  room-axis-aligned bins, using the observed faces and the frozen size prior.
+- **Release.** Both v3 manifests record the generator and metadata probe
+  commits. Test stays sealed pending matching threshold selection. Only
+  dev evaluation artifacts go into Git. The generator and answerability
+  oracle remain independent of matching and use no matcher thresholds.

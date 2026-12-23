@@ -1,6 +1,7 @@
 """Join saved predictions with private dev truth and audit left/right labels."""
 
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Literal
 
@@ -90,7 +91,12 @@ def _validate_label(label: Label, query: Query) -> None:
 
 
 def score_saved(
-    predictions: Path, dataset: Path, rooms: tuple[str, ...], *, audit: bool = False
+    predictions: Path,
+    dataset: Path,
+    rooms: tuple[str, ...],
+    *,
+    audit: bool = False,
+    sources: Iterable[tuple[str, Path, Path]] | None = None,
 ) -> tuple[list[Scored], Counter[str]]:
     pending: dict[tuple[str, int], PredictionRecord] = {}
     with predictions.open(encoding="utf-8") as stream:
@@ -102,9 +108,17 @@ def score_saved(
             pending[key] = row
     scored = []
     reasons: Counter[str] = Counter()
-    for room in rooms:
-        store, queries = load_binary_inputs(dataset / "inputs" / room)
-        private = dataset / "private" / room
+    locations = (
+        sources
+        if sources is not None
+        else (
+            (room, dataset / "inputs" / room, dataset / "private" / room)
+            for room in rooms
+        )
+    )
+    for layout, public, private in locations:
+        room = public.name
+        store, queries = load_binary_inputs(public)
         truth = {}
         if audit:
             with (private / "frame_truth.jsonl").open(encoding="utf-8") as stream:
@@ -125,7 +139,7 @@ def score_saved(
                 view.validate_answer(prediction)
                 scored.append(
                     Scored(
-                        room,
+                        layout,
                         query.kind,
                         prediction.confidence,
                         Outcome(label.true_answer, label.answerable, prediction.answer),

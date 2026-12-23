@@ -1,0 +1,136 @@
+{
+  "version": 3,
+  "split": "test",
+  "metadata_probe_commit": "99d68bd2c83e6d361f7a15108b4fedf29fc90f0d",
+  "generator_commit": "314a4c92f8baf92fb5479b43a2f97d2744a2b376",
+  "rooms": [
+    {
+      "room_id": "v3test-00",
+      "seed": 105101
+    },
+    {
+      "room_id": "v3test-01",
+      "seed": 105102
+    },
+    {
+      "room_id": "v3test-02",
+      "seed": 105103
+    },
+    {
+      "room_id": "v3test-03",
+      "seed": 105104
+    },
+    {
+      "room_id": "v3test-04",
+      "seed": 105105
+    },
+    {
+      "room_id": "v3test-05",
+      "seed": 105106
+    },
+    {
+      "room_id": "v3test-06",
+      "seed": 105107
+    },
+    {
+      "room_id": "v3test-07",
+      "seed": 105108
+    },
+    {
+      "room_id": "v3test-08",
+      "seed": 105109
+    },
+    {
+      "room_id": "v3test-09",
+      "seed": 105110
+    },
+    {
+      "room_id": "v3test-10",
+      "seed": 105111
+    },
+    {
+      "room_id": "v3test-11",
+      "seed": 105112
+    },
+    {
+      "room_id": "v3test-12",
+      "seed": 105113
+    },
+    {
+      "room_id": "v3test-13",
+      "seed": 105114
+    },
+    {
+      "room_id": "v3test-14",
+      "seed": 105115
+    },
+    {
+      "room_id": "v3test-15",
+      "seed": 105116
+    },
+    {
+      "room_id": "v3test-16",
+      "seed": 105117
+    },
+    {
+      "room_id": "v3test-17",
+      "seed": 105118
+    },
+    {
+      "room_id": "v3test-18",
+      "seed": 105119
+    },
+    {
+      "room_id": "v3test-19",
+      "seed": 105120
+    },
+    {
+      "room_id": "v3test-20",
+      "seed": 105121
+    },
+    {
+      "room_id": "v3test-21",
+      "seed": 105122
+    },
+    {
+      "room_id": "v3test-22",
+      "seed": 105123
+    },
+    {
+      "room_id": "v3test-23",
+      "seed": 105124
+    },
+    {
+      "room_id": "v3test-24",
+      "seed": 105125
+    },
+    {
+      "room_id": "v3test-25",
+      "seed": 105126
+    },
+    {
+      "room_id": "v3test-26",
+      "seed": 105127
+    },
+    {
+      "room_id": "v3test-27",
+      "seed": 105128
+    },
+    {
+      "room_id": "v3test-28",
+      "seed": 105129
+    },
+    {
+      "room_id": "v3test-29",
+      "seed": 105130
+    },
+    {
+      "room_id": "v3test-30",
+      "seed": 105131
+    },
+    {
+      "room_id": "v3test-31",
+      "seed": 105132
+    }
+  ]
+}

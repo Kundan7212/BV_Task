@@ -50,7 +50,7 @@ def _estimate(estimate: Estimate) -> str:
     return f"{estimate.value:.1%} [{lo:.1%}, {hi:.1%}]"
 
 
-def _table(results: dict[str, dict[str, Results]]) -> str:
+def results_table(results: dict[str, dict[str, Results]]) -> str:
     lines = [
         "| Baseline | Query type | Accuracy [95% CI] | Coverage [95% CI] | Correct abstentions | "
         "Correct abstention rate [95% CI] | Coverage at 80% target | Accuracy at target [95% CI] |",
@@ -177,7 +177,7 @@ def run(dataset: Path, output: Path, config: Path = Path("configs")) -> str:
         (stage / "summary.json").write_text(
             json.dumps(summary, indent=2) + "\n", encoding="utf-8"
         )
-        table = _table(results)
+        table = results_table(results)
         table += "\n| Left/right oracle decision | Queries |\n| --- | ---: |\n"
         table += "".join(
             f"| {reason.replace('_', ' ')} | {n} |\n" for reason, n in reasons.items()

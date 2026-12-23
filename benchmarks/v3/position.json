@@ -1,0 +1,177 @@
+{
+  "prior": {
+    "width_m": 0.7122632620721092,
+    "height_m": 0.6217907532290023,
+    "depth_m": 0.6649161548512215
+  },
+  "prior_objects": 832,
+  "calibration_layouts": [
+    "v3dev-26",
+    "v3dev-04",
+    "v3dev-05",
+    "v3dev-09",
+    "v3dev-27",
+    "v3dev-06",
+    "v3dev-19",
+    "v3dev-28",
+    "v3dev-03",
+    "v3dev-16",
+    "v3dev-15",
+    "v3dev-21",
+    "v3dev-17",
+    "v3dev-14",
+    "v3dev-24",
+    "v3dev-12"
+  ],
+  "held_back_layouts": [
+    "v3dev-25",
+    "v3dev-20",
+    "v3dev-29",
+    "v3dev-31",
+    "v3dev-10",
+    "v3dev-13",
+    "v3dev-08",
+    "v3dev-11",
+    "v3dev-00",
+    "v3dev-23",
+    "v3dev-30",
+    "v3dev-22",
+    "v3dev-07",
+    "v3dev-01",
+    "v3dev-18",
+    "v3dev-02"
+  ],
+  "fixed_primary_tolerance_m": 0.33,
+  "calibration": {
+    "bin_centre/jittered_boxes": {
+      "eligible": 11303,
+      "estimated": 11299,
+      "missing_estimates": 4,
+      "distance_m": {
+        "p10": 0.019251659086424882,
+        "p50": 0.032502407791689406,
+        "p90": 0.14182169713204684,
+        "p95": 0.9800878414533084
+      },
+      "fraction_within_tolerance_of_eligible": {
+        "0.20": 0.9181633194727064,
+        "0.33": 0.9217906750420243,
+        "0.50": 0.9228523400867027
+      }
+    },
+    "bin_centre/oracle_boxes": {
+      "eligible": 11303,
+      "estimated": 11302,
+      "missing_estimates": 1,
+      "distance_m": {
+        "p10": 0.01832281368085403,
+        "p50": 0.03073201454771882,
+        "p90": 0.1363341040804588,
+        "p95": 0.9878019050131147
+      },
+      "fraction_within_tolerance_of_eligible": {
+        "0.20": 0.9194904007785544,
+        "0.33": 0.9221445633902504,
+        "0.50": 0.9225869238255331
+      }
+    },
+    "near_surface/jittered_boxes": {
+      "eligible": 11303,
+      "estimated": 11302,
+      "missing_estimates": 1,
+      "distance_m": {
+        "p10": 0.3375748494794991,
+        "p50": 0.3827477410241136,
+        "p90": 0.4648221103213785,
+        "p95": 1.11902658476852
+      },
+      "fraction_within_tolerance_of_eligible": {
+        "0.20": 0.0,
+        "0.33": 0.0620189330266301,
+        "0.50": 0.9189595682562152
+      }
+    },
+    "near_surface/oracle_boxes": {
+      "eligible": 11303,
+      "estimated": 11302,
+      "missing_estimates": 1,
+      "distance_m": {
+        "p10": 0.3390437123925962,
+        "p50": 0.38161439615200843,
+        "p90": 0.4556399407196481,
+        "p95": 1.1309127758582227
+      },
+      "fraction_within_tolerance_of_eligible": {
+        "0.20": 0.0,
+        "0.33": 0.050782977970450324,
+        "0.50": 0.9209944262585155
+      }
+    }
+  },
+  "held_back": {
+    "bin_centre/jittered_boxes": {
+      "eligible": 11025,
+      "estimated": 11021,
+      "missing_estimates": 4,
+      "distance_m": {
+        "p10": 0.018898836956883137,
+        "p50": 0.03301617812509026,
+        "p90": 0.13115053308593874,
+        "p95": 0.9725952361129322
+      },
+      "fraction_within_tolerance_of_eligible": {
+        "0.20": 0.9207256235827664,
+        "0.33": 0.92281179138322,
+        "0.50": 0.9243537414965987
+      }
+    },
+    "bin_centre/oracle_boxes": {
+      "eligible": 11025,
+      "estimated": 11025,
+      "missing_estimates": 0,
+      "distance_m": {
+        "p10": 0.018044854379436558,
+        "p50": 0.030995049316318742,
+        "p90": 0.12750184634030276,
+        "p95": 0.9804501460361116
+      },
+      "fraction_within_tolerance_of_eligible": {
+        "0.20": 0.9201814058956916,
+        "0.33": 0.9217233560090703,
+        "0.50": 0.9226303854875283
+      }
+    },
+    "near_surface/jittered_boxes": {
+      "eligible": 11025,
+      "estimated": 11024,
+      "missing_estimates": 1,
+      "distance_m": {
+        "p10": 0.3369686284427836,
+        "p50": 0.3810389144529483,
+        "p90": 0.4645687964460438,
+        "p95": 1.1155690632719046
+      },
+      "fraction_within_tolerance_of_eligible": {
+        "0.20": 0.0,
+        "0.33": 0.060136054421768705,
+        "0.50": 0.9210884353741496
+      }
+    },
+    "near_surface/oracle_boxes": {
+      "eligible": 11025,
+      "estimated": 11025,
+      "missing_estimates": 0,
+      "distance_m": {
+        "p10": 0.3385218657246963,
+        "p50": 0.38055585021622657,
+        "p90": 0.45705112639699624,
+        "p95": 1.1224834130677253
+      },
+      "fraction_within_tolerance_of_eligible": {
+        "0.20": 0.0,
+        "0.33": 0.050249433106575966,
+        "0.50": 0.9202721088435374
+      }
+    }
+  }
+}

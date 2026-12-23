@@ -1,0 +1,136 @@
+{
+  "version": 3,
+  "split": "dev",
+  "metadata_probe_commit": "99d68bd2c83e6d361f7a15108b4fedf29fc90f0d",
+  "generator_commit": "314a4c92f8baf92fb5479b43a2f97d2744a2b376",
+  "rooms": [
+    {
+      "room_id": "v3dev-00",
+      "seed": 81101
+    },
+    {
+      "room_id": "v3dev-01",
+      "seed": 81102
+    },
+    {
+      "room_id": "v3dev-02",
+      "seed": 81103
+    },
+    {
+      "room_id": "v3dev-03",
+      "seed": 81104
+    },
+    {
+      "room_id": "v3dev-04",
+      "seed": 81105
+    },
+    {
+      "room_id": "v3dev-05",
+      "seed": 81106
+    },
+    {
+      "room_id": "v3dev-06",
+      "seed": 81107
+    },
+    {
+      "room_id": "v3dev-07",
+      "seed": 81108
+    },
+    {
+      "room_id": "v3dev-08",
+      "seed": 81109
+    },
+    {
+      "room_id": "v3dev-09",
+      "seed": 81110
+    },
+    {
+      "room_id": "v3dev-10",
+      "seed": 81111
+    },
+    {
+      "room_id": "v3dev-11",
+      "seed": 81112
+    },
+    {
+      "room_id": "v3dev-12",
+      "seed": 81113
+    },
+    {
+      "room_id": "v3dev-13",
+      "seed": 81114
+    },
+    {
+      "room_id": "v3dev-14",
+      "seed": 81115
+    },
+    {
+      "room_id": "v3dev-15",
+      "seed": 81116
+    },
+    {
+      "room_id": "v3dev-16",
+      "seed": 81117
+    },
+    {
+      "room_id": "v3dev-17",
+      "seed": 81118
+    },
+    {
+      "room_id": "v3dev-18",
+      "seed": 81119
+    },
+    {
+      "room_id": "v3dev-19",
+      "seed": 81120
+    },
+    {
+      "room_id": "v3dev-20",
+      "seed": 81121
+    },
+    {
+      "room_id": "v3dev-21",
+      "seed": 81122
+    },
+    {
+      "room_id": "v3dev-22",
+      "seed": 81123
+    },
+    {
+      "room_id": "v3dev-23",
+      "seed": 81124
+    },
+    {
+      "room_id": "v3dev-24",
+      "seed": 81125
+    },
+    {
+      "room_id": "v3dev-25",
+      "seed": 81126
+    },
+    {
+      "room_id": "v3dev-26",
+      "seed": 81127
+    },
+    {
+      "room_id": "v3dev-27",
+      "seed": 81128
+    },
+    {
+      "room_id": "v3dev-28",
+      "seed": 81129
+    },
+    {
+      "room_id": "v3dev-29",
+      "seed": 81130
+    },
+    {
+      "room_id": "v3dev-30",
+      "seed": 81131
+    },
+    {
+      "room_id": "v3dev-31",
+      "seed": 81132
+    }
+  ]
+}

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from math import dist
 from typing import Literal
 
-from spatialmem.baselines.observations import Sighting, measure
+from spatialmem.baselines.observations import Sighting, SizePrior, measure
 from spatialmem.data.arrays import ArrayFrame, ArrayFrameStore
 from spatialmem.data.store import QueryFrames
 from spatialmem.query.records import (
@@ -65,8 +65,11 @@ class Track:
 class BaselineRunner:
     """A room-scoped cache of measurements from frames already permitted by the store."""
 
-    def __init__(self, store: ArrayFrameStore, method: Baseline) -> None:
+    def __init__(
+        self, store: ArrayFrameStore, method: Baseline, prior: SizePrior | None = None
+    ) -> None:
         self._store, self._method = store, method
+        self._prior = prior
         self._measurements: dict[str, dict[str, Sighting]] = {}
 
     def predict(self, query: Query) -> Answer:
@@ -83,7 +86,7 @@ class BaselineRunner:
         self, view: QueryFrames[ArrayFrame], frame_id: str
     ) -> dict[str, Sighting]:
         if frame_id not in self._measurements:
-            self._measurements[frame_id] = measure(view.frame(frame_id))
+            self._measurements[frame_id] = measure(view.frame(frame_id), self._prior)
         return self._measurements[frame_id]
 
     def _latest(self, view: QueryFrames[ArrayFrame], query: Query) -> Answer:
