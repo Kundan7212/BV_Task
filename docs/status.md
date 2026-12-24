@@ -10,7 +10,8 @@
 - [x] Memory, matching, three queries, abstention
 - [x] Alternative design, threshold selection, freeze
 - [x] Four dev failures, matched swap rates, and an answered overturn
-- [ ] Final test and report PDF
+- [x] Final test evaluation
+- [ ] Report PDF
 - [x] Clean-clone dev reproduction
 - [x] Hosted CI confirmed for the reviewed code
 - [ ] Reviewer access
@@ -420,3 +421,23 @@ again on each run.
 `docker build -t spatialmem-review .` succeeded locally, as did the offline
 Docker build. The hosted workflow passed on the reviewed code commit
 `03f756d`. [GitHub Actions run 6](https://github.com/Kundan7212/BV_Task/actions/runs/51535781514)
+
+## Sealed test evaluation
+
+Release gate `10bf641` was pushed before test generation. The initial
+generation stopped at a NumPy cast error before publishing a dataset or
+producing predictions. Renderer correction `b4c1aff` passed
+[GitHub Actions run 10](https://github.com/Kundan7212/BV_Task/actions/runs/51558720051)
+before the authorized retry. The complete dev regeneration matched every
+array, query and label. [Renderer decision](decisions.md#renderer-correction-before-the-first-test-evaluation)
+
+Test generation completed for 32 layouts and 512 episodes. The evaluator
+ran once with the test volume read-only, scoring 10,240 queries per method.
+The model, settings, thresholds, labeler and scorer were unchanged. At 80%
+overall coverage, memory scored 62.12% strict and 91.05% label accuracy.
+Each method checked 1,404 query prefixes under future-frame insertion,
+modification and deletion, with zero changed answers or future payload reads.
+The output files are preserved as written by the evaluator.
+[Per-type results](../benchmarks/final-test/results.md) ·
+[Risk–coverage curves](../benchmarks/final-test/risk-coverage.csv) ·
+[Swap rates, timing and audit summary](../benchmarks/final-test/summary.json)

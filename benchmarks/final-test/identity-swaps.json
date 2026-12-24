@@ -1,0 +1,108 @@
+{
+  "common_selection_per_gap": 152,
+  "comparable_methods": [
+    "memory",
+    "greedy",
+    "last-sighting"
+  ],
+  "methods": {
+    "memory": {
+      "short": {
+        "eligible": 224,
+        "available": 189,
+        "answered": 152,
+        "coverage": 0.6785714285714286,
+        "swaps": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "long": {
+        "eligible": 224,
+        "available": 188,
+        "answered": 152,
+        "coverage": 0.6785714285714286,
+        "swaps": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "greedy": {
+      "short": {
+        "eligible": 224,
+        "available": 189,
+        "answered": 152,
+        "coverage": 0.6785714285714286,
+        "swaps": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "long": {
+        "eligible": 224,
+        "available": 193,
+        "answered": 152,
+        "coverage": 0.6785714285714286,
+        "swaps": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "latest-view": {
+      "short": {
+        "eligible": 224,
+        "available": 0,
+        "answered": 0,
+        "coverage": 0.0,
+        "swaps": 0,
+        "rate": null,
+        "ci95": null
+      },
+      "long": {
+        "eligible": 224,
+        "available": 0,
+        "answered": 0,
+        "coverage": 0.0,
+        "swaps": 0,
+        "rate": null,
+        "ci95": null
+      }
+    },
+    "last-sighting": {
+      "short": {
+        "eligible": 224,
+        "available": 152,
+        "answered": 152,
+        "coverage": 0.6785714285714286,
+        "swaps": 25,
+        "rate": 0.16447368421052633,
+        "ci95": [
+          0.136986301369863,
+          0.1910828025477707
+        ]
+      },
+      "long": {
+        "eligible": 224,
+        "available": 159,
+        "answered": 152,
+        "coverage": 0.6785714285714286,
+        "swaps": 24,
+        "rate": 0.15789473684210525,
+        "ci95": [
+          0.12751677852348994,
+          0.18705152007426318
+        ]
+      }
+    }
+  }
+}

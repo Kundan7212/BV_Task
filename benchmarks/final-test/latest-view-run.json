@@ -1,0 +1,18 @@
+{
+  "prediction_and_swap_proposals_s": 3.375,
+  "prediction_peak_cpu_rss_mib": 51.68,
+  "future_audit_s": 4.671,
+  "future_queries_checked": {
+    "same_object": 468,
+    "left_right": 468,
+    "last_seen": 468
+  },
+  "future_mutations_per_query": [
+    "add",
+    "modify",
+    "delete"
+  ],
+  "future_changed_answers": 0,
+  "future_payload_reads": 0,
+  "peak_gpu_memory_mib": 0
+}
