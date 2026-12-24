@@ -1,0 +1,64 @@
+{
+  "episode": "v3dev-25-1b0b8dbf5e943c7d",
+  "query_index": 2,
+  "memory": {
+    "answer": "right",
+    "confidence": 0.9999999999999996,
+    "supporting_frame_ids": [
+      "v3dev-25-1b0b8dbf5e943c7d-007cc61372eff3d2",
+      "v3dev-25-1b0b8dbf5e943c7d-0649e4e06ebf3f2d",
+      "v3dev-25-1b0b8dbf5e943c7d-2df8c2be55d61b83",
+      "v3dev-25-1b0b8dbf5e943c7d-6953d39ff353f699",
+      "v3dev-25-1b0b8dbf5e943c7d-8a24e2f7da148454",
+      "v3dev-25-1b0b8dbf5e943c7d-8ca72935bee9aa2e",
+      "v3dev-25-1b0b8dbf5e943c7d-911b9c8054b3f1be",
+      "v3dev-25-1b0b8dbf5e943c7d-a45a940dc8371a5a",
+      "v3dev-25-1b0b8dbf5e943c7d-b7f8882ba50c02cf",
+      "v3dev-25-1b0b8dbf5e943c7d-b9fb3a0d3b55a812",
+      "v3dev-25-1b0b8dbf5e943c7d-d6a0d5389a7641f2",
+      "v3dev-25-1b0b8dbf5e943c7d-e4aca01a650695d5",
+      "v3dev-25-1b0b8dbf5e943c7d-f823fc86e5bde888"
+    ],
+    "kind": "left_right"
+  },
+  "greedy": {
+    "answer": "right",
+    "confidence": 0.8156565656565656,
+    "supporting_frame_ids": [
+      "v3dev-25-1b0b8dbf5e943c7d-007cc61372eff3d2",
+      "v3dev-25-1b0b8dbf5e943c7d-0649e4e06ebf3f2d",
+      "v3dev-25-1b0b8dbf5e943c7d-2df8c2be55d61b83",
+      "v3dev-25-1b0b8dbf5e943c7d-6953d39ff353f699",
+      "v3dev-25-1b0b8dbf5e943c7d-8a24e2f7da148454",
+      "v3dev-25-1b0b8dbf5e943c7d-8ca72935bee9aa2e",
+      "v3dev-25-1b0b8dbf5e943c7d-911b9c8054b3f1be",
+      "v3dev-25-1b0b8dbf5e943c7d-a45a940dc8371a5a",
+      "v3dev-25-1b0b8dbf5e943c7d-b7f8882ba50c02cf",
+      "v3dev-25-1b0b8dbf5e943c7d-b9fb3a0d3b55a812",
+      "v3dev-25-1b0b8dbf5e943c7d-d6a0d5389a7641f2",
+      "v3dev-25-1b0b8dbf5e943c7d-e4aca01a650695d5",
+      "v3dev-25-1b0b8dbf5e943c7d-f823fc86e5bde888"
+    ],
+    "kind": "left_right"
+  },
+  "operating_memory": "right",
+  "operating_greedy": "unknown",
+  "query": {
+    "t": 56940,
+    "a": {
+      "frame_id": "v3dev-25-1b0b8dbf5e943c7d-8ca72935bee9aa2e",
+      "det_id": "a76b771b2178a44c"
+    },
+    "kind": "left_right",
+    "b": {
+      "frame_id": "v3dev-25-1b0b8dbf5e943c7d-8ca72935bee9aa2e",
+      "det_id": "850b0c4fe2b9b8c5"
+    }
+  },
+  "frames": [
+    {
+      "frame_id": "v3dev-25-1b0b8dbf5e943c7d-8ca72935bee9aa2e",
+      "image": "02-left_right-1.png"
+    }
+  ]
+}

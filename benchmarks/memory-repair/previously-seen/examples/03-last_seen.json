@@ -1,0 +1,83 @@
+{
+  "episode": "v3dev-25-1b0b8dbf5e943c7d",
+  "query_index": 5,
+  "memory": {
+    "answer": {
+      "position": [
+        4.386568461124114,
+        0.3108953766145012,
+        3.5080165216524533
+      ],
+      "timestamp": 1630
+    },
+    "confidence": 0.9288046281699899,
+    "supporting_frame_ids": [
+      "v3dev-25-1b0b8dbf5e943c7d-007cc61372eff3d2",
+      "v3dev-25-1b0b8dbf5e943c7d-0649e4e06ebf3f2d",
+      "v3dev-25-1b0b8dbf5e943c7d-2df8c2be55d61b83",
+      "v3dev-25-1b0b8dbf5e943c7d-6953d39ff353f699",
+      "v3dev-25-1b0b8dbf5e943c7d-8a24e2f7da148454",
+      "v3dev-25-1b0b8dbf5e943c7d-911b9c8054b3f1be",
+      "v3dev-25-1b0b8dbf5e943c7d-a45a940dc8371a5a",
+      "v3dev-25-1b0b8dbf5e943c7d-b7f8882ba50c02cf",
+      "v3dev-25-1b0b8dbf5e943c7d-b9fb3a0d3b55a812",
+      "v3dev-25-1b0b8dbf5e943c7d-d6a0d5389a7641f2",
+      "v3dev-25-1b0b8dbf5e943c7d-e4aca01a650695d5",
+      "v3dev-25-1b0b8dbf5e943c7d-f823fc86e5bde888"
+    ],
+    "kind": "last_seen"
+  },
+  "greedy": {
+    "answer": {
+      "position": [
+        4.386568461124114,
+        0.3108953766145012,
+        3.5080165216524533
+      ],
+      "timestamp": 1630
+    },
+    "confidence": 0.6658163265306123,
+    "supporting_frame_ids": [
+      "v3dev-25-1b0b8dbf5e943c7d-007cc61372eff3d2",
+      "v3dev-25-1b0b8dbf5e943c7d-0649e4e06ebf3f2d",
+      "v3dev-25-1b0b8dbf5e943c7d-2df8c2be55d61b83",
+      "v3dev-25-1b0b8dbf5e943c7d-6953d39ff353f699",
+      "v3dev-25-1b0b8dbf5e943c7d-8a24e2f7da148454",
+      "v3dev-25-1b0b8dbf5e943c7d-911b9c8054b3f1be",
+      "v3dev-25-1b0b8dbf5e943c7d-a45a940dc8371a5a",
+      "v3dev-25-1b0b8dbf5e943c7d-b7f8882ba50c02cf",
+      "v3dev-25-1b0b8dbf5e943c7d-b9fb3a0d3b55a812",
+      "v3dev-25-1b0b8dbf5e943c7d-d6a0d5389a7641f2",
+      "v3dev-25-1b0b8dbf5e943c7d-e4aca01a650695d5",
+      "v3dev-25-1b0b8dbf5e943c7d-f823fc86e5bde888"
+    ],
+    "kind": "last_seen"
+  },
+  "operating_memory": {
+    "position": [
+      4.386568461124114,
+      0.3108953766145012,
+      3.5080165216524533
+    ],
+    "timestamp": 1630
+  },
+  "operating_greedy": "unknown",
+  "query": {
+    "t": 56901,
+    "a": {
+      "frame_id": "v3dev-25-1b0b8dbf5e943c7d-0649e4e06ebf3f2d",
+      "det_id": "5f1a6dcc5df4e84a"
+    },
+    "kind": "last_seen"
+  },
+  "frames": [
+    {
+      "frame_id": "v3dev-25-1b0b8dbf5e943c7d-0649e4e06ebf3f2d",
+      "image": "03-last_seen-1.png"
+    },
+    {
+      "frame_id": "v3dev-25-1b0b8dbf5e943c7d-911b9c8054b3f1be",
+      "image": "03-last_seen-2.png"
+    }
+  ]
+}

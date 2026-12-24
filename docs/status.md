@@ -261,3 +261,36 @@ Success: no issues found in 59 source files
 pytest -q
 47 passed in 28.56s
 ```
+
+### Previously seen dev
+
+The four methods ran once on the other 16 dev layouts after the fitted
+parameters and selected settings were committed in `760305a`. These layouts
+had already been evaluated in `c86f0a9`. The run completed without a rerun.
+
+```text
+python -m spatialmem.eval.memory_repair previously-seen --dataset /benchmark/dev --output results/memory-repair/previously-seen
+Memory/greedy disagreements: 1305
+```
+
+At 60% overall coverage memory scored 94.08% and greedy scored 92.77%.
+At 80% overall coverage greedy scored 90.50% and memory scored 89.67%.
+Greedy led on identity at both targets. Memory reached 94.06% left/right
+accuracy at 80% coverage. Greedy's raw left/right coverage was 74.80%.
+The [results table](../benchmarks/memory-repair/previously-seen/results.md)
+includes both baselines, every query type and both targets. Measured
+prediction times were 18.409 s for memory, 5.710 s for greedy, 1.340 s for
+latest-view and 6.821 s for last-sighting.
+
+**Open citation issue.** The unrelated-track regression passes, but memory
+still cited all 40,394 available frame references across all 3,452 answered
+queries at its operating threshold. The repair excludes disconnected tracks.
+It still cites the full provenance of connected competitors and did not
+reduce the citation count on these layouts. The committed method and settings
+were kept fixed after the run.
+
+The [disagreement file](../benchmarks/memory-repair/previously-seen/disagreements.jsonl)
+lists 629 queries where only memory answered and 676 where only greedy
+answered. In the four saved examples, both raw candidates agree and the
+operating cutoffs produce the disagreement. The [example index](../benchmarks/memory-repair/previously-seen/examples/README.md)
+links the query inputs, raw candidates and corresponding RGB frames.
