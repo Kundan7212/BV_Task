@@ -1,4 +1,4 @@
-"""Measure fixed 3RScan box projections, visual identity and position persistence."""
+"""Check fixed 3RScan box projections and measure visual identity."""
 
 import argparse
 import hashlib
@@ -9,9 +9,10 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from three_rscan_observations import Crop, boxes, colour, observations, transform
+from three_rscan_observations import Box, Crop, boxes, colour, observations, transform
 
 TOLERANCE = 0.33
+ScoreRow = tuple[int, bool, float, int]
 
 
 def candidates(room: dict, visit: dict, reference: dict, rescan: dict) -> tuple:
@@ -66,7 +67,7 @@ def xfeat_score(model: object, a: Crop, b: Crop) -> int:
     return int((in_mask(p, a.mask) & in_mask(q, b.mask)).sum())
 
 
-def aucs(rows: list[tuple[int, bool, float, int]], n: int, field: int) -> dict:
+def aucs(rows: list[ScoreRow], n: int, field: int) -> dict:
     if not rows:
         return {"auc": None, "ci95": None, "valid_replicates": 0}
     ordered = sorted(rows, key=lambda row: row[field])
@@ -90,6 +91,55 @@ def aucs(rows: list[tuple[int, bool, float, int]], n: int, field: int) -> dict:
     }
 
 
+def score_pair(model: object, env: int, same: bool, a: Crop, b: Crop) -> ScoreRow:
+    from spatialmem.memory.appearance import appearance_distance
+
+    return (
+        env,
+        same,
+        -appearance_distance(colour(a), colour(b)),
+        xfeat_score(model, a, b),
+    )
+
+
+def same_scan_control(
+    model: object,
+    env: int,
+    gallery: dict[int, list[Crop]],
+    annotations: dict[int, Box],
+    rejected: set[int],
+    rows: list[ScoreRow],
+    missing: Counter[str],
+) -> None:
+    by_frame = {(i, crop.frame): crop for i, crops in gallery.items() for crop in crops}
+    for i, crops in sorted(gallery.items()):
+        if i in rejected:
+            continue
+        if len(crops) < 2:
+            missing["no_second_frame"] += 1
+            continue
+        anchor, target = crops[:2]
+        assert anchor.frame != target.frame
+        other = next(
+            (
+                j
+                for j in sorted(gallery)
+                if j != i
+                and j not in rejected
+                and annotations[j].category == annotations[i].category
+                and (j, target.frame) in by_frame
+            ),
+            None,
+        )
+        if other is None:
+            missing["no_same_category_negative_in_target_frame"] += 1
+            continue
+        rows.append(score_pair(model, env, True, anchor, target))
+        rows.append(
+            score_pair(model, env, False, anchor, by_frame[other, target.frame])
+        )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("datasets/3rscan"))
@@ -104,17 +154,21 @@ def main() -> None:
         "--limit", type=int, help="make overlays for the first N environments; QA only"
     )
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--part-a-only", action="store_true")
     args = parser.parse_args()
     if not args.qa_only and (args.output is None or args.limit is not None):
         parser.error("scoring requires --output and the full selection")
+    if not args.qa_only and args.output.exists():
+        parser.error("scoring requires a new output file")
     selection = json.loads(args.selection.read_bytes())
     data = (args.root / "3RScan.json").read_bytes()
     if hashlib.sha256(data).hexdigest() != selection["metadata_sha256"]:
         raise ValueError("metadata differs from the frozen selection")
     rooms = {room["reference"]: room for room in json.loads(data)}
-    results = {"stayed": [], "moved": []}
-    persistence = {k: Counter() for k in ("stayed", "moved", "removed")}
+    results = {"stayed": [], "moved": [], "same_scan_control": []}
     missing = {k: Counter() for k in results}
+    persistence = {k: Counter() for k in ("stayed", "moved", "removed")}
+    support: Counter[str] = Counter()
     model = None
     if not args.qa_only:
         sys.path.insert(0, str(args.xfeat.resolve()))
@@ -143,26 +197,36 @@ def main() -> None:
                 f"stationary centre alignment failed for {pair['reference']}"
             )
         overlays = args.root / "projection-qa" if args.qa_only else None
-        old = observations(before, np.eye(4), overlays)
-        new = observations(after, align, overlays)
+        audit = None if args.qa_only else support
+        old = observations(before, np.eye(4), overlays, support=audit)
+        new = observations(after, align, overlays, support=audit)
         print(
             f"{before.name}: {len(old)} and {len(new)} projected instances; stationary centre median {np.median(distances):.3f} m",
             flush=True,
         )
         if args.qa_only:
             continue
-        from spatialmem.memory.appearance import appearance_distance
-
-        persistence["removed"]["eligible"] += len(removed)
-        old_col = {i: colour(crop) for i, crop in old.items()}
-        new_col = {i: colour(crop) for i, crop in new.items()}
+        assert model is not None
+        for gallery, annotations in ((old, reference), (new, rescan)):
+            same_scan_control(
+                model,
+                env,
+                gallery,
+                annotations,
+                rejected,
+                results["same_scan_control"],
+                missing["same_scan_control"],
+            )
+        if not args.part_a_only:
+            persistence["removed"]["eligible"] += len(removed)
         for kind, pairs in (("stayed", stayed), ("moved", moved)):
             for a, b in pairs.items():
-                error = np.linalg.norm(
-                    reference[a].center - transform(rescan[b].center, align)
-                )
-                persistence[kind]["eligible"] += 1
-                persistence[kind]["within_0_33_m"] += bool(error <= TOLERANCE)
+                if not args.part_a_only:
+                    error = np.linalg.norm(
+                        reference[a].center - transform(rescan[b].center, align)
+                    )
+                    persistence[kind]["eligible"] += 1
+                    persistence[kind]["within_0_33_m"] += bool(error <= TOLERANCE)
                 if a not in old or b not in new:
                     missing[kind]["no_matched_crops"] += 1
                     continue
@@ -179,20 +243,15 @@ def main() -> None:
                 if other is None:
                     missing[kind]["no_same_category_negative"] += 1
                     continue
-                assert model is not None
                 for target in (b, other):
                     results[kind].append(
-                        (
-                            env,
-                            target == b,
-                            -appearance_distance(old_col[a], new_col[target]),
-                            xfeat_score(model, old[a], new[target]),
-                        )
+                        score_pair(model, env, target == b, old[a][0], new[target][0])
                     )
     if args.qa_only:
         return
     report = {
         "environments": n,
+        "crop_support": dict(support),
         "A_identity": {
             name: {
                 "positive_pairs": len(rows) // 2,
@@ -203,17 +262,19 @@ def main() -> None:
             }
             for name, rows in results.items()
         },
-        "B_position": {
+    }
+    if not args.part_a_only:
+        report["B_position"] = {
             name: {
                 "eligible": c["eligible"],
                 "within_0_33_m": c["within_0_33_m"],
                 "rate": c["within_0_33_m"] / c["eligible"] if c["eligible"] else None,
             }
             for name, c in persistence.items()
-        },
-    }
+        }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    with args.output.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 
 

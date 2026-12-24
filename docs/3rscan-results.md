@@ -16,17 +16,38 @@ foreground from another object in an overlapping box.
 
 ## A. Cross-visit identity discrimination
 
+### Original scores (invalid)
+
+The original projected rectangles and depth masks could retain another
+object or the background, including when the annotated object was occluded.
+They did not verify that the retained depth belonged within the target's 3D
+box. The following scores are kept as a record of the invalid first analysis.
+
 | Annotation stratum | Same / different pairs | Colour AUC (95% environment interval) | XFeat AUC (95% environment interval) |
 | --- | ---: | ---: | ---: |
 | Stayed | 51 / 51 | 0.519 (0.470–0.612) | 0.541 (0.334–0.655) |
 | Moved | 12 / 12 | 0.514 (0.400–0.794) | 0.507 (0.385–0.711) |
 
-Both methods saw identical depth-masked crops. The intervals use 1,000
-whole-environment resamples. All intervals include 0.5, and the results do
-not resolve a difference between methods. The sampling rule yielded no
-matched crops for 228 stayed and 31 moved correspondences. A further 23
-stayed and 15 moved lacked an eligible same-category negative. The AUCs
-therefore describe the evaluable pairs.
+The original sampling yielded no matched crops for 228 stayed and 31 moved
+correspondences. A further 23 stayed and 15 moved lacked a same-category
+negative under the original rule.
+
+### Correction specified after seeing the original results
+
+Before resizing, backproject every pixel kept by the existing depth mask
+into the native scan coordinates. Accept a crop only when at least 50% of
+those points lie inside its annotated oriented 3D box. This is a crop-level
+eligibility check. The box does not remove individual pixels from the mask.
+Colour and XFeat use the same accepted crops. Scan selection, the mask,
+descriptor settings, cross-visit pair selection, and the whole-environment
+bootstrap stay as specified in the original protocol. We rerun Part A once.
+
+The positive control uses the two eligible views with most retained native
+pixels for the same instance within one scan. Ties go to the earlier
+frame. Its negative is the lowest-ID eligible other instance of the same
+category in the second view's frame. This puts the positive and negative in
+the same target frame. Controls from both scans remain clustered by
+environment for the confidence intervals.
 
 ## B. Position persistence
 
@@ -37,7 +58,8 @@ therefore describe the evaluable pairs.
 | Removed | 0/13 | 0.0% |
 
 Stayed and moved compare reference and aligned rescan annotated centres.
-Removed counts explicit absences. An annotated move can remain within
+The 0/13 result for removed objects is true by definition. These are
+explicit absences and have no rescan position. An annotated move can remain within
 0.33 m if it is small or mostly rotational. This table measures whether the
 position persisted, independently of any estimator's localization error.
 

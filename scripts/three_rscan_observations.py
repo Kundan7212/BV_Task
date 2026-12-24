@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from dataclasses import dataclass
 from itertools import product
 from pathlib import Path
@@ -24,6 +25,8 @@ class Box:
     category: str
     center: Float
     corners: Float
+    axes: Float
+    half_lengths: Float
 
 
 @dataclass(frozen=True)
@@ -60,6 +63,8 @@ def boxes(scan: Path) -> dict[int, Box]:
                 group["label"].strip().casefold(),
                 center,
                 center + (signs * lengths) @ axes,
+                axes,
+                lengths / 2,
             )
     return out
 
@@ -95,6 +100,15 @@ def depth_mask(depth: Float) -> NDArray[np.bool_]:
     )
 
 
+def enough_points_inside(points: Float, box: Box) -> bool:
+    """Check support in native scan coordinates without altering the mask."""
+    if not len(points):
+        return False
+    local = np.linalg.solve(box.axes.T, (points - box.center).T).T
+    inside = np.all(np.abs(local) <= box.half_lengths, axis=1)
+    return bool(2 * np.count_nonzero(inside) >= len(points))
+
+
 def masked_crop(
     rgb: NDArray[np.uint8],
     depth: Float,
@@ -103,6 +117,8 @@ def masked_crop(
     k: Float,
     align: Float,
     frame: str,
+    box: Box,
+    support: Counter[str] | None,
 ) -> Crop | None:
     x0, y0, x1, y1 = coords
     patch = depth[y0:y1, x0:x1]
@@ -110,6 +126,21 @@ def masked_crop(
     native_pixels = int(mask.sum())
     if native_pixels < PIXELS:
         return None
+    if support is not None:
+        support["depth_eligible"] += 1
+        rows, cols = np.nonzero(mask)
+        z = patch[rows, cols]
+        camera = np.column_stack(
+            (
+                (cols + x0 - k[0, 2]) * z / k[0, 0],
+                (rows + y0 - k[1, 2]) * z / k[1, 1],
+                z,
+            )
+        )
+        if not enough_points_inside(transform(camera, pose), box):
+            support["rejected_3d_support"] += 1
+            return None
+        support["accepted_3d_support"] += 1
     w, h = x1 - x0, y1 - y0
     scale = 160 / max(w, h)
     size = max(1, round(w * scale)), max(1, round(h * scale))
@@ -192,10 +223,14 @@ def native_frames(scan: Path):
 
 
 def observations(
-    scan: Path, align: Float, overlays: Path | None = None
-) -> dict[int, Crop]:
+    scan: Path,
+    align: Float,
+    overlays: Path | None = None,
+    *,
+    support: Counter[str] | None = None,
+) -> dict[int, list[Crop]]:
     annotations = boxes(scan)
-    sightings: dict[int, Crop] = {}
+    sightings: dict[int, list[Crop]] = {}
     wrote_overlay = False
     for frame, pose, k, rgb, depth, image in native_frames(scan):
         inverse_pose = np.linalg.inv(pose)
@@ -204,14 +239,10 @@ def observations(
             coords = rectangle(box.corners, inverse_pose, k, image.shape)
             if coords is None:
                 continue
-            crop = masked_crop(rgb, depth, coords, pose, k, align, frame)
+            crop = masked_crop(rgb, depth, coords, pose, k, align, frame, box, support)
             if crop is None:
                 continue
-            if (
-                index not in sightings
-                or crop.native_pixels > sightings[index].native_pixels
-            ):
-                sightings[index] = crop
+            sightings.setdefault(index, []).append(crop)
             drawn.append((index, coords))
         if overlays is not None and drawn and not wrote_overlay:
             for index, (x0, y0, x1, y1) in drawn:
@@ -229,6 +260,8 @@ def observations(
             if not cv2.imwrite(str(overlays / f"{scan.name}-{frame}.png"), image):
                 raise OSError("failed to save a local projection overlay")
             wrote_overlay = True
-    if not sightings:
+    if not sightings and support is None:
         raise ValueError(f"no eligible projected observations for {scan.name}")
+    for crops in sightings.values():
+        crops.sort(key=lambda crop: (-crop.native_pixels, crop.frame))
     return sightings
