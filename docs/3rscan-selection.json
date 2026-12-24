@@ -1,0 +1,35 @@
+{
+  "metadata_sha256": "674a00f50f76b198b9de44efd86c390fea3da37ba8f12cf8ccd00045e265fa64",
+  "environments": [
+    {
+      "split": "train",
+      "reference": "4fbad329-465b-2a5d-8401-a3f550ef3de5",
+      "rescan": "185d7421-3698-223c-8b02-a4befeb2dab9"
+    },
+    {
+      "split": "train",
+      "reference": "751a55a1-fe61-2c3b-8df5-925bfeac2496",
+      "rescan": "751a557f-fe61-2c3b-8f60-a1ba913060c4"
+    },
+    {
+      "split": "train",
+      "reference": "cf00577c-b8f0-2aa8-869e-175d8b655d12",
+      "rescan": "cf00577e-b8f0-2aa8-8751-be34df30341f"
+    },
+    {
+      "split": "validation",
+      "reference": "0988ea72-eb32-2e61-8344-99e2283c2728",
+      "rescan": "9766cbf5-6321-2e2f-8131-78c4e204635d"
+    },
+    {
+      "split": "validation",
+      "reference": "ddc73797-765b-241a-9e2c-097c5989baf6",
+      "rescan": "c7895f07-339c-2d13-8176-7418b6e8d7ce"
+    },
+    {
+      "split": "validation",
+      "reference": "280d8ebb-6cc6-2788-9153-98959a2da801",
+      "rescan": "10b17957-3938-2467-88a5-9e9254930dad"
+    }
+  ]
+}
