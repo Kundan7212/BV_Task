@@ -336,3 +336,13 @@ RGB arrays and 7,481 depth arrays matched the previous dev dataset in shape,
 dtype and bytes. The comparison also matched all 10,240 queries, all 10,240
 labels and every other metadata file byte for byte. Ruff and mypy passed,
 and `pytest -q` reported `51 passed in 27.60s`.
+
+## Dev assignment ablation and sensor noise
+
+Protocol commit `7c04253` fixed the levels and seed before collecting results.
+The assignment ablation uses the frozen memory runner with only the retained
+assignment limit changed from 12 to 1. The separately configured frozen greedy
+runner is included as a reference at each level. Perturbations apply to the
+public depth or camera poses on the same 16 previously seen dev layouts.
+Use the frozen labels, position tolerance and operating thresholds throughout.
+[Protocol and reproduction command](dev-ablation-protocol.md)

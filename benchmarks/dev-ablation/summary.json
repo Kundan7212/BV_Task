@@ -1,0 +1,2378 @@
+{
+  "freeze": "e0bdd19",
+  "split": "previously seen dev",
+  "layouts": [
+    "v3dev-25",
+    "v3dev-20",
+    "v3dev-29",
+    "v3dev-31",
+    "v3dev-10",
+    "v3dev-13",
+    "v3dev-08",
+    "v3dev-11",
+    "v3dev-00",
+    "v3dev-23",
+    "v3dev-30",
+    "v3dev-22",
+    "v3dev-07",
+    "v3dev-01",
+    "v3dev-18",
+    "v3dev-02"
+  ],
+  "seed": 48263,
+  "levels": {
+    "clean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "depth-1cm": [
+      0.01,
+      0.0,
+      0.0
+    ],
+    "depth-3cm": [
+      0.03,
+      0.0,
+      0.0
+    ],
+    "pose-1cm-1deg": [
+      0.0,
+      0.01,
+      1.0
+    ],
+    "pose-3cm-3deg": [
+      0.0,
+      0.03,
+      3.0
+    ]
+  },
+  "results": {
+    "clean": {
+      "memory": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4936,
+          "operating": {
+            "strict_accuracy": 0.7711561382598331,
+            "accuracy": 0.9374255065554231,
+            "coverage": 0.65546875,
+            "correct_abstentions": 1126,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.6190214403518417
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.8079427083333334,
+              "strict_ci95": [
+                0.7853978258312998,
+                0.8294896546106224
+              ],
+              "accuracy": 0.9469401041666666,
+              "ci95": [
+                0.9397572781397966,
+                0.9543544329083743
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.68505859375,
+              "strict_ci95": [
+                0.6536995290992514,
+                0.7178307965938289
+              ],
+              "accuracy": 0.904052734375,
+              "ci95": [
+                0.895170486232103,
+                0.9126191088263085
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.7966321243523317,
+            "accuracy": 0.9637305699481865,
+            "coverage": 0.75390625,
+            "correct_abstentions": 141,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.4828767123287671
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8975609756097561,
+              "strict_ci95": [
+                0.8680661169687547,
+                0.9275368024649093
+              ],
+              "accuracy": 0.9902439024390244,
+              "ci95": [
+                0.9821703495803191,
+                0.9967743234117709
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7573170731707317,
+              "strict_ci95": [
+                0.7085707437284313,
+                0.8024889462048637
+              ],
+              "accuracy": 0.9597560975609756,
+              "ci95": [
+                0.9448478538094204,
+                0.9729738020228819
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2888,
+          "operating": {
+            "strict_accuracy": 0.7862857142857143,
+            "accuracy": 0.9748571428571429,
+            "coverage": 0.5696614583333334,
+            "correct_abstentions": 868,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.6988727858293076
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7657266811279827,
+              "strict_ci95": [
+                0.7379648053724661,
+                0.7991088045899988
+              ],
+              "accuracy": 0.9685466377440347,
+              "ci95": [
+                0.9603854389721628,
+                0.977025730585195
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8001302083333334,
+              "answered": 2458,
+              "strict_accuracy": 0.6590724165988608,
+              "strict_ci95": [
+                0.621284677209417,
+                0.6997642070222716
+              ],
+              "accuracy": 0.9406021155410903,
+              "ci95": [
+                0.9303962854825628,
+                0.9520762837934965
+              ]
+            }
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.7158273381294964,
+            "accuracy": 0.8345323741007195,
+            "coverage": 0.814453125,
+            "correct_abstentions": 117,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.4105263157894737
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8455284552845529,
+              "strict_ci95": [
+                0.8208622122561626,
+                0.8745975015654712
+              ],
+              "accuracy": 0.8813008130081301,
+              "ci95": [
+                0.8608961289294413,
+                0.9039474938059844
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.723170731707317,
+              "strict_ci95": [
+                0.6993865030674846,
+                0.7512453111040399
+              ],
+              "accuracy": 0.8378048780487805,
+              "ci95": [
+                0.8207134339997966,
+                0.855616160339537
+              ]
+            }
+          }
+        }
+      },
+      "one-assignment": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4344,
+          "operating": {
+            "strict_accuracy": 0.6842619745845552,
+            "accuracy": 0.8966275659824047,
+            "coverage": 0.79921875,
+            "correct_abstentions": 668,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.3672347443650357
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.6565755208333334,
+              "strict_ci95": [
+                0.624008481378878,
+                0.6932560841780842
+              ],
+              "accuracy": 0.8805338541666666,
+              "ci95": [
+                0.8694103718416125,
+                0.8918474687705457
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.684326171875,
+              "strict_ci95": [
+                0.6540956733713694,
+                0.7173861359371522
+              ],
+              "accuracy": 0.896484375,
+              "ci95": [
+                0.8870119278903604,
+                0.9059298274266427
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.7979274611398963,
+            "accuracy": 0.9637305699481865,
+            "coverage": 0.75390625,
+            "correct_abstentions": 142,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.4863013698630137
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8975609756097561,
+              "strict_ci95": [
+                0.8680661169687547,
+                0.9275368024649093
+              ],
+              "accuracy": 0.9902439024390244,
+              "ci95": [
+                0.9821703495803191,
+                0.9967743234117709
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7585365853658537,
+              "strict_ci95": [
+                0.712115128610886,
+                0.8021852466573077
+              ],
+              "accuracy": 0.9597560975609756,
+              "ci95": [
+                0.9447122950892552,
+                0.9729754540342056
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2296,
+          "operating": {
+            "strict_accuracy": 0.6794425087108014,
+            "accuracy": 0.9442508710801394,
+            "coverage": 0.7473958333333334,
+            "correct_abstentions": 526,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.42351046698872785
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.6773318872017353,
+              "strict_ci95": [
+                0.6391239859451685,
+                0.7184884073521179
+              ],
+              "accuracy": 0.943058568329718,
+              "ci95": [
+                0.9272614343869732,
+                0.959052826082922
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.609375,
+            "accuracy": 0.7392578125,
+            "coverage": 1.0,
+            "correct_abstentions": 0,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.0
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.6065040650406504,
+              "strict_ci95": [
+                0.5681772727272728,
+                0.6416083870967741
+              ],
+              "accuracy": 0.7219512195121951,
+              "ci95": [
+                0.6927937876386687,
+                0.75
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6109756097560975,
+              "strict_ci95": [
+                0.5785612205569971,
+                0.6406953456612409
+              ],
+              "accuracy": 0.7353658536585366,
+              "ci95": [
+                0.713929391525211,
+                0.7556403358696141
+              ]
+            }
+          }
+        }
+      },
+      "frozen-greedy": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4346,
+          "operating": {
+            "strict_accuracy": 0.7099171191769077,
+            "accuracy": 0.9262646470420121,
+            "coverage": 0.6833984375,
+            "correct_abstentions": 865,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.4755360087960418
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.7236328125,
+              "strict_ci95": [
+                0.6881648340194904,
+                0.7628302689090181
+              ],
+              "accuracy": 0.927734375,
+              "ci95": [
+                0.9162007598909132,
+                0.9386010841907291
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.669677734375,
+              "strict_ci95": [
+                0.6361384278397824,
+                0.70498023105137
+              ],
+              "accuracy": 0.905029296875,
+              "ci95": [
+                0.8945928753732616,
+                0.9148614339362188
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.8098404255319149,
+            "accuracy": 0.9707446808510638,
+            "coverage": 0.734375,
+            "correct_abstentions": 154,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.5273972602739726
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.9024390243902439,
+              "strict_ci95": [
+                0.875,
+                0.9293665961367824
+              ],
+              "accuracy": 0.9902439024390244,
+              "ci95": [
+                0.982142131242741,
+                0.9967487529947763
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7573170731707317,
+              "strict_ci95": [
+                0.7125082863016031,
+                0.7976085856029158
+              ],
+              "accuracy": 0.9621951219512195,
+              "ci95": [
+                0.9467776723060655,
+                0.9756104987968272
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2298,
+          "operating": {
+            "strict_accuracy": 0.676378772112383,
+            "accuracy": 0.9438085327783559,
+            "coverage": 0.6256510416666666,
+            "correct_abstentions": 634,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.5104669887278583
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.6800433839479393,
+              "strict_ci95": [
+                0.6417010578935132,
+                0.7260493844947671
+              ],
+              "accuracy": 0.9425162689804772,
+              "ci95": [
+                0.9274076787346,
+                0.9585186199027224
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.696969696969697,
+            "accuracy": 0.8448484848484848,
+            "coverage": 0.8056640625,
+            "correct_abstentions": 77,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.27017543859649124
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.7073170731707317,
+              "strict_ci95": [
+                0.6681923267250178,
+                0.7450665957172342
+              ],
+              "accuracy": 0.848780487804878,
+              "ci95": [
+                0.8181818181818182,
+                0.8756188290919205
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6963414634146341,
+              "strict_ci95": [
+                0.6610882628707807,
+                0.7308830337690632
+              ],
+              "accuracy": 0.8439024390243902,
+              "ci95": [
+                0.8193754683806999,
+                0.8662658155225433
+              ]
+            }
+          }
+        }
+      }
+    },
+    "depth-1cm": {
+      "memory": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4930,
+          "operating": {
+            "strict_accuracy": 0.7680945347119645,
+            "accuracy": 0.9335302806499262,
+            "coverage": 0.6611328125,
+            "correct_abstentions": 1116,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.6135239142385926
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.8118489583333334,
+              "strict_ci95": [
+                0.7898073507422835,
+                0.8343176426657294
+              ],
+              "accuracy": 0.9479166666666666,
+              "ci95": [
+                0.9399258996406651,
+                0.95639654917539
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.682373046875,
+              "strict_ci95": [
+                0.6466144844574951,
+                0.7167722799916253
+              ],
+              "accuracy": 0.90478515625,
+              "ci95": [
+                0.8953694505082723,
+                0.9142169135607344
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.792258064516129,
+            "accuracy": 0.9561290322580646,
+            "coverage": 0.7568359375,
+            "correct_abstentions": 143,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.4897260273972603
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8991869918699187,
+              "strict_ci95": [
+                0.8649810593133574,
+                0.9333387358184765
+              ],
+              "accuracy": 0.991869918699187,
+              "ci95": [
+                0.9837113558698561,
+                0.9983525535420099
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7536585365853659,
+              "strict_ci95": [
+                0.7060240252627986,
+                0.8014996321109089
+              ],
+              "accuracy": 0.9524390243902439,
+              "ci95": [
+                0.9376528117359413,
+                0.9669976783014019
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2882,
+          "operating": {
+            "strict_accuracy": 0.781390134529148,
+            "accuracy": 0.9697309417040358,
+            "coverage": 0.5807291666666666,
+            "correct_abstentions": 852,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.6859903381642513
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7678958785249458,
+              "strict_ci95": [
+                0.7381152761221201,
+                0.8028434051216115
+              ],
+              "accuracy": 0.96529284164859,
+              "ci95": [
+                0.9573559571072009,
+                0.9740547545385558
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8001302083333334,
+              "answered": 2458,
+              "strict_accuracy": 0.6623270951993491,
+              "strict_ci95": [
+                0.6234936690647482,
+                0.7029084597194623
+              ],
+              "accuracy": 0.9397884458909682,
+              "ci95": [
+                0.9309436299136437,
+                0.9488226655728124
+              ]
+            }
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.7167070217917676,
+            "accuracy": 0.8341404358353511,
+            "coverage": 0.806640625,
+            "correct_abstentions": 121,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.4245614035087719
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8373983739837398,
+              "strict_ci95": [
+                0.8106375283028423,
+                0.86904810614917
+              ],
+              "accuracy": 0.8796747967479674,
+              "ci95": [
+                0.8601152615236441,
+                0.9026094848615297
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7195121951219512,
+              "strict_ci95": [
+                0.6949136964107677,
+                0.74937051146627
+              ],
+              "accuracy": 0.8378048780487805,
+              "ci95": [
+                0.8183992821035639,
+                0.8576954976303317
+              ]
+            }
+          }
+        }
+      },
+      "one-assignment": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4348,
+          "operating": {
+            "strict_accuracy": 0.6813749390541199,
+            "accuracy": 0.894685519258898,
+            "coverage": 0.801171875,
+            "correct_abstentions": 665,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.36558548653106104
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.6536458333333334,
+              "strict_ci95": [
+                0.6226875362990391,
+                0.6865405647537058
+              ],
+              "accuracy": 0.8795572916666666,
+              "ci95": [
+                0.868479445954454,
+                0.889430560730739
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.68115234375,
+              "strict_ci95": [
+                0.6513453516815322,
+                0.7125509780154772
+              ],
+              "accuracy": 0.894775390625,
+              "ci95": [
+                0.8858783538928398,
+                0.9033498356482227
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.7904884318766067,
+            "accuracy": 0.9550128534704371,
+            "coverage": 0.759765625,
+            "correct_abstentions": 141,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.4828767123287671
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8991869918699187,
+              "strict_ci95": [
+                0.8649810593133574,
+                0.9333387358184765
+              ],
+              "accuracy": 0.991869918699187,
+              "ci95": [
+                0.9837113558698561,
+                0.9983525535420099
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7548780487804878,
+              "strict_ci95": [
+                0.7075113242842125,
+                0.8004816330823641
+              ],
+              "accuracy": 0.9512195121951219,
+              "ci95": [
+                0.9363505591955263,
+                0.9658150851581508
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2300,
+          "operating": {
+            "strict_accuracy": 0.6773913043478261,
+            "accuracy": 0.9417391304347826,
+            "coverage": 0.7486979166666666,
+            "correct_abstentions": 524,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.4219001610305958
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.6740780911062907,
+              "strict_ci95": [
+                0.635542005928483,
+                0.7140651939702909
+              ],
+              "accuracy": 0.9398047722342733,
+              "ci95": [
+                0.9261195511836496,
+                0.9528410694192362
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.607421875,
+            "accuracy": 0.7431640625,
+            "coverage": 1.0,
+            "correct_abstentions": 0,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.0
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.6065040650406504,
+              "strict_ci95": [
+                0.5712023374215336,
+                0.63915857605178
+              ],
+              "accuracy": 0.7317073170731707,
+              "ci95": [
+                0.7031552380952382,
+                0.7582839149054923
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6085365853658536,
+              "strict_ci95": [
+                0.578264097014097,
+                0.637022953539823
+              ],
+              "accuracy": 0.7390243902439024,
+              "ci95": [
+                0.719292274622199,
+                0.75790948546423
+              ]
+            }
+          }
+        }
+      },
+      "frozen-greedy": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4360,
+          "operating": {
+            "strict_accuracy": 0.7073101085094232,
+            "accuracy": 0.9263278126784694,
+            "coverage": 0.683984375,
+            "correct_abstentions": 859,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.4722374931280924
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.7200520833333334,
+              "strict_ci95": [
+                0.6857237249942943,
+                0.7585137409394032
+              ],
+              "accuracy": 0.9287109375,
+              "ci95": [
+                0.9153126838488971,
+                0.9407125964848616
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.667724609375,
+              "strict_ci95": [
+                0.633489686274633,
+                0.7029588324314752
+              ],
+              "accuracy": 0.90625,
+              "ci95": [
+                0.8964557466532593,
+                0.915748687202746
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.8031914893617021,
+            "accuracy": 0.9627659574468085,
+            "coverage": 0.734375,
+            "correct_abstentions": 153,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.523972602739726
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8975609756097561,
+              "strict_ci95": [
+                0.8634790629445235,
+                0.9309819658200358
+              ],
+              "accuracy": 0.991869918699187,
+              "ci95": [
+                0.983659462148198,
+                0.9983579638752053
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.75,
+              "strict_ci95": [
+                0.7044442211366025,
+                0.7934854290480658
+              ],
+              "accuracy": 0.9536585365853658,
+              "ci95": [
+                0.9393194108588684,
+                0.9675860689045663
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2312,
+          "operating": {
+            "strict_accuracy": 0.6753112033195021,
+            "accuracy": 0.9450207468879668,
+            "coverage": 0.6276041666666666,
+            "correct_abstentions": 630,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.5072463768115942
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.678416485900217,
+              "strict_ci95": [
+                0.6410807425072131,
+                0.7232960261254724
+              ],
+              "accuracy": 0.9446854663774403,
+              "ci95": [
+                0.929877547450363,
+                0.9600922807468057
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.694647201946472,
+            "accuracy": 0.8491484184914841,
+            "coverage": 0.802734375,
+            "correct_abstentions": 76,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.26666666666666666
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.6991869918699187,
+              "strict_ci95": [
+                0.659054314329738,
+                0.7382378145721044
+              ],
+              "accuracy": 0.8520325203252033,
+              "ci95": [
+                0.822014752273149,
+                0.8784955321342651
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6939024390243902,
+              "strict_ci95": [
+                0.6544334656939699,
+                0.7327626365388734
+              ],
+              "accuracy": 0.848780487804878,
+              "ci95": [
+                0.8224759615384615,
+                0.8732787505149323
+              ]
+            }
+          }
+        }
+      }
+    },
+    "depth-3cm": {
+      "memory": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4948,
+          "operating": {
+            "strict_accuracy": 0.8321529745042493,
+            "accuracy": 0.943342776203966,
+            "coverage": 0.5515625,
+            "correct_abstentions": 1418,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.7795492028587135
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.7945963541666666,
+              "strict_ci95": [
+                0.7701516225038221,
+                0.8209291927924037
+              ],
+              "accuracy": 0.9361979166666666,
+              "ci95": [
+                0.9298242737049248,
+                0.9424926540143349
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.6748046875,
+              "strict_ci95": [
+                0.6409766410796122,
+                0.7072434225764496
+              ],
+              "accuracy": 0.88134765625,
+              "ci95": [
+                0.8722391093011035,
+                0.8916477808106358
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.8557536466774717,
+            "accuracy": 0.9789303079416531,
+            "coverage": 0.6025390625,
+            "correct_abstentions": 209,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.7157534246575342
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8569105691056911,
+              "strict_ci95": [
+                0.8223322053017484,
+                0.8964471590004774
+              ],
+              "accuracy": 0.9788617886178862,
+              "ci95": [
+                0.9667709013458582,
+                0.9887526059149854
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7158536585365853,
+              "strict_ci95": [
+                0.6650152375386157,
+                0.7616315038683973
+              ],
+              "accuracy": 0.9390243902439024,
+              "ci95": [
+                0.9214717424230834,
+                0.9555870259651772
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2900,
+          "operating": {
+            "strict_accuracy": 0.8620218579234973,
+            "accuracy": 0.9863387978142076,
+            "coverage": 0.4765625,
+            "correct_abstentions": 1040,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.8373590982286635
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7668112798264642,
+              "strict_ci95": [
+                0.7329090994242818,
+                0.8052556258638317
+              ],
+              "accuracy": 0.9685466377440347,
+              "ci95": [
+                0.9592197540888527,
+                0.9781014532844378
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8001302083333334,
+              "answered": 2458,
+              "strict_accuracy": 0.6566314076484947,
+              "strict_ci95": [
+                0.6208534173733522,
+                0.6973870407149949
+              ],
+              "accuracy": 0.935720097640358,
+              "ci95": [
+                0.9255395733590921,
+                0.9457430569167236
+              ]
+            }
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.7537012113055181,
+            "accuracy": 0.82907133243607,
+            "coverage": 0.7255859375,
+            "correct_abstentions": 169,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.5929824561403508
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8357723577235773,
+              "strict_ci95": [
+                0.8062875793043682,
+                0.8668916084016565
+              ],
+              "accuracy": 0.8796747967479674,
+              "ci95": [
+                0.8616658805031446,
+                0.8986964686372062
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7085365853658536,
+              "strict_ci95": [
+                0.6840147519483705,
+                0.7338151350122818
+              ],
+              "accuracy": 0.7939024390243903,
+              "ci95": [
+                0.7758172765413831,
+                0.8102857191723268
+              ]
+            }
+          }
+        }
+      },
+      "one-assignment": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4152,
+          "operating": {
+            "strict_accuracy": 0.702883075280299,
+            "accuracy": 0.8910838227442606,
+            "coverage": 0.731640625,
+            "correct_abstentions": 844,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.4639912039582188
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.6735026041666666,
+              "strict_ci95": [
+                0.641902988047007,
+                0.7096658843699934
+              ],
+              "accuracy": 0.8743489583333334,
+              "ci95": [
+                0.8632837119222689,
+                0.8847665230971684
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.669677734375,
+              "strict_ci95": [
+                0.6346431426129169,
+                0.7043472379451904
+              ],
+              "accuracy": 0.87646484375,
+              "ci95": [
+                0.8666168645665795,
+                0.8870891524356105
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.8543689320388349,
+            "accuracy": 0.9773462783171522,
+            "coverage": 0.603515625,
+            "correct_abstentions": 208,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.7123287671232876
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8569105691056911,
+              "strict_ci95": [
+                0.8223322053017484,
+                0.8964471590004774
+              ],
+              "accuracy": 0.9772357723577236,
+              "ci95": [
+                0.9646261445802797,
+                0.98841155224794
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7158536585365853,
+              "strict_ci95": [
+                0.6662243352419266,
+                0.7620193048705302
+              ],
+              "accuracy": 0.9402439024390243,
+              "ci95": [
+                0.9224239811912225,
+                0.9566278108825192
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2104,
+          "operating": {
+            "strict_accuracy": 0.7081749049429658,
+            "accuracy": 0.9515209125475285,
+            "coverage": 0.6848958333333334,
+            "correct_abstentions": 636,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.5120772946859904
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7087852494577006,
+              "strict_ci95": [
+                0.6751980356179169,
+                0.7470458598431966
+              ],
+              "accuracy": 0.9506507592190889,
+              "ci95": [
+                0.940031331761219,
+                0.9623838184716048
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.6005859375,
+            "accuracy": 0.71484375,
+            "coverage": 1.0,
+            "correct_abstentions": 0,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.0
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.5983739837398374,
+              "strict_ci95": [
+                0.5594827672829582,
+                0.6362190419694499
+              ],
+              "accuracy": 0.7056910569105691,
+              "ci95": [
+                0.6661416699890361,
+                0.7459819833614045
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.598780487804878,
+              "strict_ci95": [
+                0.5627168906223952,
+                0.6335106718110577
+              ],
+              "accuracy": 0.7097560975609756,
+              "ci95": [
+                0.6808478595231992,
+                0.7355786483253589
+              ]
+            }
+          }
+        }
+      },
+      "frozen-greedy": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4080,
+          "operating": {
+            "strict_accuracy": 0.7314063007469958,
+            "accuracy": 0.9214030529392659,
+            "coverage": 0.6013671875,
+            "correct_abstentions": 1048,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.5761407366684992
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.7320963541666666,
+              "strict_ci95": [
+                0.6953291537533914,
+                0.7668678378885166
+              ],
+              "accuracy": 0.9215494791666666,
+              "ci95": [
+                0.9123973902336099,
+                0.9292585989390854
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.8682042833607908,
+            "accuracy": 0.9818780889621087,
+            "coverage": 0.5927734375,
+            "correct_abstentions": 217,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.7431506849315068
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.8585365853658536,
+              "strict_ci95": [
+                0.8237238285144566,
+                0.8971819126228564
+              ],
+              "accuracy": 0.9804878048780488,
+              "ci95": [
+                0.9672635101388473,
+                0.9919630173797546
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.7134146341463414,
+              "strict_ci95": [
+                0.6633592391497215,
+                0.7587088340871404
+              ],
+              "accuracy": 0.9390243902439024,
+              "ci95": [
+                0.9196580098558517,
+                0.9553405017921147
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2032,
+          "operating": {
+            "strict_accuracy": 0.7065217391304348,
+            "accuracy": 0.9541062801932367,
+            "coverage": 0.5390625,
+            "correct_abstentions": 760,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.6119162640901772
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7006507592190889,
+              "strict_ci95": [
+                0.6627027027027027,
+                0.7450455602676862
+              ],
+              "accuracy": 0.9544468546637744,
+              "ci95": [
+                0.9425522684266395,
+                0.9678465198262151
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.6801470588235294,
+            "accuracy": 0.8100490196078431,
+            "coverage": 0.796875,
+            "correct_abstentions": 71,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.24912280701754386
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.6780487804878049,
+              "strict_ci95": [
+                0.6408035844167039,
+                0.712566522246622
+              ],
+              "accuracy": 0.808130081300813,
+              "ci95": [
+                0.7858158055585518,
+                0.8269572986322586
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6780487804878049,
+              "strict_ci95": [
+                0.6440623238487366,
+                0.7117437722419929
+              ],
+              "accuracy": 0.8073170731707318,
+              "ci95": [
+                0.7885304659498208,
+                0.8246938595329537
+              ]
+            }
+          }
+        }
+      }
+    },
+    "pose-1cm-1deg": {
+      "memory": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4802,
+          "operating": {
+            "strict_accuracy": 0.7990726429675425,
+            "accuracy": 0.919629057187017,
+            "coverage": 0.50546875,
+            "correct_abstentions": 1426,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.7839472237493128
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.740234375,
+              "strict_ci95": [
+                0.7154895874800955,
+                0.7634839980223441
+              ],
+              "accuracy": 0.8922526041666666,
+              "ci95": [
+                0.8791528875585075,
+                0.9051791046177536
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.636962890625,
+              "strict_ci95": [
+                0.606977761522094,
+                0.6666707526354498
+              ],
+              "accuracy": 0.83984375,
+              "ci95": [
+                0.8247345075095871,
+                0.8539598720969857
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.702922077922078,
+            "accuracy": 0.8733766233766234,
+            "coverage": 0.6015625,
+            "correct_abstentions": 162,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.5547945205479452
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.7040650406504065,
+              "strict_ci95": [
+                0.6556767331581994,
+                0.7487789027775549
+              ],
+              "accuracy": 0.8747967479674796,
+              "ci95": [
+                0.8513262125708543,
+                0.8961478719475975
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6317073170731707,
+              "strict_ci95": [
+                0.5865775645599983,
+                0.6731069711538462
+              ],
+              "accuracy": 0.8378048780487805,
+              "ci95": [
+                0.8164870133911899,
+                0.8569783813747228
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2754,
+          "operating": {
+            "strict_accuracy": 0.8777089783281734,
+            "accuracy": 0.9907120743034056,
+            "coverage": 0.4205729166666667,
+            "correct_abstentions": 1084,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.8727858293075684
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7440347071583514,
+              "strict_ci95": [
+                0.7106081193972851,
+                0.7811869624955473
+              ],
+              "accuracy": 0.955531453362256,
+              "ci95": [
+                0.9415011037527594,
+                0.9666675617615468
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8001302083333334,
+              "answered": 2458,
+              "strict_accuracy": 0.6411716842961758,
+              "strict_ci95": [
+                0.6021073103154305,
+                0.6860776399484373
+              ],
+              "accuracy": 0.9129373474369405,
+              "ci95": [
+                0.9025138358087318,
+                0.9214176929321818
+              ]
+            }
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.736764705882353,
+            "accuracy": 0.8264705882352941,
+            "coverage": 0.6640625,
+            "correct_abstentions": 180,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.631578947368421
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.7723577235772358,
+              "strict_ci95": [
+                0.746611543265955,
+                0.797297863189823
+              ],
+              "accuracy": 0.8439024390243902,
+              "ci95": [
+                0.8173013565891473,
+                0.8700657894736842
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6536585365853659,
+              "strict_ci95": [
+                0.6215979871709798,
+                0.6830188017449361
+              ],
+              "accuracy": 0.7731707317073171,
+              "ci95": [
+                0.7472253035629977,
+                0.7980059032345697
+              ]
+            }
+          }
+        }
+      },
+      "one-assignment": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 3948,
+          "operating": {
+            "strict_accuracy": 0.6757977972324202,
+            "accuracy": 0.8511719853148828,
+            "coverage": 0.6916015625,
+            "correct_abstentions": 916,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.5035733919736118
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.6761067708333334,
+              "strict_ci95": [
+                0.6503874535375889,
+                0.7030432742726381
+              ],
+              "accuracy": 0.8515625,
+              "ci95": [
+                0.8344464088477042,
+                0.8654751555735348
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.7034035656401945,
+            "accuracy": 0.873581847649919,
+            "coverage": 0.6025390625,
+            "correct_abstentions": 162,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.5547945205479452
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.7056910569105691,
+              "strict_ci95": [
+                0.6575617581815079,
+                0.749618544600939
+              ],
+              "accuracy": 0.8747967479674796,
+              "ci95": [
+                0.8513405993933632,
+                0.8961715203043552
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6329268292682927,
+              "strict_ci95": [
+                0.5880874713060288,
+                0.6739679568328529
+              ],
+              "accuracy": 0.8402439024390244,
+              "ci95": [
+                0.8195705346664259,
+                0.8583931881283997
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 1900,
+          "operating": {
+            "strict_accuracy": 0.7315789473684211,
+            "accuracy": 0.9378947368421052,
+            "coverage": 0.6184895833333334,
+            "correct_abstentions": 754,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.607085346215781
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7288503253796096,
+              "strict_ci95": [
+                0.694036958330605,
+                0.7670388043518835
+              ],
+              "accuracy": 0.9365509761388287,
+              "ci95": [
+                0.9240291485616694,
+                0.9479078778306812
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.5556640625,
+            "accuracy": 0.6767578125,
+            "coverage": 1.0,
+            "correct_abstentions": 0,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.0
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.5577235772357724,
+              "strict_ci95": [
+                0.5176253980891721,
+                0.5955124580475704
+              ],
+              "accuracy": 0.6715447154471544,
+              "ci95": [
+                0.6268120754111263,
+                0.7107448144547075
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.5536585365853659,
+              "strict_ci95": [
+                0.518922077922078,
+                0.5839420631871649
+              ],
+              "accuracy": 0.6695121951219513,
+              "ci95": [
+                0.6363580108010801,
+                0.6992515798699203
+              ]
+            }
+          }
+        }
+      },
+      "frozen-greedy": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 3958,
+          "operating": {
+            "strict_accuracy": 0.6923333333333334,
+            "accuracy": 0.873,
+            "coverage": 0.5859375,
+            "correct_abstentions": 1047,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.5755909840571742
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.6907552083333334,
+              "strict_ci95": [
+                0.6602042914388707,
+                0.7213908851273959
+              ],
+              "accuracy": 0.8701171875,
+              "ci95": [
+                0.8555152451577485,
+                0.8837940469532606
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.7116666666666667,
+            "accuracy": 0.8833333333333333,
+            "coverage": 0.5859375,
+            "correct_abstentions": 167,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.571917808219178
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.7056910569105691,
+              "strict_ci95": [
+                0.6605927537347913,
+                0.7488005651491366
+              ],
+              "accuracy": 0.8764227642276423,
+              "ci95": [
+                0.855530856635972,
+                0.8945708250447083
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6329268292682927,
+              "strict_ci95": [
+                0.588012794287202,
+                0.6735858854763068
+              ],
+              "accuracy": 0.8439024390243902,
+              "ci95": [
+                0.8230271546635183,
+                0.862873672309352
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 1910,
+          "operating": {
+            "strict_accuracy": 0.7262210796915167,
+            "accuracy": 0.9357326478149101,
+            "coverage": 0.5065104166666666,
+            "correct_abstentions": 828,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.6666666666666666
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7255965292841648,
+              "strict_ci95": [
+                0.6839818336266678,
+                0.7708553619943784
+              ],
+              "accuracy": 0.9392624728850325,
+              "ci95": [
+                0.9269061531802443,
+                0.9505508075897757
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1024,
+          "operating": {
+            "strict_accuracy": 0.6161137440758294,
+            "accuracy": 0.75,
+            "coverage": 0.82421875,
+            "correct_abstentions": 52,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.1824561403508772
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.6195121951219512,
+              "strict_ci95": [
+                0.5702054685700214,
+                0.6672331919752499
+              ],
+              "accuracy": 0.7479674796747967,
+              "ci95": [
+                0.7067768361581921,
+                0.7861875390499993
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.6158536585365854,
+              "strict_ci95": [
+                0.5733605963564536,
+                0.6545621862799776
+              ],
+              "accuracy": 0.751219512195122,
+              "ci95": [
+                0.7158447262741392,
+                0.7853658536585366
+              ]
+            }
+          }
+        }
+      }
+    },
+    "pose-3cm-3deg": {
+      "memory": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 4488,
+          "operating": {
+            "strict_accuracy": 0.7660202360876898,
+            "accuracy": 0.8553962900505903,
+            "coverage": 0.46328125,
+            "correct_abstentions": 1499,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.8240791643760308
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.6673177083333334,
+              "strict_ci95": [
+                0.644180885603758,
+                0.6886923326398039
+              ],
+              "accuracy": 0.7985026041666666,
+              "ci95": [
+                0.7825945214438786,
+                0.8153651258343328
+              ]
+            },
+            "0.8": {
+              "coverage": 0.8,
+              "answered": 4096,
+              "strict_accuracy": 0.5927734375,
+              "strict_ci95": [
+                0.5635874613003097,
+                0.6174171472834338
+              ],
+              "accuracy": 0.7734375,
+              "ci95": [
+                0.760884461664085,
+                0.7871913779418503
+              ]
+            }
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1023,
+          "operating": {
+            "strict_accuracy": 0.6039603960396039,
+            "accuracy": 0.7937293729372937,
+            "coverage": 0.591796875,
+            "correct_abstentions": 149,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.5102739726027398
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.5951219512195122,
+              "strict_ci95": [
+                0.5464630286616301,
+                0.640778698357352
+              ],
+              "accuracy": 0.7837398373983739,
+              "ci95": [
+                0.7568804380278086,
+                0.8110470648514126
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.5439024390243903,
+              "strict_ci95": [
+                0.5036057692307693,
+                0.5820002916394671
+              ],
+              "accuracy": 0.7378048780487805,
+              "ci95": [
+                0.7102137767220903,
+                0.7660613186318632
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 2444,
+          "operating": {
+            "strict_accuracy": 0.940959409594096,
+            "accuracy": 0.9907749077490775,
+            "coverage": 0.3528645833333333,
+            "correct_abstentions": 1180,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.9500805152979066
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6002604166666666,
+              "answered": 1844,
+              "strict_accuracy": 0.7266811279826464,
+              "strict_ci95": [
+                0.695680484358918,
+                0.7606671220400728
+              ],
+              "accuracy": 0.9387201735357917,
+              "ci95": [
+                0.927049767582169,
+                0.9493013811269461
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1021,
+          "operating": {
+            "strict_accuracy": 0.6319648093841642,
+            "accuracy": 0.6950146627565983,
+            "coverage": 0.666015625,
+            "correct_abstentions": 170,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.5964912280701754
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.6682926829268293,
+              "strict_ci95": [
+                0.63045365943711,
+                0.7104925747337205
+              ],
+              "accuracy": 0.7235772357723578,
+              "ci95": [
+                0.692048297166968,
+                0.7572031394613136
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.5646341463414634,
+              "strict_ci95": [
+                0.5309445028011205,
+                0.6009852001671792
+              ],
+              "accuracy": 0.6402439024390244,
+              "ci95": [
+                0.6105536903822102,
+                0.6686546209700418
+              ]
+            }
+          }
+        }
+      },
+      "one-assignment": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 3576,
+          "operating": {
+            "strict_accuracy": 0.6514719848053181,
+            "accuracy": 0.7961380183602406,
+            "coverage": 0.6169921875,
+            "correct_abstentions": 1072,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.5893347993402969
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.6569010416666666,
+              "strict_ci95": [
+                0.628707043015066,
+                0.6809566457495319
+              ],
+              "accuracy": 0.7991536458333334,
+              "ci95": [
+                0.7834191121577765,
+                0.8160523791073966
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1023,
+          "operating": {
+            "strict_accuracy": 0.6039603960396039,
+            "accuracy": 0.7937293729372937,
+            "coverage": 0.591796875,
+            "correct_abstentions": 149,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.5102739726027398
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.5951219512195122,
+              "strict_ci95": [
+                0.5464523898215823,
+                0.641468094779632
+              ],
+              "accuracy": 0.7837398373983739,
+              "ci95": [
+                0.7564935064935064,
+                0.8113630464303572
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.5475609756097561,
+              "strict_ci95": [
+                0.5037121870970881,
+                0.5886810310674331
+              ],
+              "accuracy": 0.7463414634146341,
+              "ci95": [
+                0.7170645343816076,
+                0.776293401566491
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 1532,
+          "operating": {
+            "strict_accuracy": 0.779373368146214,
+            "accuracy": 0.9490861618798956,
+            "coverage": 0.4986979166666667,
+            "correct_abstentions": 922,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.7423510466988728
+          },
+          "matched": {
+            "0.6": null,
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1021,
+          "operating": {
+            "strict_accuracy": 0.4877571008814887,
+            "accuracy": 0.5680705190989226,
+            "coverage": 0.9970703125,
+            "correct_abstentions": 1,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.0035087719298245615
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.4813008130081301,
+              "strict_ci95": [
+                0.44388955695456367,
+                0.5161825431849704
+              ],
+              "accuracy": 0.5528455284552846,
+              "ci95": [
+                0.5095823896954746,
+                0.5891987727202113
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.49146341463414633,
+              "strict_ci95": [
+                0.4646308077250448,
+                0.5162876483839904
+              ],
+              "accuracy": 0.5682926829268292,
+              "ci95": [
+                0.5417538714148883,
+                0.5960591133004927
+              ]
+            }
+          }
+        }
+      },
+      "frozen-greedy": {
+        "all": {
+          "queries": 5120,
+          "raw_answered": 3584,
+          "operating": {
+            "strict_accuracy": 0.6627175120325806,
+            "accuracy": 0.8108108108108109,
+            "coverage": 0.5275390625,
+            "correct_abstentions": 1189,
+            "unanswerable": 1819,
+            "abstention_rate_on_unanswerable": 0.6536558548653106
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6,
+              "answered": 3072,
+              "strict_accuracy": 0.6474609375,
+              "strict_ci95": [
+                0.6211324124045514,
+                0.671405722844781
+              ],
+              "accuracy": 0.8024088541666666,
+              "ci95": [
+                0.7868494513684672,
+                0.8195984537459517
+              ]
+            },
+            "0.8": null
+          }
+        },
+        "same_object": {
+          "queries": 1024,
+          "raw_answered": 1023,
+          "operating": {
+            "strict_accuracy": 0.6137123745819398,
+            "accuracy": 0.802675585284281,
+            "coverage": 0.583984375,
+            "correct_abstentions": 153,
+            "unanswerable": 292,
+            "abstention_rate_on_unanswerable": 0.523972602739726
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.5967479674796748,
+              "strict_ci95": [
+                0.5469255663430421,
+                0.643572634229986
+              ],
+              "accuracy": 0.7967479674796748,
+              "ci95": [
+                0.7683642404037598,
+                0.8248006164252788
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.5414634146341464,
+              "strict_ci95": [
+                0.4945797068827531,
+                0.5870903086320309
+              ],
+              "accuracy": 0.7451219512195122,
+              "ci95": [
+                0.716906137454982,
+                0.7725615167870771
+              ]
+            }
+          }
+        },
+        "left_right": {
+          "queries": 3072,
+          "raw_answered": 1540,
+          "operating": {
+            "strict_accuracy": 0.7740384615384616,
+            "accuracy": 0.9423076923076923,
+            "coverage": 0.40625,
+            "correct_abstentions": 980,
+            "unanswerable": 1242,
+            "abstention_rate_on_unanswerable": 0.789049919484702
+          },
+          "matched": {
+            "0.6": null,
+            "0.8": null
+          }
+        },
+        "last_seen": {
+          "queries": 1024,
+          "raw_answered": 1021,
+          "operating": {
+            "strict_accuracy": 0.5345029239766081,
+            "accuracy": 0.624561403508772,
+            "coverage": 0.8349609375,
+            "correct_abstentions": 56,
+            "unanswerable": 285,
+            "abstention_rate_on_unanswerable": 0.19649122807017544
+          },
+          "matched": {
+            "0.6": {
+              "coverage": 0.6005859375,
+              "answered": 615,
+              "strict_accuracy": 0.526829268292683,
+              "strict_ci95": [
+                0.4820666089463042,
+                0.5726251294351345
+              ],
+              "accuracy": 0.616260162601626,
+              "ci95": [
+                0.579609589182281,
+                0.6590258829354164
+              ]
+            },
+            "0.8": {
+              "coverage": 0.80078125,
+              "answered": 820,
+              "strict_accuracy": 0.5292682926829269,
+              "strict_ci95": [
+                0.4916400913505061,
+                0.5664618586718756
+              ],
+              "accuracy": 0.6195121951219512,
+              "ci95": [
+                0.5844604682602172,
+                0.6546139539838731
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

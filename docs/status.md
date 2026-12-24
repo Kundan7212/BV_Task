@@ -441,3 +441,20 @@ The output files are preserved as written by the evaluator.
 [Per-type results](../benchmarks/final-test/results.md) ·
 [Risk–coverage curves](../benchmarks/final-test/risk-coverage.csv) ·
 [Swap rates, timing and audit summary](../benchmarks/final-test/summary.json)
+
+## Dev assignment ablation and sensor-noise analysis
+
+Ran all five predeclared conditions on the 16 previously seen dev layouts.
+The clean width-12 memory and frozen greedy predictions matched the archived
+raw predictions exactly. The new tables include the width-1 ablation plus
+both frozen methods. The test split, frozen code and frozen results were
+unchanged.
+
+`ruff check --no-cache .` reported `All checks passed!`.
+`mypy src tests scripts/eval_dev_ablation.py` found no issues in 67 files.
+`pytest -q` reported `51 passed in 29.73s`. A made-up frame also verified
+deterministic noise, preserved invalid depth and valid perturbed poses.
+
+[Protocol and command](dev-ablation-protocol.md) ·
+[Per-type tables](../benchmarks/dev-ablation/results.md) ·
+[Metrics and intervals](../benchmarks/dev-ablation/summary.json)
