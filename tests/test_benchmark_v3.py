@@ -6,8 +6,11 @@ import pytest
 
 from spatialmem.baselines.observations import SizePrior, measure
 from spatialmem.data.arrays import ArrayFrame
+from spatialmem.data.frames import Intrinsics
+from spatialmem.data.synthetic.geometry import look_at
 from spatialmem.data.synthetic.v2.generate import RoomSeed
 from spatialmem.data.synthetic.v2.oracle import Evidence, Signal, answerable
+from spatialmem.data.synthetic.v2.render import Surface, render
 from spatialmem.data.synthetic.v3.generate import Manifest, generate
 from spatialmem.data.synthetic.v3.queries import examples
 from spatialmem.data.synthetic.v3.scene import (
@@ -30,6 +33,29 @@ def test_v3_held_out_material_families_are_disjoint_without_rendering() -> None:
         (palettes.test.texture, palettes.test.protected_texture)
     )
     assert palettes.dev.mark_style != palettes.test.mark_style
+
+
+@pytest.mark.parametrize("split", ("dev", "test"))
+def test_v3_palette_materials_render_on_fixture(split: str) -> None:
+    palettes = read_palettes(CONFIG)
+    palette = palettes.dev if split == "dev" else palettes.test
+    pose = look_at((3.0, 0.0, 0.0), (0.0, 0.0, 0.0))
+    intrinsics = Intrinsics(fx=64.0, fy=64.0, cx=32.0, cy=32.0)
+    for texture in (palette.texture, palette.protected_texture):
+        box = Surface(
+            low=(-0.5, -0.5, -0.5),
+            high=(0.5, 0.5, 0.5),
+            color=(palette.red[0], 100, 100),
+            texture=37,
+            instance="fixture",
+            mark=(240, 220, 30),
+            texture_style=texture,
+            mark_style=palette.mark_style,
+        )
+        image = render((box,), pose, intrinsics, 64, 64)
+        assert image.rgb.shape == (64, 64, 3)
+        assert image.depth[32, 32] == 2.5
+        assert len(image.regions) == 1 and image.regions[0].mark_pixels > 0
 
 
 def test_v3_test_generation_is_sealed_before_materialization(tmp_path: Path) -> None:

@@ -314,3 +314,25 @@ metrics to the same ranked answer sets and keep abstention separate.
 position tolerance. Citation-only replay preserves the answer at the
 cutoff, with potentially different confidence. The review is a dev audit
 and leaves the oracle and frozen inference policies intact.
+
+## Renderer correction before the first test evaluation
+
+The first test generation attempt at release commit `10bf641` crashed in
+the `stipple_serial` renderer before it wrote a test dataset. NumPy rejected
+adding the floating-point serial pattern in place to the integer stipple
+array. The test volume was empty after the failure. The evaluator had not
+started and no test predictions existed.
+
+Cast the stipple pattern to `float64` before the in-place add so NumPy
+preserves the fractional serial pattern. A made-up cuboid fixture exercises
+each palette's regular and protected textures and its mark style. This fix
+changes the renderer relative to the recorded generator commit `314a4c9`.
+That commit remains the manifest and release-gate reference. The retry
+uses the corrected renderer with the same manifest, model, settings,
+thresholds, labeler, and scorer.
+
+Regenerated the complete v3 dev dataset before releasing the fix. All 7,481
+RGB arrays and 7,481 depth arrays matched the previous dev dataset in shape,
+dtype and bytes. The comparison also matched all 10,240 queries, all 10,240
+labels and every other metadata file byte for byte. Ruff and mypy passed,
+and `pytest -q` reported `51 passed in 27.60s`.

@@ -99,7 +99,7 @@ def render(
             cells = np.floor(point * 16)
             pattern = (
                 19 * ((cells @ np.array([17, 29, 47]) + block.texture) % 13 < 4) - 6
-            )
+            ).astype(np.float64)
             if block.texture_style == "stipple_serial":
                 pattern += 4 * np.cos(26 * point[:, 1])
         shade = np.choose(axes, (0.78, 1.0, 0.90))
