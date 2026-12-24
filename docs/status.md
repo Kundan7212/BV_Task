@@ -233,3 +233,31 @@ Local `pytest` returned `44 passed in 31.96s`. Ruff passed and mypy
 returned `Success: no issues found in 52 source files` on the committed
 implementation. See [memory commands](memory.md) and
 [held-back results](../benchmarks/memory/held-back/results.md).
+
+## Memory repair
+
+The calibration-only reproduction at `c86f0a9` found median across-gap
+descriptor distances of 0.00419 for the same bin and 0.02383 for its
+look-alike, using the last sighting. All 502 look-alike pairs passed the 0.25
+gate. All 2,989 answered queries cited every available frame. On
+same-object queries, the original memory run was 73.53% accurate at 81.15%
+coverage. The temperature diagnostic reached 87.19% at 86.91% and correctly
+abstained on 41/267 unanswerable queries, down from 61/267. Original greedy
+was 83.59% accurate at 100% coverage.
+
+The replacement fit used 33,502 within-visit pairs and 24,578 cross-visit
+pairs on the 16 calibration layouts. The search logged 100 distinct settings
+for each of the four methods. At 80% same-object coverage, repaired memory
+scored 94.51% and greedy scored 95.98% on calibration. The complete
+[calibration table](../benchmarks/memory-repair/calibration/results.md)
+includes both baselines and all query types. The v3 data and split definitions
+were unchanged. The benchmark test split remains sealed.
+
+```text
+ruff check .
+All checks passed!
+mypy
+Success: no issues found in 59 source files
+pytest -q
+47 passed in 28.56s
+```

@@ -12,6 +12,7 @@ from spatialmem.baselines.observations import SizePrior
 from spatialmem.data.arrays import ArrayFrame, ArrayFrameStore
 from spatialmem.data.store import QueryFrames
 from spatialmem.matching.assign import k_best
+from spatialmem.matching.likelihood import Likelihoods, compare
 from spatialmem.memory.appearance import (
     Appearance,
     Observation,
@@ -56,12 +57,13 @@ class Tracklet:
     visit: str
     observations: tuple[Observation, ...]
     appearance: Appearance
+    provenance: frozenset[str] = frozenset()
 
     @property
     def latest(self) -> Observation:
         return self.observations[-1]
 
-    def append(self, observation: Observation) -> Tracklet:
+    def append(self, observation: Observation, evidence: frozenset[str]) -> Tracklet:
         a, b = self.appearance, observation.appearance
         n = len(self.observations)
         return Tracklet(
@@ -72,6 +74,7 @@ class Tracklet:
                 a.cells + b.cells,
                 a.counts + b.counts,
             ),
+            self.provenance | evidence,
         )
 
 
@@ -116,37 +119,85 @@ def _within(
     observations: tuple[Observation, ...],
     visit: str,
     settings: Settings,
+    likelihoods: Likelihoods | None = None,
 ) -> None:
     group = [i for i, track in enumerate(tracks) if track.visit == visit]
     costs = []
     for obs in observations:
-        row = []
+        row: list[float | None] = []
         for i in group:
             track = tracks[i]
             move = dist(track.latest.position, obs.position)
-            appearance = appearance_distance(track.appearance, obs.appearance)
-            row.append(
-                move / settings.within_distance
-                + appearance / settings.within_appearance
-                if move <= settings.within_distance
-                and appearance <= settings.within_appearance
-                else None
-            )
+            if move > settings.within_distance:
+                row.append(None)
+            elif likelihoods is not None:
+                body, face = compare(track.appearance, obs.appearance)
+                row.append(likelihoods.within.cost(move, body, face))
+            else:
+                appearance = appearance_distance(track.appearance, obs.appearance)
+                row.append(
+                    move / settings.within_distance
+                    + appearance / settings.within_appearance
+                    if appearance <= settings.within_appearance
+                    else None
+                )
         costs.append(tuple(row))
     assignment = k_best(tuple(costs), (0.55,) * len(group), 0.95, 1, greedy=True)[0][0]
-    for obs, link in zip(observations, assignment.links, strict=True):
+    evidence_sets = []
+    for index, obs in enumerate(observations):
+        pending = {index}
+        used: set[int] = set()
+        seen: set[int] = set()
+        evidence = {obs.ref.frame_id}
+        while pending:
+            det = pending.pop()
+            seen.add(det)
+            for j, cost in enumerate(costs[det]):
+                if cost is None or cost >= 1.50 or j in used:
+                    continue
+                used.add(j)
+                track = tracks[group[j]]
+                evidence.update(track.provenance)
+                pending.update(
+                    i
+                    for i, row in enumerate(costs)
+                    if i not in seen and (edge := row[j]) is not None and edge < 1.50
+                )
+        evidence_sets.append(frozenset(evidence))
+    for obs, link, evidence_frozen in zip(
+        observations, assignment.links, evidence_sets, strict=True
+    ):
         if link < 0:
-            tracks.append(Tracklet(visit, (obs,), obs.appearance))
+            tracks.append(Tracklet(visit, (obs,), obs.appearance, evidence_frozen))
         else:
             i = group[link]
-            tracks[i] = tracks[i].append(obs)
+            tracks[i] = tracks[i].append(obs, evidence_frozen)
+
+
+def _gap_cost(
+    earlier: Tracklet,
+    new: Tracklet,
+    settings: Settings,
+    likelihoods: Likelihoods | None,
+) -> float | None:
+    move = dist(earlier.latest.position, new.observations[0].position)
+    if move > settings.gap_distance:
+        return None
+    if likelihoods is not None:
+        body, face = compare(earlier.appearance, new.appearance)
+        return likelihoods.gap.cost(move, body, face)
+    appearance = appearance_distance(earlier.appearance, new.appearance)
+    if appearance > settings.gap_appearance:
+        return None
+    return settings.position_weight * move + settings.appearance_weight * appearance
 
 
 def _worlds(
-    tracks: list[Tracklet],
+    tracks: list[Tracklet] | tuple[Tracklet, ...],
     settings: Settings,
     statuses: tuple[Status, ...],
     greedy: bool,
+    likelihoods: Likelihoods | None = None,
 ) -> tuple[tuple[World, ...], bool]:
     groups: dict[str, list[int]] = {}
     for i, track in enumerate(tracks):
@@ -166,16 +217,7 @@ def _worlds(
                 new = tracks[i]
                 row = []
                 for j in old:
-                    earlier = tracks[j]
-                    move = dist(earlier.latest.position, new.observations[0].position)
-                    appearance = appearance_distance(earlier.appearance, new.appearance)
-                    row.append(
-                        settings.position_weight * move
-                        + settings.appearance_weight * appearance
-                        if move <= settings.gap_distance
-                        and appearance <= settings.gap_appearance
-                        else None
-                    )
+                    row.append(_gap_cost(tracks[j], new, settings, likelihoods))
                 costs.append(tuple(row))
             # A vacated location favours an unmatched past track. The state
             # can still be re-identified elsewhere on a subsequent visit.
@@ -211,11 +253,14 @@ class MemoryRunner:
         greedy: bool = False,
         permute_rgb: bool = False,
         measurements: dict[str, tuple[Observation, ...]] | None = None,
+        likelihoods: Likelihoods | None = None,
     ) -> None:
         self.store, self.prior, self.settings = store, prior, settings
         self.greedy, self.permute_rgb = greedy, permute_rgb
         self.measurements = measurements if measurements is not None else {}
+        self.likelihoods = likelihoods
         self.snapshots: dict[str, Snapshot] = {}
+        self.scopes: dict[tuple[str, tuple[int, ...]], Snapshot] = {}
 
     def _observation(self, frame: ArrayFrame) -> tuple[Observation, ...]:
         if frame.frame_id not in self.measurements:
@@ -236,7 +281,13 @@ class MemoryRunner:
                 continue
             frame = view.frame(frame_id)
             tracks = list(last.tracks) if last else []
-            _within(tracks, self._observation(frame), frame.visit_id, self.settings)
+            _within(
+                tracks,
+                self._observation(frame),
+                frame.visit_id,
+                self.settings,
+                self.likelihoods,
+            )
             statuses: tuple[Status, ...] = tuple(
                 "observed"
                 if track.latest.ref.frame_id == frame_id
@@ -248,7 +299,9 @@ class MemoryRunner:
                 )
                 for track in tracks
             )
-            worlds, cut = _worlds(tracks, self.settings, statuses, self.greedy)
+            worlds, cut = _worlds(
+                tracks, self.settings, statuses, self.greedy, self.likelihoods
+            )
             evidence = {
                 obs.ref.frame_id for track in tracks for obs in track.observations
             }
@@ -295,7 +348,7 @@ class MemoryRunner:
     def inspect(self, query: Query) -> Snapshot:
         return self._snapshot(self.store.for_query(query))
 
-    def predict(self, query: Query) -> Answer:
+    def predict(self, query: Query, *, unthresholded: bool = False) -> Answer:
         view = self.store.for_query(query)
         if query.kind == "same_object" and query.a.frame_id == query.b.frame_id:
             answer: Answer = SameObjectAnswer(
@@ -304,11 +357,68 @@ class MemoryRunner:
                 supporting_frame_ids=(query.a.frame_id,),
             )
         else:
-            answer = self._answer(query, self._snapshot(view))
+            state = self._snapshot(view)
+            if self.likelihoods is not None:
+                state = self._scope(query, state)
+            answer = self._answer(query, state, unthresholded)
         view.validate_answer(answer)
         return answer
 
-    def _answer(self, query: Query, state: Snapshot) -> Answer:
+    def _scope(self, query: Query, state: Snapshot) -> Snapshot:
+        """Recompute independent query components with their own k budget."""
+        anchors = [query.a] if isinstance(query, LastSeenQuery) else [query.a, query.b]
+        pending = {state.refs[ref] for ref in anchors if ref in state.refs}
+        included: set[int] = set()
+        while pending:
+            i = pending.pop()
+            included.add(i)
+            a = state.tracks[i]
+            for j, b in enumerate(state.tracks):
+                if j in included or a.visit == b.visit:
+                    continue
+                old, new = (a, b) if i < j else (b, a)
+                if (
+                    dist(old.latest.position, new.observations[0].position)
+                    <= self.settings.gap_distance
+                ):
+                    pending.add(j)
+        scope = tuple(sorted(included))
+        key = state.latest_id, scope
+        if key in self.scopes:
+            return self.scopes[key]
+        tracks = tuple(state.tracks[i] for i in scope)
+        statuses = tuple(state.statuses[i] for i in scope)
+        worlds = (
+            state.worlds
+            if len(scope) == len(state.tracks)
+            else _worlds(
+                tracks, self.settings, statuses, self.greedy, self.likelihoods
+            )[0]
+        )
+        evidence = {frame for track in tracks for frame in track.provenance}
+        if len({track.visit for track in tracks}) > 1 and "contradicted" in statuses:
+            evidence.add(state.latest_id)
+        scoped = Snapshot(
+            tracks,
+            {
+                obs.ref: i
+                for i, track in enumerate(tracks)
+                for obs in track.observations
+            },
+            worlds,
+            statuses,
+            tuple(sorted(evidence)),
+            state.revisions,
+            state.pruned_frames,
+            state.latest_id,
+            state.latest_time,
+        )
+        self.scopes[key] = scoped
+        return scoped
+
+    def _answer(
+        self, query: Query, state: Snapshot, unthresholded: bool = False
+    ) -> Answer:
         a = state.refs.get(query.a)
         b = None if isinstance(query, LastSeenQuery) else state.refs.get(query.b)
         votes: dict[bool | str | int, float] = {}
@@ -346,7 +456,32 @@ class MemoryRunner:
             key=lambda row: (row[1], str(row[0])),
             default=("unknown", 0.0),
         )
-        if strength < self.settings.minimum_confidence:
+        if self.greedy and self.likelihoods is not None and strength and a is not None:
+            if (
+                query.kind == "same_object"
+                and b is not None
+                and state.tracks[a].visit != state.tracks[b].visit
+            ):
+                old, new = sorted((a, b))
+                cost = _gap_cost(
+                    state.tracks[old],
+                    state.tracks[new],
+                    self.settings,
+                    self.likelihoods,
+                )
+                logit = -cost if cost is not None else -12.0
+                strength = 1 / (
+                    1 + exp(-max(-30.0, min(30.0, logit if winner is True else -logit)))
+                )
+            else:
+                roots = state.worlds[0].roots
+                resolved = {root: i for i, root in enumerate(roots)}
+                indices = (a,) if b is None else (a, b)
+                strength *= min(
+                    state.tracks[resolved[roots[i]]].latest.sighting.quality
+                    for i in indices
+                )
+        if not unthresholded and strength < self.settings.minimum_confidence:
             winner, strength = "unknown", 0.0
         strength = min(1.0, strength)
         cited = state.evidence if strength else ()

@@ -1,0 +1,463 @@
+{
+  "split": "calibration",
+  "layouts": [
+    "v3dev-26",
+    "v3dev-04",
+    "v3dev-05",
+    "v3dev-09",
+    "v3dev-27",
+    "v3dev-06",
+    "v3dev-19",
+    "v3dev-28",
+    "v3dev-03",
+    "v3dev-16",
+    "v3dev-15",
+    "v3dev-21",
+    "v3dev-17",
+    "v3dev-14",
+    "v3dev-24",
+    "v3dev-12"
+  ],
+  "results": {
+    "memory": {
+      "all": {
+        "queries": 5120,
+        "raw_answered": 4910,
+        "operating": {
+          "accuracy": 0.9278557114228457,
+          "coverage": 0.6822265625,
+          "correct_abstentions": 965,
+          "unanswerable": 1637,
+          "abstention_rate_on_unanswerable": 0.5894929749541845
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6,
+            "answered": 3072,
+            "accuracy": 0.9443359375,
+            "ci95": [
+              0.9344562046130197,
+              0.9538409731275822
+            ]
+          },
+          "0.8": {
+            "coverage": 0.8,
+            "answered": 4096,
+            "accuracy": 0.90087890625,
+            "ci95": [
+              0.8897754064761979,
+              0.91106265418716
+            ]
+          }
+        }
+      },
+      "same_object": {
+        "queries": 1024,
+        "raw_answered": 1024,
+        "operating": {
+          "accuracy": 0.9275028768699655,
+          "coverage": 0.8486328125,
+          "correct_abstentions": 64,
+          "unanswerable": 267,
+          "abstention_rate_on_unanswerable": 0.2397003745318352
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6005859375,
+            "answered": 615,
+            "accuracy": 0.9642276422764228,
+            "ci95": [
+              0.9503185192616372,
+              0.9797305842942436
+            ]
+          },
+          "0.8": {
+            "coverage": 0.80078125,
+            "answered": 820,
+            "accuracy": 0.9451219512195121,
+            "ci95": [
+              0.9292658770825404,
+              0.9601531477801915
+            ]
+          }
+        }
+      },
+      "left_right": {
+        "queries": 3072,
+        "raw_answered": 2862,
+        "operating": {
+          "accuracy": 0.9720982142857143,
+          "coverage": 0.5833333333333334,
+          "correct_abstentions": 802,
+          "unanswerable": 1116,
+          "abstention_rate_on_unanswerable": 0.7186379928315412
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6002604166666666,
+            "answered": 1844,
+            "accuracy": 0.9685466377440347,
+            "ci95": [
+              0.958772952232728,
+              0.9779267661865524
+            ]
+          },
+          "0.8": {
+            "coverage": 0.8001302083333334,
+            "answered": 2458,
+            "accuracy": 0.9397884458909682,
+            "ci95": [
+              0.9290230216699855,
+              0.9513387511207658
+            ]
+          }
+        }
+      },
+      "last_seen": {
+        "queries": 1024,
+        "raw_answered": 1024,
+        "operating": {
+          "accuracy": 0.8329326923076923,
+          "coverage": 0.8125,
+          "correct_abstentions": 99,
+          "unanswerable": 254,
+          "abstention_rate_on_unanswerable": 0.38976377952755903
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6005859375,
+            "answered": 615,
+            "accuracy": 0.8861788617886179,
+            "ci95": [
+              0.8607963934426229,
+              0.9113727858293075
+            ]
+          },
+          "0.8": {
+            "coverage": 0.80078125,
+            "answered": 820,
+            "accuracy": 0.8365853658536585,
+            "ci95": [
+              0.8131864841745081,
+              0.8585167908076365
+            ]
+          }
+        }
+      }
+    },
+    "greedy": {
+      "all": {
+        "queries": 5120,
+        "raw_answered": 4356,
+        "operating": {
+          "accuracy": 0.9262108262108262,
+          "coverage": 0.685546875,
+          "correct_abstentions": 783,
+          "unanswerable": 1637,
+          "abstention_rate_on_unanswerable": 0.47831398900427613
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6,
+            "answered": 3072,
+            "accuracy": 0.9326171875,
+            "ci95": [
+              0.9196798465231645,
+              0.9438187742304524
+            ]
+          },
+          "0.8": {
+            "coverage": 0.8,
+            "answered": 4096,
+            "accuracy": 0.90869140625,
+            "ci95": [
+              0.8978206863549357,
+              0.91901719229985
+            ]
+          }
+        }
+      },
+      "same_object": {
+        "queries": 1024,
+        "raw_answered": 1024,
+        "operating": {
+          "accuracy": 0.9648894668400521,
+          "coverage": 0.7509765625,
+          "correct_abstentions": 140,
+          "unanswerable": 267,
+          "abstention_rate_on_unanswerable": 0.5243445692883895
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6005859375,
+            "answered": 615,
+            "accuracy": 0.991869918699187,
+            "ci95": [
+              0.9840751612706294,
+              0.9983634056459464
+            ]
+          },
+          "0.8": {
+            "coverage": 0.80078125,
+            "answered": 820,
+            "accuracy": 0.9597560975609756,
+            "ci95": [
+              0.9439775832582169,
+              0.9750312109862672
+            ]
+          }
+        }
+      },
+      "left_right": {
+        "queries": 3072,
+        "raw_answered": 2308,
+        "operating": {
+          "accuracy": 0.9382845188284519,
+          "coverage": 0.6223958333333334,
+          "correct_abstentions": 584,
+          "unanswerable": 1116,
+          "abstention_rate_on_unanswerable": 0.5232974910394266
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6002604166666666,
+            "answered": 1844,
+            "accuracy": 0.938177874186551,
+            "ci95": [
+              0.9244398097328942,
+              0.9513711154945
+            ]
+          },
+          "0.8": null
+        }
+      },
+      "last_seen": {
+        "queries": 1024,
+        "raw_answered": 1024,
+        "operating": {
+          "accuracy": 0.8624849215922799,
+          "coverage": 0.8095703125,
+          "correct_abstentions": 59,
+          "unanswerable": 254,
+          "abstention_rate_on_unanswerable": 0.23228346456692914
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6005859375,
+            "answered": 615,
+            "accuracy": 0.8682926829268293,
+            "ci95": [
+              0.8378378378378378,
+              0.8947368421052632
+            ]
+          },
+          "0.8": {
+            "coverage": 0.80078125,
+            "answered": 820,
+            "accuracy": 0.8646341463414634,
+            "ci95": [
+              0.8430415149945653,
+              0.8853658536585366
+            ]
+          }
+        }
+      }
+    },
+    "latest-view": {
+      "all": {
+        "queries": 5120,
+        "raw_answered": 1435,
+        "operating": {
+          "accuracy": 0.972822299651568,
+          "coverage": 0.2802734375,
+          "correct_abstentions": 1627,
+          "unanswerable": 1637,
+          "abstention_rate_on_unanswerable": 0.9938912645082468
+        },
+        "matched": {
+          "0.6": null,
+          "0.8": null
+        }
+      },
+      "same_object": {
+        "queries": 1024,
+        "raw_answered": 0,
+        "operating": {
+          "accuracy": null,
+          "coverage": 0.0,
+          "correct_abstentions": 267,
+          "unanswerable": 267,
+          "abstention_rate_on_unanswerable": 1.0
+        },
+        "matched": {
+          "0.6": null,
+          "0.8": null
+        }
+      },
+      "left_right": {
+        "queries": 3072,
+        "raw_answered": 1008,
+        "operating": {
+          "accuracy": 1.0,
+          "coverage": 0.328125,
+          "correct_abstentions": 1106,
+          "unanswerable": 1116,
+          "abstention_rate_on_unanswerable": 0.9910394265232975
+        },
+        "matched": {
+          "0.6": null,
+          "0.8": null
+        }
+      },
+      "last_seen": {
+        "queries": 1024,
+        "raw_answered": 427,
+        "operating": {
+          "accuracy": 0.9086651053864169,
+          "coverage": 0.4169921875,
+          "correct_abstentions": 254,
+          "unanswerable": 254,
+          "abstention_rate_on_unanswerable": 1.0
+        },
+        "matched": {
+          "0.6": null,
+          "0.8": null
+        }
+      }
+    },
+    "last-sighting": {
+      "all": {
+        "queries": 5120,
+        "raw_answered": 4956,
+        "operating": {
+          "accuracy": 0.8501650165016502,
+          "coverage": 0.8876953125,
+          "correct_abstentions": 326,
+          "unanswerable": 1637,
+          "abstention_rate_on_unanswerable": 0.19914477703115455
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6,
+            "answered": 3072,
+            "accuracy": 0.8668619791666666,
+            "ci95": [
+              0.8539251723506803,
+              0.8777661152319423
+            ]
+          },
+          "0.8": {
+            "coverage": 0.8,
+            "answered": 4096,
+            "accuracy": 0.84619140625,
+            "ci95": [
+              0.8369508115724905,
+              0.8542325796570278
+            ]
+          }
+        }
+      },
+      "same_object": {
+        "queries": 1024,
+        "raw_answered": 1024,
+        "operating": {
+          "accuracy": 0.8282025819265144,
+          "coverage": 0.9833984375,
+          "correct_abstentions": 3,
+          "unanswerable": 267,
+          "abstention_rate_on_unanswerable": 0.011235955056179775
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6005859375,
+            "answered": 615,
+            "accuracy": 0.8357723577235773,
+            "ci95": [
+              0.8141370821772306,
+              0.8557544172379516
+            ]
+          },
+          "0.8": {
+            "coverage": 0.80078125,
+            "answered": 820,
+            "accuracy": 0.824390243902439,
+            "ci95": [
+              0.8029319545961512,
+              0.8437155911232193
+            ]
+          }
+        }
+      },
+      "left_right": {
+        "queries": 3072,
+        "raw_answered": 2908,
+        "operating": {
+          "accuracy": 0.9034045922406968,
+          "coverage": 0.822265625,
+          "correct_abstentions": 320,
+          "unanswerable": 1116,
+          "abstention_rate_on_unanswerable": 0.2867383512544803
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6002604166666666,
+            "answered": 1844,
+            "accuracy": 0.9013015184381779,
+            "ci95": [
+              0.8897216274089935,
+              0.9120521172638436
+            ]
+          },
+          "0.8": {
+            "coverage": 0.8001302083333334,
+            "answered": 2458,
+            "accuracy": 0.9064279902359642,
+            "ci95": [
+              0.8974739898689248,
+              0.9155275731386735
+            ]
+          }
+        }
+      },
+      "last_seen": {
+        "queries": 1024,
+        "raw_answered": 1024,
+        "operating": {
+          "accuracy": 0.7391304347826086,
+          "coverage": 0.98828125,
+          "correct_abstentions": 3,
+          "unanswerable": 254,
+          "abstention_rate_on_unanswerable": 0.011811023622047244
+        },
+        "matched": {
+          "0.6": {
+            "coverage": 0.6005859375,
+            "answered": 615,
+            "accuracy": 0.8211382113821138,
+            "ci95": [
+              0.7891140030891584,
+              0.8456845780206436
+            ]
+          },
+          "0.8": {
+            "coverage": 0.80078125,
+            "answered": 820,
+            "accuracy": 0.8073170731707318,
+            "ci95": [
+              0.7844074979790762,
+              0.8270951041517548
+            ]
+          }
+        }
+      }
+    }
+  },
+  "prediction_s": {
+    "memory": 18.816,
+    "greedy": 7.316,
+    "latest-view": 1.627,
+    "last-sighting": 8.967
+  },
+  "position_tolerance_m": 0.33,
+  "disagreements": 1281
+}

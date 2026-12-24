@@ -1,0 +1,74 @@
+{
+  "methods": [
+    {
+      "candidate": {
+        "name": "memory-04",
+        "method": "memory",
+        "structural": {
+          "within_distance": 0.62,
+          "within_appearance": 0.25,
+          "gap_distance": 2.1,
+          "gap_appearance": 0.25,
+          "appearance_weight": 2.6,
+          "position_weight": 0.38,
+          "birth_cost": 0.85,
+          "miss_cost": 0.55,
+          "empty_clearance": 0.1,
+          "current_window_ms": 160,
+          "left_right_margin": 0.1,
+          "minimum_confidence": 0.57,
+          "k": 12
+        }
+      },
+      "threshold": 0.8395364315766685
+    },
+    {
+      "candidate": {
+        "name": "greedy-10",
+        "method": "greedy",
+        "structural": {
+          "within_distance": 0.62,
+          "within_appearance": 0.25,
+          "gap_distance": 3.4,
+          "gap_appearance": 0.25,
+          "appearance_weight": 2.6,
+          "position_weight": 0.38,
+          "birth_cost": 1.4,
+          "miss_cost": 0.55,
+          "empty_clearance": 0.1,
+          "current_window_ms": 160,
+          "left_right_margin": 0.28,
+          "minimum_confidence": 0.57,
+          "k": 24
+        }
+      },
+      "threshold": 0.85
+    },
+    {
+      "candidate": {
+        "name": "latest-view-00",
+        "method": "latest-view",
+        "structural": {
+          "distance": 0.85,
+          "appearance": 0.2,
+          "quality": 0.0,
+          "margin": 0.04
+        }
+      },
+      "threshold": 0.0
+    },
+    {
+      "candidate": {
+        "name": "last-sighting-06",
+        "method": "last-sighting",
+        "structural": {
+          "distance": 1.25,
+          "appearance": 0.11,
+          "quality": 0.0,
+          "margin": 0.23
+        }
+      },
+      "threshold": 0.5589775283306502
+    }
+  ]
+}

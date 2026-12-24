@@ -227,3 +227,38 @@ The full output is in [the corrected audit](../benchmarks/v3/metadata-no-geometr
   accepted count in each group and across methods with decisions in both
   groups. Report zero available coverage separately for methods that
   cannot form a decision. Resample layouts for the reported intervals.
+
+## Memory repair on calibration dev
+
+- Fit same-object versus different-object log-likelihood ratios separately
+  for within-visit and cross-visit links. Use the public position estimates,
+  body chroma, and relative colour in aligned face cells. The association
+  cost is the negative sum of the position and appearance log ratios. The
+  fit script uses private labels to group calibration pairs. Prediction and
+  replay use the resulting tables in `configs/memory_association.json`.
+- Face evidence requires three shared cells on a face, at least four pixels
+  in each observation of each cell, and local contrast in one common cell.
+  Compare relative colour in the contrasted cells. Without comparable face
+  evidence, similar body colours contribute zero. A large body difference
+  can still contribute evidence against a match. The cutoff is the 95th
+  percentile of same-object body distance among calibration pairs without
+  comparable faces. A match can still be supported by position or continuity.
+- Score a query on the components connected to its boxes by feasible links.
+  Cite the provenance of those tracklets and the latest frame when its depth
+  contradiction enters cross-visit costs. The unrelated-frame regression
+  test checks that inspecting a frame does not automatically cite it.
+- Rank raw feasible answers before applying operating thresholds. Use the
+  same fixed hash to break confidence ties across methods and take the first
+  `ceil(target × queries)` answers at each coverage target. Report a target
+  as unattainable if the method has fewer feasible answers. Resample entire
+  layouts for intervals. Retained hypothesis mass serves as a ranking score.
+- Search 100 settings with distinct operating predictions per method on the 16
+  calibration layouts, drawn from 12 structural settings per method with
+  confidence cutoffs interleaved across them. Select each method independently
+  by the macro average of correct answers on answerable queries and correct
+  abstentions on unanswerable queries. Save every trial and commit the four
+  selections and fitted tables before the follow-up dev run.
+- The other 16 layouts were previously evaluated in `c86f0a9`. Label the
+  commissioned follow-up **previously seen dev** and run all four methods once
+  with the committed settings. Document any crash or scoring bug that requires
+  a rerun. The benchmark test split remains sealed.

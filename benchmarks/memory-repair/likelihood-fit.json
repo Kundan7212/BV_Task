@@ -1,0 +1,132 @@
+{
+  "layouts": [
+    "v3dev-26",
+    "v3dev-04",
+    "v3dev-05",
+    "v3dev-09",
+    "v3dev-27",
+    "v3dev-06",
+    "v3dev-19",
+    "v3dev-28",
+    "v3dev-03",
+    "v3dev-16",
+    "v3dev-15",
+    "v3dev-21",
+    "v3dev-17",
+    "v3dev-14",
+    "v3dev-24",
+    "v3dev-12"
+  ],
+  "layout_grouped_checks": [
+    {
+      "fold": 0,
+      "validation_layouts": [
+        "v3dev-26",
+        "v3dev-27",
+        "v3dev-03",
+        "v3dev-17"
+      ],
+      "regime": "within",
+      "same_recall": 0.8846013833272661,
+      "different_recall": 0.8881789137380192
+    },
+    {
+      "fold": 0,
+      "validation_layouts": [
+        "v3dev-26",
+        "v3dev-27",
+        "v3dev-03",
+        "v3dev-17"
+      ],
+      "regime": "gap",
+      "same_recall": 0.827906976744186,
+      "different_recall": 0.8692143365772609
+    },
+    {
+      "fold": 1,
+      "validation_layouts": [
+        "v3dev-04",
+        "v3dev-06",
+        "v3dev-16",
+        "v3dev-14"
+      ],
+      "regime": "within",
+      "same_recall": 0.8741721854304636,
+      "different_recall": 0.8937319884726225
+    },
+    {
+      "fold": 1,
+      "validation_layouts": [
+        "v3dev-04",
+        "v3dev-06",
+        "v3dev-16",
+        "v3dev-14"
+      ],
+      "regime": "gap",
+      "same_recall": 0.7937533656435111,
+      "different_recall": 0.8549323017408124
+    },
+    {
+      "fold": 2,
+      "validation_layouts": [
+        "v3dev-05",
+        "v3dev-19",
+        "v3dev-15",
+        "v3dev-24"
+      ],
+      "regime": "within",
+      "same_recall": 0.8865576102418208,
+      "different_recall": 0.8762316335350043
+    },
+    {
+      "fold": 2,
+      "validation_layouts": [
+        "v3dev-05",
+        "v3dev-19",
+        "v3dev-15",
+        "v3dev-24"
+      ],
+      "regime": "gap",
+      "same_recall": 0.8156370656370656,
+      "different_recall": 0.8564009934522465
+    },
+    {
+      "fold": 3,
+      "validation_layouts": [
+        "v3dev-09",
+        "v3dev-28",
+        "v3dev-21",
+        "v3dev-12"
+      ],
+      "regime": "within",
+      "same_recall": 0.8855776306107432,
+      "different_recall": 0.8885476878612717
+    },
+    {
+      "fold": 3,
+      "validation_layouts": [
+        "v3dev-09",
+        "v3dev-28",
+        "v3dev-21",
+        "v3dev-12"
+      ],
+      "regime": "gap",
+      "same_recall": 0.8491680085882984,
+      "different_recall": 0.8605450527866437
+    }
+  ],
+  "fit": {
+    "within": {
+      "pairs": 33502,
+      "same": 10995,
+      "different": 22507,
+      "shared_face": 14893
+    },
+    "gap": {
+      "pairs": 24578,
+      "same": 7727,
+      "different": 16851,
+      "shared_face": 14825
+    }
+  }
+}

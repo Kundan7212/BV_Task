@@ -1,0 +1,72 @@
+{
+  "source_commit": "c86f0a9",
+  "layouts": [
+    "v3dev-26",
+    "v3dev-04",
+    "v3dev-05",
+    "v3dev-09",
+    "v3dev-27",
+    "v3dev-06",
+    "v3dev-19",
+    "v3dev-28",
+    "v3dev-03",
+    "v3dev-16",
+    "v3dev-15",
+    "v3dev-21",
+    "v3dev-17",
+    "v3dev-14",
+    "v3dev-24",
+    "v3dev-12"
+  ],
+  "citation_counts": {
+    "answered": 2989,
+    "all_frames_cited": 2989,
+    "available_frames": 35974,
+    "cited_frames": 35974
+  },
+  "descriptor_distances": {
+    "first/lookalike": {
+      "pairs": 486,
+      "median": 0.023952796172624267,
+      "appearance_gate_passed": 486
+    },
+    "first/same": {
+      "pairs": 485,
+      "median": 0.0048307423461378144,
+      "appearance_gate_passed": 485
+    },
+    "last/lookalike": {
+      "pairs": 502,
+      "median": 0.023832092307972667,
+      "appearance_gate_passed": 502
+    },
+    "last/same": {
+      "pairs": 501,
+      "median": 0.004192685734522342,
+      "appearance_gate_passed": 501
+    }
+  },
+  "same_object": {
+    "reference": {
+      "accuracy": 0.7352587244283996,
+      "coverage": 0.8115234375,
+      "correct_abstentions": 61,
+      "unanswerable": 267,
+      "abstention_rate_on_unanswerable": 0.22846441947565543
+    },
+    "temperature-0.1": {
+      "accuracy": 0.8719101123595505,
+      "coverage": 0.869140625,
+      "correct_abstentions": 41,
+      "unanswerable": 267,
+      "abstention_rate_on_unanswerable": 0.15355805243445692
+    },
+    "greedy": {
+      "accuracy": 0.8359375,
+      "coverage": 1.0,
+      "correct_abstentions": 0,
+      "unanswerable": 267,
+      "abstention_rate_on_unanswerable": 0.0
+    }
+  }
+}

@@ -1,5 +1,29 @@
 # Memory method on v3 dev
 
+## Calibrated association repair
+
+The current replay command uses calibrated position and appearance evidence.
+It compares relative colour on shared visible faces and can distinguish bins
+with clearly different body colours even when they share no visible face.
+The comparison tables rank raw answers before applying the operating cutoffs.
+Saved reports and the full calibration search are in
+[memory-repair](../benchmarks/memory-repair/).
+
+Run a calibration reproduction in a scratch checkout. `calibrate` writes
+`configs/memory_repair_selected.json`.
+
+```sh
+python -m spatialmem.eval.memory_review --dataset datasets/benchmark-v3-dev --output results/memory-repair/reproduction
+python -m spatialmem.eval.fit_likelihood --dataset datasets/benchmark-v3-dev --out configs/memory_association.json --report results/memory-repair/likelihood-fit.json
+python -m spatialmem.eval.memory_repair calibrate --dataset datasets/benchmark-v3-dev --output results/memory-repair/calibration
+```
+
+The agreed follow-up used `memory_repair previously-seen` with the committed
+settings. Its outputs include saved raw predictions, a risk-coverage CSV,
+and the list of memory/greedy disagreements with public RGB examples.
+
+## Original v3 run
+
 The memory runner takes a public episode store, the shared calibrated size
 prior, and explicit settings. It tracks position and colour within a visit
 and compares complete one-to-one assignments across gap boundaries. A frame
