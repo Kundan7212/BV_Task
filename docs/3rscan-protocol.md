@@ -24,6 +24,12 @@ requests and 2 MB for semseg per scan, including failed requests, with up to
 Dataset bytes and all visualizations stay under gitignored `datasets/`.
 The only committed 3RScan outputs are code, scan IDs and aggregate numbers.
 
+The resumed acquisition retains the same scan IDs and frame indices. It
+verifies previously extracted members against the ZIP size and CRC. The cap
+conservatively reserves all eight original 180 MB sequence allocations,
+both sets of 2 MB semseg allocations for all 12 scans, 25 MB for metadata,
+and at most 70 MB per resumed sequence. The combined ceiling is 2.353 GB.
+
 ## Projection and common crop
 
 Project the eight corners of each `semseg.v2.json` oriented box using the
@@ -80,5 +86,19 @@ Attempt only if A and B finish by 27 Dec. Use the same projected observations,
 the existing frozen memory and confidence cutoffs, and a depth-median
 position in place of the synthetic size-prior position. Document each
 adaptation and any inability to preserve the frozen logic before scoring.
+
+The adapter projects the same annotation boxes and applies the same
+depth-only eligibility rule. It exposes anonymous, frame-local box IDs
+and orders the sampled frames within two visits using nominal 30 Hz frame
+indices. Its common coordinate system converts scanner Z-up to Y-up, and
+sets the floor origin to the first percentile of backprojected height in
+the first reference frame. The frozen observation function uses its own
+no-size-prior measurement mode for position. Appearance pooling and the
+size argument used for frozen depth visibility checks are retained. Use
+the last available qualifying reference box as the query anchor. Score
+identity with the same matched and negative-category rule as A. Score
+last seen against the aligned annotated centre and exact time of the last
+qualifying frame. For explicit removals use the last qualifying reference
+frame. Report coverage and label accuracy among answered queries per group.
 
 [3RScan format and alignment](https://github.com/WaldJohannaU/3RScan/blob/master/FAQ.md)

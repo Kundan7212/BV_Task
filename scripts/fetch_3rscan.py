@@ -9,6 +9,7 @@ import subprocess
 import sys
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
+from zlib import crc32
 
 BASE = "https://campar.in.tum.de/public_datasets/3RScan/Dataset"
 LIMITS = {"sequence.zip": 180_000_000, "semseg.v2.json": 2_000_000}
@@ -62,6 +63,8 @@ class RemoteZip(io.RawIOBase):
         super().__init__()
         self.source = download
         self.position = 0
+        self.cached_at = 0
+        self.cached = b""
 
     def seekable(self) -> bool:
         return True
@@ -84,13 +87,22 @@ class RemoteZip(io.RawIOBase):
     def read(self, size: int = -1) -> bytes:
         available = self.source.size - self.position
         size = available if size < 0 else min(size, available)
-        data = self.source.read(self.position, size)
+        offset = self.position - self.cached_at
+        if 0 <= offset and offset + size <= len(self.cached):
+            data = self.cached[offset : offset + size]
+        else:
+            data = self.source.read(self.position, size)
         self.position += size
         return data
 
+    def prefetch(self, offset: int, size: int) -> None:
+        self.cached_at = offset
+        self.cached = self.source.read(offset, min(size, self.source.size - offset))
+
 
 def sequence(download: Download, output: Path) -> None:
-    with ZipFile(RemoteZip(download)) as archive:
+    remote = RemoteZip(download)
+    with ZipFile(remote) as archive:
         members = {
             PurePosixPath(name).name: name
             for name in archive.namelist()
@@ -114,9 +126,22 @@ def sequence(download: Download, output: Path) -> None:
         ]
         if any(name not in members for name in names):
             raise ValueError(f"required members absent: {set(names) - members.keys()}")
-        output.mkdir()
+        output.mkdir(exist_ok=True)
         for name in names:
-            (output / name).write_bytes(archive.read(members[name]))
+            item = archive.getinfo(members[name])
+            target = output / name
+            if target.exists():
+                data = target.read_bytes()
+                if len(data) == item.file_size and crc32(data) == item.CRC:
+                    continue
+                raise ValueError(
+                    f"existing sequence member fails ZIP verification: {target}"
+                )
+            allowance = (
+                item.compress_size + len(item.filename.encode()) + len(item.extra) + 256
+            )
+            remote.prefetch(item.header_offset, allowance)
+            target.write_bytes(archive.read(item))
 
 
 def main() -> None:
@@ -125,6 +150,11 @@ def main() -> None:
     parser.add_argument("--type", required=True, choices=LIMITS)
     parser.add_argument("--selection", type=Path, required=True)
     parser.add_argument("--root", type=Path, default=Path("datasets/3rscan"))
+    parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="use the separate, smaller restart allowance",
+    )
     args = parser.parse_args()
     selected = json.loads(args.selection.read_bytes())["environments"]
     allowed = {room[visit] for room in selected for visit in ("reference", "rescan")}
@@ -141,10 +171,16 @@ def main() -> None:
         output = Path(out_file)
         target = output.with_suffix("") if args.type == "sequence.zip" else output
         marker = output.with_suffix(output.suffix + ".started")
-        if target.exists():
+        if target.exists() and not (args.resume and args.type == "sequence.zip"):
             raise FileExistsError(target)
-        marker.touch(exist_ok=False)
-        download = Download(f"{BASE}/{args.id}/{args.type}", LIMITS[args.type])
+        reservation = marker.with_suffix(".resumed") if args.resume else marker
+        reservation.touch(exist_ok=False)
+        limit = (
+            70_000_000
+            if args.resume and args.type == "sequence.zip"
+            else LIMITS[args.type]
+        )
+        download = Download(f"{BASE}/{args.id}/{args.type}", limit)
         if args.type == "sequence.zip":
             sequence(download, target)
         else:
