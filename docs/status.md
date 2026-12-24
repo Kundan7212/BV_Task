@@ -9,8 +9,10 @@
 - [x] Benchmark v3 metadata leakage probe reported
 - [x] Memory, matching, three queries, abstention
 - [x] Alternative design, threshold selection, freeze
-- [ ] Final test, 4 failures, 2 bonuses
-- [ ] Report PDF, clean-clone check, reviewer access
+- [x] Four dev failures, matched swap rates, and an answered overturn
+- [ ] Final test and report PDF
+- [x] Clean-clone dev reproduction
+- [ ] Reviewer access and hosted CI confirmation for the review follow-up
 
 ## Foundation verification
 
@@ -389,3 +391,33 @@ The [review follow-up](review-e0bdd19.md) records the evidence, the
 exact-timestamp rule for `last_seen`, the limits of citation replay, an
 opposing raw memory/greedy answer, and an accepted identity answer that
 was later corrected. The test split remains sealed.
+
+Local verification on `03f756d` returned the following.
+
+```text
+ruff check .
+All checks passed!
+mypy
+Success: no issues found in 66 source files
+pytest -q
+49 passed in 34.02s
+```
+
+### Clean-clone check
+
+Cloned `03f756d` into `outputs/fresh-readme-reviewed` and ran the README
+with Python 3.11 and the hash-checked wheelhouse. The clone regenerated
+10,240 dev queries. Ruff and mypy passed, and pytest reported
+`49 passed in 35.89s`. The documented verifier printed
+`Dev counts, 14 prediction/report files, and summary metrics match.`
+The comparison covered raw and operating predictions, the risk curves,
+swap rates and the future-frame audit. Timing and peak memory are measured
+again on each run.
+
+### CI status
+
+`docker build -t spatialmem-review .` succeeded locally, as did the offline
+Docker build. The reviewed commit was pushed to `origin/main`. Hosted
+GitHub Actions status remains unverified because the connector received
+HTTP 404 on the private repository. Automatic approval review declined
+the attempted local-credential API check.

@@ -11,7 +11,10 @@ Its intervals resample layouts from that fixed selected set.
 For `last_seen`, both metrics require the exact timestamp (0 ms tolerance)
 and position error at most 0.33 m. Citation replay preserves the answer at
 the operating cutoff, including the position and timestamp for `last_seen`.
-The confidence may change when only the cited frames are available.
+The confidence may change when only the cited frames are available. In the
+saved calibration audit, all 3,412 answers reproduced and 1,901 confidence
+values changed by more than 0.000001. The largest absolute change was 0.1595.
+[Calibration replay records](../benchmarks/memory-freeze/citation-replays.jsonl)
 
 ## Why unanswerable answers often match the label
 
@@ -50,8 +53,9 @@ uv run --locked python -m spatialmem.eval.review_cases --dataset datasets/benchm
   answered all four stale cases correctly and two of the six fresh cases
   correctly. The freshness cutoff and extent criterion can exclude cases
   where centre order remains predictable. These 10 cases account for only
-  six of memory's 330 left/right matches. Most matches came from historical
-  references where a plausible identity can predict the present order.
+  six of memory's 330 left/right matches. On other defined orders, memory
+  matched 324 of 332 answers. Those queries used historical references
+  where a plausible identity can predict the present order.
 - **Last seen can rely on a renderer sighting without a detector box.** Nine
   unanswerable labels target such a sighting, and memory matched none of the
   five it answered. A further 16 unanswerable queries target the query
@@ -78,10 +82,10 @@ Across 1,020 distinct identity query pairs, scanning 5,650 causal frame
 prefixes found one pair with a wrong operating answer followed by a correct
 one. For the same two boxes, memory reported **same** at 8,293 ms (0.915)
 and correctly reported **different** at 8,506 ms (0.860). The latter frame
-also triggered a logged tracklet revision. The pair's physical truth stays
-fixed as the clock advances. This replay demonstrates an answered correction
-against physical identity. The original dev query was labelled unanswerable
-at its original cutoff.
+also triggered a logged tracklet revision. This was a short-gap swap. The
+unchanged oracle, reapplied to the same dev episode, judged the early query
+unanswerable and the later query answerable. The pair's physical truth
+stays fixed as the clock advances.
 [Search and witness](../benchmarks/review-e0bdd19/answered-overturn.json) ·
 [First box](../benchmarks/review-e0bdd19/answered-overturn-5.png) ·
 [Second box](../benchmarks/review-e0bdd19/answered-overturn-6.png) ·
