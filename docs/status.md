@@ -12,7 +12,8 @@
 - [x] Four dev failures, matched swap rates, and an answered overturn
 - [ ] Final test and report PDF
 - [x] Clean-clone dev reproduction
-- [ ] Reviewer access and hosted CI confirmation for the review follow-up
+- [x] Hosted CI confirmed for the reviewed code
+- [ ] Reviewer access
 
 ## Foundation verification
 
@@ -417,7 +418,5 @@ again on each run.
 ### CI status
 
 `docker build -t spatialmem-review .` succeeded locally, as did the offline
-Docker build. The reviewed commit was pushed to `origin/main`. Hosted
-GitHub Actions status remains unverified because the connector received
-HTTP 404 on the private repository. Automatic approval review declined
-the attempted local-credential API check.
+Docker build. The hosted workflow passed on the reviewed code commit
+`03f756d`. [GitHub Actions run 6](https://github.com/Kundan7212/BV_Task/actions/runs/51535781514)
