@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from math import dist, exp
 from typing import Annotated, Literal
@@ -9,8 +10,8 @@ from typing import Annotated, Literal
 from pydantic import Field, FiniteFloat
 
 from spatialmem.baselines.observations import SizePrior
-from spatialmem.data.arrays import ArrayFrame, ArrayFrameStore
-from spatialmem.data.store import QueryFrames
+from spatialmem.data.arrays import ArrayFrame
+from spatialmem.data.store import CausalStore, QueryFrames
 from spatialmem.matching.assign import k_best
 from spatialmem.matching.likelihood import Likelihoods, compare
 from spatialmem.memory.appearance import (
@@ -49,6 +50,7 @@ class Settings(Record):
     current_window_ms: Annotated[int, Field(gt=0)] = 160
     left_right_margin: Positive = 0.12
     minimum_confidence: Annotated[FiniteFloat, Field(ge=0, le=1)] = 0.57
+    same_object_score: Literal["world_mass", "direct_pair"] = "world_mass"
     k: Annotated[int, Field(ge=1, le=128)] = 12
 
 
@@ -246,7 +248,7 @@ class MemoryRunner:
 
     def __init__(
         self,
-        store: ArrayFrameStore,
+        store: CausalStore[ArrayFrame],
         prior: SizePrior,
         settings: Settings,
         *,
@@ -272,6 +274,34 @@ class MemoryRunner:
             self.measurements[frame.frame_id] = observe(image, self.prior)
         return self.measurements[frame.frame_id]
 
+    def _track_frame(
+        self, frame: ArrayFrame, prior: tuple[Tracklet, ...]
+    ) -> list[Tracklet]:
+        tracks = list(prior)
+        _within(
+            tracks,
+            self._observation(frame),
+            frame.visit_id,
+            self.settings,
+            self.likelihoods,
+        )
+        return tracks
+
+    def _statuses(
+        self, frame: ArrayFrame, tracks: list[Tracklet] | tuple[Tracklet, ...]
+    ) -> tuple[Status, ...]:
+        return tuple(
+            "observed"
+            if track.latest.ref.frame_id == frame.frame_id
+            else location_status(
+                frame,
+                track.latest.position,
+                self.prior,
+                self.settings.empty_clearance,
+            )
+            for track in tracks
+        )
+
     def _snapshot(self, view: QueryFrames[ArrayFrame]) -> Snapshot:
         last: Snapshot | None = None
         for frame_id in view.frame_ids():
@@ -280,25 +310,8 @@ class MemoryRunner:
                 last = cached
                 continue
             frame = view.frame(frame_id)
-            tracks = list(last.tracks) if last else []
-            _within(
-                tracks,
-                self._observation(frame),
-                frame.visit_id,
-                self.settings,
-                self.likelihoods,
-            )
-            statuses: tuple[Status, ...] = tuple(
-                "observed"
-                if track.latest.ref.frame_id == frame_id
-                else location_status(
-                    frame,
-                    track.latest.position,
-                    self.prior,
-                    self.settings.empty_clearance,
-                )
-                for track in tracks
-            )
+            tracks = self._track_frame(frame, last.tracks if last else ())
+            statuses = self._statuses(frame, tracks)
             worlds, cut = _worlds(
                 tracks, self.settings, statuses, self.greedy, self.likelihoods
             )
@@ -348,7 +361,13 @@ class MemoryRunner:
     def inspect(self, query: Query) -> Snapshot:
         return self._snapshot(self.store.for_query(query))
 
-    def predict(self, query: Query, *, unthresholded: bool = False) -> Answer:
+    def predict(
+        self,
+        query: Query,
+        *,
+        unthresholded: bool = False,
+        compact_citations: bool = True,
+    ) -> Answer:
         view = self.store.for_query(query)
         if query.kind == "same_object" and query.a.frame_id == query.b.frame_id:
             answer: Answer = SameObjectAnswer(
@@ -361,10 +380,114 @@ class MemoryRunner:
             if self.likelihoods is not None:
                 state = self._scope(query, state)
             answer = self._answer(query, state, unthresholded)
+            if (
+                compact_citations
+                and self.likelihoods is not None
+                and not self.greedy
+                and answer.answer != "unknown"
+            ):
+                ids = self._citation_frames(query, view, state, answer, unthresholded)
+                answer = answer.model_copy(update={"supporting_frame_ids": ids})
         view.validate_answer(answer)
         return answer
 
-    def _scope(self, query: Query, state: Snapshot) -> Snapshot:
+    def replay(
+        self, query: Query, frame_ids: Iterable[str], *, unthresholded: bool = False
+    ) -> Answer:
+        """Rebuild the answer on only the supplied causal frames."""
+        view = self.store.for_query(query).restrict(frame_ids)
+        return self._replay(query, view, unthresholded, {})
+
+    def _replay(
+        self,
+        query: Query,
+        view: QueryFrames[ArrayFrame],
+        unthresholded: bool,
+        prefixes: dict[tuple[str, ...], tuple[Tracklet, ...]],
+    ) -> Answer:
+        if query.kind == "same_object" and query.a.frame_id == query.b.frame_id:
+            return SameObjectAnswer(
+                answer=query.a == query.b,
+                confidence=1.0,
+                supporting_frame_ids=(query.a.frame_id,),
+            )
+        ids = view.frame_ids()
+        tracks: tuple[Tracklet, ...] = ()
+        for index, frame_id in enumerate(ids, start=1):
+            key = ids[:index]
+            if key not in prefixes:
+                prefixes[key] = tuple(self._track_frame(view.frame(frame_id), tracks))
+            tracks = prefixes[key]
+        latest = view.frame(ids[-1])
+        statuses = self._statuses(latest, tracks)
+        state = Snapshot(
+            tracks,
+            {
+                obs.ref: i
+                for i, track in enumerate(tracks)
+                for obs in track.observations
+            },
+            _worlds(tracks, self.settings, statuses, self.greedy)[0]
+            if self.likelihoods is None
+            else (),
+            statuses,
+            ids,
+            (),
+            (),
+            latest.frame_id,
+            latest.timestamp,
+        )
+        if self.likelihoods is not None:
+            state = self._scope(query, state, cache=False)
+        answer = self._answer(query, state, unthresholded)
+        view.validate_answer(answer)
+        return answer
+
+    def _citation_frames(
+        self,
+        query: Query,
+        view: QueryFrames[ArrayFrame],
+        state: Snapshot,
+        answer: Answer,
+        unthresholded: bool,
+    ) -> tuple[str, ...]:
+        required = {query.a.frame_id}
+        if not isinstance(query, LastSeenQuery):
+            required.add(query.b.frame_id)
+        if isinstance(answer.answer, LastSeen):
+            required.update(
+                track.latest.ref.frame_id
+                for track in state.tracks
+                if track.latest.sighting.location == answer.answer
+            )
+        if query.kind == "left_right" or (
+            len({track.visit for track in state.tracks}) > 1
+            and "contradicted" in state.statuses
+        ):
+            required.add(state.latest_id)
+        prefixes: dict[tuple[str, ...], tuple[Tracklet, ...]] = {}
+
+        def sufficient(ids: Iterable[str]) -> bool:
+            return (
+                self._replay(query, view.restrict(ids), unthresholded, prefixes).answer
+                == answer.answer
+            )
+
+        order = view.frame_ids()
+        if sufficient(required):
+            return tuple(key for key in order if key in required)
+        keep = set(order)
+        scoped = required.union(state.evidence)
+        if scoped != keep and sufficient(scoped):
+            keep = scoped
+        for key in order:
+            if key in keep and key not in required:
+                trial = keep - {key}
+                if sufficient(trial):
+                    keep = trial
+        return tuple(key for key in order if key in keep)
+
+    def _scope(self, query: Query, state: Snapshot, *, cache: bool = True) -> Snapshot:
         """Recompute independent query components with their own k budget."""
         anchors = [query.a] if isinstance(query, LastSeenQuery) else [query.a, query.b]
         pending = {state.refs[ref] for ref in anchors if ref in state.refs}
@@ -384,13 +507,13 @@ class MemoryRunner:
                     pending.add(j)
         scope = tuple(sorted(included))
         key = state.latest_id, scope
-        if key in self.scopes:
+        if cache and key in self.scopes:
             return self.scopes[key]
         tracks = tuple(state.tracks[i] for i in scope)
         statuses = tuple(state.statuses[i] for i in scope)
         worlds = (
             state.worlds
-            if len(scope) == len(state.tracks)
+            if state.worlds and len(scope) == len(state.tracks)
             else _worlds(
                 tracks, self.settings, statuses, self.greedy, self.likelihoods
             )[0]
@@ -413,7 +536,8 @@ class MemoryRunner:
             state.latest_id,
             state.latest_time,
         )
-        self.scopes[key] = scoped
+        if cache:
+            self.scopes[key] = scoped
         return scoped
 
     def _answer(
@@ -456,9 +580,10 @@ class MemoryRunner:
             key=lambda row: (row[1], str(row[0])),
             default=("unknown", 0.0),
         )
-        if self.greedy and self.likelihoods is not None and strength and a is not None:
+        if self.likelihoods is not None and strength and a is not None:
             if (
-                query.kind == "same_object"
+                (self.greedy or self.settings.same_object_score == "direct_pair")
+                and query.kind == "same_object"
                 and b is not None
                 and state.tracks[a].visit != state.tracks[b].visit
             ):
@@ -473,7 +598,7 @@ class MemoryRunner:
                 strength = 1 / (
                     1 + exp(-max(-30.0, min(30.0, logit if winner is True else -logit)))
                 )
-            else:
+            elif self.greedy:
                 roots = state.worlds[0].roots
                 resolved = {root: i for i, root in enumerate(roots)}
                 indices = (a,) if b is None else (a, b)

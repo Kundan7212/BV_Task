@@ -17,6 +17,7 @@
           "current_window_ms": 160,
           "left_right_margin": 0.1,
           "minimum_confidence": 0.57,
+          "same_object_score": "direct_pair",
           "k": 12
         }
       },

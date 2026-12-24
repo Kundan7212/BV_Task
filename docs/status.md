@@ -294,3 +294,40 @@ lists 629 queries where only memory answered and 676 where only greedy
 answered. In the four saved examples, both raw candidates agree and the
 operating cutoffs produce the disagreement. The [example index](../benchmarks/memory-repair/previously-seen/examples/README.md)
 links the query inputs, raw candidates and corresponding RGB frames.
+
+### Calibration-only freeze
+
+The single identity score experiment ran at the existing operating cutoff
+on the 16 calibration layouts. Both variants made the same raw identity
+decisions. The direct pair score improved accuracy at 80% coverage from
+94.51% to 95.85% and correct abstentions from 64/267 to 127/267. Operating
+identity coverage moved from 84.86% to 76.95%. The direct score passed the
+two selection criteria and is frozen in `configs/memory_repair_selected.json`.
+
+| Calibration answers | Same answer on cite-only replay | Median cited | Median available |
+| --- | ---: | ---: | ---: |
+| All | 3,412/3,412 | 2 | 12 |
+| Same object | 788/788 | 2 | 12 |
+| Left/right | 1,792/1,792 | 1 | 12 |
+| Last seen | 832/832 | 1 | 12 |
+
+Each audit replay rebuilt from a fresh store restricted to the cited frames
+and query frames. See the [experiment](../benchmarks/memory-freeze/experiment.json),
+[citation summary](../benchmarks/memory-freeze/citations.json), and
+[scoring differences](memory.md#frozen-memory-and-greedy-scoring).
+
+Archived Antigravity's [survey](survey.md), [report](REPORT.md),
+[findings and crop caveat](FINDINGS.md), and
+[diagnostic scripts](../scripts/xfeat_repro/). The scripts preserve the
+original study's dev paths and use external dependencies from that study.
+This round did not re-execute the XFeat workflows. The benchmark test split
+remains sealed.
+
+```text
+ruff check .
+All checks passed!
+mypy
+Success: no issues found in 60 source files
+pytest -q
+48 passed in 29.15s
+```

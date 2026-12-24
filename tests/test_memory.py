@@ -8,6 +8,7 @@ import numpy as np
 from spatialmem.baselines.observations import Sighting, SizePrior
 from spatialmem.data.arrays import ArrayFrame, ArrayFrameStore
 from spatialmem.data.frames import Detection, FrameInfo, Intrinsics
+from spatialmem.data.store import CausalStore
 from spatialmem.matching.assign import k_best
 from spatialmem.matching.likelihood import Likelihoods, Ratio, Regime, compare
 from spatialmem.memory.appearance import Appearance, Observation, appearance_distance
@@ -233,7 +234,65 @@ def test_unrelated_track_frames_are_not_cited_and_raw_bypasses_cutoff(
     candidate = runner.predict(query, unthresholded=True)
     assert candidate.answer is True
     assert candidate.supporting_frame_ids == ("anchor", "returned")
+    keep = {*candidate.supporting_frame_ids, query.a.frame_id, query.b.frame_id}
+    restricted = runner.store.for_query(query).restrict(keep)
+    clean = MemoryRunner(
+        CausalStore(restricted.frames(), restricted.frame),
+        SIZE,
+        Settings(minimum_confidence=1.0),
+        measurements={key: features[key] for key in keep},
+        likelihoods=_likelihoods(),
+    )
+    assert clean.predict(query, unthresholded=True).answer == candidate.answer
     assert runner.predict(query).answer == "unknown"
+
+
+def test_citations_retain_a_later_distinguishing_view(tmp_path: Path) -> None:
+    anchor, arrival, reveal = (
+        info("anchor", "pre", 0),
+        info("arrival", "post", 1200),
+        info("reveal", "post", 1300),
+    )
+    for frame in (anchor, arrival, reveal):
+        np.savez(
+            tmp_path / f"{frame.frame_id}.npz",
+            rgb=np.zeros((40, 40, 3), dtype=np.uint8),
+            depth=np.zeros((40, 40), dtype=np.float32),
+        )
+    features: dict[str, tuple[Observation, ...]] = {}
+    for frame in (anchor, arrival, reveal):
+        base = _obs(frame, "a", -0.6, 0.35)
+        if frame == arrival:
+            hidden = Appearance(
+                base.appearance.chroma,
+                np.zeros_like(base.appearance.cells),
+                np.zeros_like(base.appearance.counts),
+            )
+            features[frame.frame_id] = (Observation(base.sighting, hidden),)
+            continue
+        cells = base.appearance.cells.copy()
+        cells[0, 0] = (10, 0, 0)
+        look = Appearance(base.appearance.chroma, cells, base.appearance.counts)
+        features[frame.frame_id] = (Observation(base.sighting, look),)
+    likelihoods = _likelihoods()
+    flat = Ratio(edges=(), log_ratios=(0.0,), same=(1,), different=(1,))
+    likelihoods = Likelihoods(
+        within=likelihoods.within,
+        gap=likelihoods.gap.model_copy(update={"position": flat}),
+    )
+    runner = MemoryRunner(
+        ArrayFrameStore(tmp_path, (anchor, arrival, reveal)),
+        SIZE,
+        Settings(minimum_confidence=0.9),
+        measurements=features,
+        likelihoods=likelihoods,
+    )
+    query = SameObjectQuery(t=1300, a=ref("anchor"), b=ref("arrival"))
+    answer = runner.predict(query)
+    assert answer.answer is True
+    assert answer.supporting_frame_ids == ("anchor", "arrival", "reveal")
+    assert runner.replay(query, answer.supporting_frame_ids).answer is True
+    assert runner.replay(query, ("anchor", "arrival")).answer == "unknown"
 
 
 def test_missing_distinguishing_face_neutral_for_lookalikes_only() -> None:

@@ -49,6 +49,7 @@ class QueryFrames(Generic[T]):
     def __init__(
         self, query: Query, frames: tuple[FrameInfo, ...], read: Callable[[str], T]
     ) -> None:
+        self._query = query
         self._kind = query.kind
         self._time = query.t
         self._frames = {
@@ -87,6 +88,17 @@ class QueryFrames(Generic[T]):
 
     def frames(self) -> tuple[T, ...]:
         return tuple(self._read(frame_id) for frame_id in self._frames)
+
+    def restrict(self, frame_ids: Iterable[str]) -> QueryFrames[T]:
+        """Create a narrower causal view, still requiring the query boxes."""
+        keep = set(frame_ids)
+        for frame_id in keep:
+            self._find(frame_id)
+        return QueryFrames(
+            self._query,
+            tuple(frame for key, frame in self._frames.items() if key in keep),
+            self.frame,
+        )
 
     def validate_answer(self, answer: Answer) -> None:
         """Reject evidence unavailable to the query."""

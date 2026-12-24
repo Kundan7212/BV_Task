@@ -1,0 +1,51 @@
+{
+  "layouts": [
+    "v3dev-26",
+    "v3dev-04",
+    "v3dev-05",
+    "v3dev-09",
+    "v3dev-27",
+    "v3dev-06",
+    "v3dev-19",
+    "v3dev-28",
+    "v3dev-03",
+    "v3dev-16",
+    "v3dev-15",
+    "v3dev-21",
+    "v3dev-17",
+    "v3dev-14",
+    "v3dev-24",
+    "v3dev-12"
+  ],
+  "same_object_score": "direct_pair",
+  "answered": {
+    "all": {
+      "queries": 3412,
+      "same_answer_on_replay": 3412,
+      "median_cited": 2.0,
+      "median_available": 12.0,
+      "all_frames_cited": 0
+    },
+    "left_right": {
+      "queries": 1792,
+      "same_answer_on_replay": 1792,
+      "median_cited": 1.0,
+      "median_available": 12.0,
+      "all_frames_cited": 0
+    },
+    "last_seen": {
+      "queries": 832,
+      "same_answer_on_replay": 832,
+      "median_cited": 1.0,
+      "median_available": 12.0,
+      "all_frames_cited": 0
+    },
+    "same_object": {
+      "queries": 788,
+      "same_answer_on_replay": 788,
+      "median_cited": 2.0,
+      "median_available": 12.0,
+      "all_frames_cited": 0
+    }
+  }
+}

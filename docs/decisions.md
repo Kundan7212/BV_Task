@@ -262,3 +262,27 @@ The full output is in [the corrected audit](../benchmarks/v3/metadata-no-geometr
   commissioned follow-up **previously seen dev** and run all four methods once
   with the committed settings. Document any crash or scoring bug that requires
   a rerun. The benchmark test split remains sealed.
+
+## Calibration-only scoring freeze and citation replay
+
+- Keep the query frames, decisive last sighting or current observations, and
+  the latest depth frame when it supplies a contradiction in a cross-visit
+  component. Try to remove the remaining frames in time order. Keep a removal
+  only if rebuilding the tracks and assignments from the reduced causal
+  view gives the same answer under the same operating cutoff. Confidence
+  continues to reflect the full causal history.
+- Run one scoring comparison on the 16 calibration layouts. The direct
+  cross-visit pair score replaces memory's identity vote mass as the
+  confidence. The retained hypotheses still choose the Boolean. The trial
+  used the existing operating cutoff, gates and likelihood tables. Keep the
+  direct score only if accuracy at 80% coverage improves and correct
+  abstentions at the operating cutoff are at least as high. Both conditions
+  held. Freeze the selection with `same_object_score: direct_pair` in
+  `configs/memory_repair_selected.json`.
+- Verify the selected method using fresh stores limited to query and cited
+  frames. Compare exact answers, including the position and time on
+  last-seen. The [scoring notes](memory.md#frozen-memory-and-greedy-scoring)
+  document the method differences. The
+  [calibration record](../benchmarks/memory-freeze/) covers this round's
+  evaluation on the 16 calibration layouts. The benchmark test split remains
+  sealed.
