@@ -1,0 +1,70 @@
+{
+  "environments": 6,
+  "A_identity": {
+    "stayed": {
+      "positive_pairs": 51,
+      "negative_pairs": 51,
+      "missing": {
+        "no_matched_crops": 228,
+        "no_same_category_negative": 23
+      },
+      "colour": {
+        "auc": 0.518646674356017,
+        "ci95": [
+          0.47014361300075586,
+          0.6124567474048442
+        ],
+        "valid_replicates": 1000
+      },
+      "xfeat": {
+        "auc": 0.5407535563244906,
+        "ci95": [
+          0.333984375,
+          0.6548929208804283
+        ],
+        "valid_replicates": 1000
+      }
+    },
+    "moved": {
+      "positive_pairs": 12,
+      "negative_pairs": 12,
+      "missing": {
+        "no_matched_crops": 31,
+        "no_same_category_negative": 15
+      },
+      "colour": {
+        "auc": 0.5138888888888888,
+        "ci95": [
+          0.4,
+          0.7935537190082643
+        ],
+        "valid_replicates": 1000
+      },
+      "xfeat": {
+        "auc": 0.5069444444444444,
+        "ci95": [
+          0.38461538461538464,
+          0.7109375
+        ],
+        "valid_replicates": 1000
+      }
+    }
+  },
+  "B_position": {
+    "stayed": {
+      "eligible": 302,
+      "within_0_33_m": 280,
+      "rate": 0.9271523178807947
+    },
+    "moved": {
+      "eligible": 58,
+      "within_0_33_m": 34,
+      "rate": 0.5862068965517241
+    },
+    "removed": {
+      "eligible": 13,
+      "within_0_33_m": 0,
+      "rate": 0.0
+    }
+  }
+}
