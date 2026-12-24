@@ -1,0 +1,51 @@
+{
+  "layout": "v3dev-25",
+  "episode": "v3dev-25-4ce9a67c17052da1",
+  "query_index": 0,
+  "query": {
+    "t": 4499,
+    "a": {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a",
+      "det_id": "4c20a2dc1ef5d194"
+    },
+    "kind": "last_seen"
+  },
+  "true_answer": {
+    "position": [
+      4.3434161991608216,
+      0.3252462559436821,
+      3.5382127632411837
+    ],
+    "timestamp": 4477
+  },
+  "answerable": true,
+  "position_error_m": 0.7846768129168495,
+  "memory": {
+    "answer": {
+      "position": [
+        3.7864042662382826,
+        0.3108953766145012,
+        2.985718908457512
+      ],
+      "timestamp": 4477
+    },
+    "confidence": 1.0,
+    "supporting_frame_ids": [
+      "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a"
+    ],
+    "kind": "last_seen"
+  },
+  "greedy": {
+    "answer": "unknown",
+    "confidence": 0.0,
+    "supporting_frame_ids": [],
+    "kind": "last_seen"
+  },
+  "frames": [
+    {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a",
+      "timestamp": 4477,
+      "image": "last-seen-position-1.png"
+    }
+  ]
+}

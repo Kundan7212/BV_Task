@@ -331,3 +331,45 @@ Success: no issues found in 60 source files
 pytest -q
 48 passed in 29.15s
 ```
+
+## Frozen final evaluator on previously seen dev
+
+The final command runs the four methods from `e0bdd19`. The dry run used
+the 16 previously seen dev layouts and 5,120 queries per method.
+
+```sh
+python -m spatialmem.eval.final --split previously-seen --dataset /benchmark/dev --output results/final-previously-seen
+```
+
+| Method | Operating accuracy | Coverage | Correct abstentions | Accuracy at 80% | Prediction and swap proposals (s) | Peak CPU RSS (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Memory | 93.74% | 65.55% | 1,126/1,819 | 90.41% | 36.101 | 58.51 |
+| Greedy | 92.63% | 68.34% | 865/1,819 | 90.50% | 15.369 | 57.42 |
+| Latest-view | 96.79% | 27.97% | 1,811/1,819 | Unattainable | 1.623 | 49.71 |
+| Last-sighting | 84.89% | 88.69% | 390/1,819 | 84.52% | 7.001 | 54.76 |
+
+Each method passed 705 early-query audits, 235 per query type. The audits
+added, modified and deleted future frames separately. They found zero
+changed serialized answers and zero future payload reads. All runs used CPU.
+
+At matched swap coverage of 71/112 paired episodes per gap, memory and
+greedy recorded 0/71 swaps after each gap. Last-sighting recorded 14/71
+after short gaps and 11/71 after long gaps. Latest-view formed no complete
+cross-visit bijections. See the [per-type results](../benchmarks/final-previously-seen/results.md),
+[run summary](../benchmarks/final-previously-seen/summary.json), and
+[failure analysis and replay](final-cases.md). The settings and inference
+implementation match `e0bdd19`. The test split remains sealed.
+
+Scoring the saved predictions reproduced `summary.json` byte for byte. The
+packaged sample has 14 RGB-D frames and four queries. Its overturn replay
+runs from the checked-in public files alone. See the
+[CPU replay output](../benchmarks/final-cases/replay-output.json).
+
+```text
+ruff check .
+All checks passed!
+mypy
+Success: no issues found in 64 source files
+pytest -q
+48 passed in 32.02s
+```

@@ -1,0 +1,60 @@
+{
+  "layout": "v3dev-29",
+  "episode": "v3dev-29-f6fd47543f8315b0",
+  "query_index": 11,
+  "query": {
+    "t": 8278,
+    "a": {
+      "frame_id": "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+      "det_id": "301ed3c7fe0afc3f"
+    },
+    "kind": "same_object",
+    "b": {
+      "frame_id": "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+      "det_id": "e78ae26ef8f7d703"
+    }
+  },
+  "true_answer": false,
+  "answerable": false,
+  "position_error_m": null,
+  "memory": {
+    "answer": true,
+    "confidence": 0.9715365729823463,
+    "supporting_frame_ids": [
+      "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+      "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8"
+    ],
+    "kind": "same_object"
+  },
+  "greedy": {
+    "answer": true,
+    "confidence": 0.9715365729823463,
+    "supporting_frame_ids": [
+      "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+      "v3dev-29-f6fd47543f8315b0-1bb31a07b193e3ce",
+      "v3dev-29-f6fd47543f8315b0-1c08ae0fac4708cc",
+      "v3dev-29-f6fd47543f8315b0-1e3ec08b9bc0d959",
+      "v3dev-29-f6fd47543f8315b0-205e16ea361d77c5",
+      "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+      "v3dev-29-f6fd47543f8315b0-3260dab2a393221e",
+      "v3dev-29-f6fd47543f8315b0-49e57c9a409028cc",
+      "v3dev-29-f6fd47543f8315b0-8100755ed678face",
+      "v3dev-29-f6fd47543f8315b0-8c467c87e67b5dcd",
+      "v3dev-29-f6fd47543f8315b0-a2149f5c2b47d939",
+      "v3dev-29-f6fd47543f8315b0-c0b9f672aeaa9767"
+    ],
+    "kind": "same_object"
+  },
+  "frames": [
+    {
+      "frame_id": "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+      "timestamp": 5306,
+      "image": "identity-false-merge-1.png"
+    },
+    {
+      "frame_id": "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+      "timestamp": 8092,
+      "image": "identity-false-merge-2.png"
+    }
+  ]
+}

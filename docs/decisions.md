@@ -286,3 +286,20 @@ The full output is in [the corrected audit](../benchmarks/v3/metadata-no-geometr
   [calibration record](../benchmarks/memory-freeze/) covers this round's
   evaluation on the 16 calibration layouts. The benchmark test split remains
   sealed.
+
+## Final evaluation command
+
+The evaluator verifies the selected settings, fitted association tables, size
+prior, and scorer config against the hashes from `e0bdd19`. Its dev mode
+selects the 16 previously seen layouts. Test mode takes an existing dataset
+with the v3 test layout IDs. Test generation remains gated.
+
+For each method, save the raw scored predictions and the operating answers
+with their citations. Rank the former for risk–coverage and for the paired
+short/long swap score. Use the existing matched-coverage tie rule and resample
+whole layouts for intervals. Record prediction and swap-proposal wall time and
+peak CPU RSS in a fresh process per method. Measure the future audit separately.
+Audit the earliest query of each type in each episode with at least two future
+frames. The audited predictions are made in fresh causal stores with a reader
+that fails on any later-frame access. Compare the full serialized operating
+answer after adding, altering or deleting a future observation.

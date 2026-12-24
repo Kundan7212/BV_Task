@@ -1,0 +1,120 @@
+{
+  "episode": "v3dev-25-4ce9a67c17052da1",
+  "query_index": 5,
+  "true_answer": true,
+  "earlier_query": {
+    "t": 4477,
+    "a": {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-9b5f1d5640eab8bb",
+      "det_id": "0a66bb735d1549f4"
+    },
+    "kind": "same_object",
+    "b": {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a",
+      "det_id": "017e8e86d31d65e1"
+    }
+  },
+  "later_query": {
+    "t": 4936,
+    "a": {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-9b5f1d5640eab8bb",
+      "det_id": "0a66bb735d1549f4"
+    },
+    "kind": "same_object",
+    "b": {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a",
+      "det_id": "017e8e86d31d65e1"
+    }
+  },
+  "earlier_raw": {
+    "answer": false,
+    "confidence": 0.15154176010777176,
+    "supporting_frame_ids": [
+      "v3dev-25-4ce9a67c17052da1-9d47fbad4a6a6a73",
+      "v3dev-25-4ce9a67c17052da1-9b5f1d5640eab8bb",
+      "v3dev-25-4ce9a67c17052da1-24471c5ee96f2ba5",
+      "v3dev-25-4ce9a67c17052da1-e67f4a080652af27",
+      "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a"
+    ],
+    "kind": "same_object"
+  },
+  "earlier_operating": {
+    "answer": "unknown",
+    "confidence": 0.0,
+    "supporting_frame_ids": [],
+    "kind": "same_object"
+  },
+  "later": {
+    "answer": true,
+    "confidence": 0.9413538381642661,
+    "supporting_frame_ids": [
+      "v3dev-25-4ce9a67c17052da1-9b5f1d5640eab8bb",
+      "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a"
+    ],
+    "kind": "same_object"
+  },
+  "revisions": [
+    {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-126b5162f6978785",
+      "tracklet": {
+        "frame_id": "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a",
+        "det_id": "017e8e86d31d65e1"
+      },
+      "previous": {
+        "frame_id": "v3dev-25-4ce9a67c17052da1-81932d08ec6cb344",
+        "det_id": "15b214b91fa03a92"
+      },
+      "current": {
+        "frame_id": "v3dev-25-4ce9a67c17052da1-81932d08ec6cb344",
+        "det_id": "0b4f4740292ebc17"
+      },
+      "evidence": [
+        "v3dev-25-4ce9a67c17052da1-0413f7ed91ef7bd8",
+        "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a",
+        "v3dev-25-4ce9a67c17052da1-126b5162f6978785",
+        "v3dev-25-4ce9a67c17052da1-24471c5ee96f2ba5",
+        "v3dev-25-4ce9a67c17052da1-4bc2acd213a7862e",
+        "v3dev-25-4ce9a67c17052da1-5e5ef39b46b75f98",
+        "v3dev-25-4ce9a67c17052da1-81932d08ec6cb344",
+        "v3dev-25-4ce9a67c17052da1-9b5f1d5640eab8bb",
+        "v3dev-25-4ce9a67c17052da1-9d47fbad4a6a6a73",
+        "v3dev-25-4ce9a67c17052da1-c1ba3bd569fbe765",
+        "v3dev-25-4ce9a67c17052da1-d7934c68636b2361",
+        "v3dev-25-4ce9a67c17052da1-dab9cc7b597c2e5d",
+        "v3dev-25-4ce9a67c17052da1-e67f4a080652af27"
+      ]
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-9d47fbad4a6a6a73",
+      "timestamp": 1735,
+      "image": "overturn-1.png"
+    },
+    {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-9b5f1d5640eab8bb",
+      "timestamp": 1825,
+      "image": "overturn-2.png"
+    },
+    {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-24471c5ee96f2ba5",
+      "timestamp": 1951,
+      "image": "overturn-3.png"
+    },
+    {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-e67f4a080652af27",
+      "timestamp": 2188,
+      "image": "overturn-4.png"
+    },
+    {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-088baca9f8adf64a",
+      "timestamp": 4477,
+      "image": "overturn-5.png"
+    },
+    {
+      "frame_id": "v3dev-25-4ce9a67c17052da1-126b5162f6978785",
+      "timestamp": 4795,
+      "image": "overturn-6.png"
+    }
+  ]
+}

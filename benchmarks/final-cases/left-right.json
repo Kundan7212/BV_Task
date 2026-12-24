@@ -1,0 +1,69 @@
+{
+  "layout": "v3dev-10",
+  "episode": "v3dev-10-ac7866612bed16ca",
+  "query_index": 0,
+  "query": {
+    "t": 4406,
+    "a": {
+      "frame_id": "v3dev-10-ac7866612bed16ca-b5db7ded001e7bc9",
+      "det_id": "c7ada8d1e47c3d7e"
+    },
+    "kind": "left_right",
+    "b": {
+      "frame_id": "v3dev-10-ac7866612bed16ca-b5db7ded001e7bc9",
+      "det_id": "9a99651d30853c49"
+    }
+  },
+  "true_answer": null,
+  "answerable": false,
+  "position_error_m": null,
+  "memory": {
+    "answer": "left",
+    "confidence": 0.991890386039226,
+    "supporting_frame_ids": [
+      "v3dev-10-ac7866612bed16ca-b5db7ded001e7bc9",
+      "v3dev-10-ac7866612bed16ca-f3d34bb65206336a",
+      "v3dev-10-ac7866612bed16ca-6f9fcd2a5acf1b13"
+    ],
+    "kind": "left_right"
+  },
+  "greedy": {
+    "answer": "left",
+    "confidence": 0.9359375,
+    "supporting_frame_ids": [
+      "v3dev-10-ac7866612bed16ca-15ac9a24b8b9e6a4",
+      "v3dev-10-ac7866612bed16ca-2c9b2de66a7af344",
+      "v3dev-10-ac7866612bed16ca-5e8b1f13d8c25618",
+      "v3dev-10-ac7866612bed16ca-6f9fcd2a5acf1b13",
+      "v3dev-10-ac7866612bed16ca-73275ba8f2cba9e8",
+      "v3dev-10-ac7866612bed16ca-7ac6ea7b85f14852",
+      "v3dev-10-ac7866612bed16ca-836c3ba8efedf93b",
+      "v3dev-10-ac7866612bed16ca-b5db7ded001e7bc9",
+      "v3dev-10-ac7866612bed16ca-b7568c93114785ee",
+      "v3dev-10-ac7866612bed16ca-bf76d2879571cafd",
+      "v3dev-10-ac7866612bed16ca-c08793a84db1962d",
+      "v3dev-10-ac7866612bed16ca-d260f9976cff6c3b",
+      "v3dev-10-ac7866612bed16ca-d5431be7c579fce4",
+      "v3dev-10-ac7866612bed16ca-ef2f0ac1e631f283",
+      "v3dev-10-ac7866612bed16ca-f3d34bb65206336a"
+    ],
+    "kind": "left_right"
+  },
+  "frames": [
+    {
+      "frame_id": "v3dev-10-ac7866612bed16ca-b5db7ded001e7bc9",
+      "timestamp": 2414,
+      "image": "left-right-1.png"
+    },
+    {
+      "frame_id": "v3dev-10-ac7866612bed16ca-f3d34bb65206336a",
+      "timestamp": 4198,
+      "image": "left-right-2.png"
+    },
+    {
+      "frame_id": "v3dev-10-ac7866612bed16ca-6f9fcd2a5acf1b13",
+      "timestamp": 4389,
+      "image": "left-right-3.png"
+    }
+  ]
+}
