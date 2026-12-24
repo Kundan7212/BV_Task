@@ -1,0 +1,82 @@
+{
+  "environments": 6,
+  "crop_support": {
+    "depth_eligible": 580,
+    "accepted_3d_support": 218,
+    "rejected_3d_support": 362
+  },
+  "A_identity": {
+    "stayed": {
+      "positive_pairs": 10,
+      "negative_pairs": 10,
+      "missing": {
+        "no_matched_crops": 289,
+        "no_same_category_negative": 3
+      },
+      "colour": {
+        "auc": 0.72,
+        "ci95": [
+          0.628099173553719,
+          1.0
+        ],
+        "valid_replicates": 999
+      },
+      "xfeat": {
+        "auc": 0.505,
+        "ci95": [
+          0.34,
+          0.6122448979591837
+        ],
+        "valid_replicates": 999
+      }
+    },
+    "moved": {
+      "positive_pairs": 2,
+      "negative_pairs": 2,
+      "missing": {
+        "no_matched_crops": 50,
+        "no_same_category_negative": 6
+      },
+      "colour": {
+        "auc": 0.75,
+        "ci95": [
+          0.75,
+          1.0
+        ],
+        "valid_replicates": 897
+      },
+      "xfeat": {
+        "auc": 0.5,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "valid_replicates": 897
+      }
+    },
+    "same_scan_control": {
+      "positive_pairs": 2,
+      "negative_pairs": 2,
+      "missing": {
+        "no_same_category_negative_in_target_frame": 20,
+        "no_second_frame": 166
+      },
+      "colour": {
+        "auc": 0.25,
+        "ci95": [
+          0.0,
+          0.25
+        ],
+        "valid_replicates": 897
+      },
+      "xfeat": {
+        "auc": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "valid_replicates": 897
+      }
+    }
+  }
+}

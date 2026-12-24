@@ -49,6 +49,24 @@ category in the second view's frame. This puts the positive and negative in
 the same target frame. Controls from both scans remain clustered by
 environment for the confidence intervals.
 
+### Corrected Part A results
+
+The single rerun rejected 362 of 580 depth-eligible crops and retained 218.
+Both descriptors scored the same surviving pairs.
+
+| Stratum | Same / different pairs | Colour AUC (95% environment interval) | XFeat AUC (95% environment interval) | Valid resamples |
+| --- | ---: | ---: | ---: | ---: |
+| Stayed, cross-visit | 10 / 10 | 0.720 (0.628–1.000) | 0.505 (0.340–0.612) | 999/1,000 |
+| Moved, cross-visit | 2 / 2 | 0.750 (0.750–1.000) | 0.500 (0.000–1.000) | 897/1,000 |
+| Same-scan control | 2 / 2 | 0.250 (0.000–0.250) | 1.000 (1.000–1.000) | 897/1,000 |
+
+The moved and same-scan sets are too small for a reliable method comparison.
+The point interval for XFeat in the control reflects repeated resampling of
+the surviving pairs. Only ten cross-visit stayed pairs per class survived,
+so the higher colour AUC in that group is descriptive. Part C was not run.
+
+[Corrected Part A aggregate](../benchmarks/3rscan/aggregate-a-corrected.json)
+
 ## B. Position persistence
 
 | Annotation stratum | Within 0.33 m | Rate |
@@ -63,4 +81,4 @@ explicit absences and have no rescan position. An annotated move can remain with
 0.33 m if it is small or mostly rotational. This table measures whether the
 position persisted, independently of any estimator's localization error.
 
-[Aggregate A and B output](../benchmarks/3rscan/aggregate-ab.json)
+[Original aggregate with invalid Part A and unchanged Part B](../benchmarks/3rscan/aggregate-ab.json)
