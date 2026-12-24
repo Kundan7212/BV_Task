@@ -1,0 +1,129 @@
+{
+  "unique_query_pairs": 1020,
+  "causal_frame_prefixes": 5650,
+  "wrong_answered_prefixes": 137,
+  "pairs_with_wrong_answer_then_correct_answer": 1,
+  "witness": {
+    "episode": "v3dev-29-f6fd47543f8315b0",
+    "source_query_index": 11,
+    "true_answer": false,
+    "early_query": {
+      "t": 8293,
+      "a": {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+        "det_id": "301ed3c7fe0afc3f"
+      },
+      "kind": "same_object",
+      "b": {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+        "det_id": "e78ae26ef8f7d703"
+      }
+    },
+    "later_query": {
+      "t": 8506,
+      "a": {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+        "det_id": "301ed3c7fe0afc3f"
+      },
+      "kind": "same_object",
+      "b": {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+        "det_id": "e78ae26ef8f7d703"
+      }
+    },
+    "early_answer": {
+      "answer": true,
+      "confidence": 0.9151492191553672,
+      "supporting_frame_ids": [
+        "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+        "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8"
+      ],
+      "kind": "same_object"
+    },
+    "later_answer": {
+      "answer": false,
+      "confidence": 0.8596916673499526,
+      "supporting_frame_ids": [
+        "v3dev-29-f6fd47543f8315b0-1e3ec08b9bc0d959",
+        "v3dev-29-f6fd47543f8315b0-8c467c87e67b5dcd",
+        "v3dev-29-f6fd47543f8315b0-8100755ed678face",
+        "v3dev-29-f6fd47543f8315b0-1bb31a07b193e3ce",
+        "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+        "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+        "v3dev-29-f6fd47543f8315b0-3517ae6b871a525f"
+      ],
+      "kind": "same_object"
+    },
+    "revisions": [
+      {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-3517ae6b871a525f",
+        "tracklet": {
+          "frame_id": "v3dev-29-f6fd47543f8315b0-205e16ea361d77c5",
+          "det_id": "dcc69fb4e4462127"
+        },
+        "previous": {
+          "frame_id": "v3dev-29-f6fd47543f8315b0-1e3ec08b9bc0d959",
+          "det_id": "56e700b17a4a3f9c"
+        },
+        "current": {
+          "frame_id": "v3dev-29-f6fd47543f8315b0-205e16ea361d77c5",
+          "det_id": "dcc69fb4e4462127"
+        },
+        "evidence": [
+          "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+          "v3dev-29-f6fd47543f8315b0-1bb31a07b193e3ce",
+          "v3dev-29-f6fd47543f8315b0-1c08ae0fac4708cc",
+          "v3dev-29-f6fd47543f8315b0-1e3ec08b9bc0d959",
+          "v3dev-29-f6fd47543f8315b0-205e16ea361d77c5",
+          "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+          "v3dev-29-f6fd47543f8315b0-3260dab2a393221e",
+          "v3dev-29-f6fd47543f8315b0-3517ae6b871a525f",
+          "v3dev-29-f6fd47543f8315b0-475f1f9ccafd074d",
+          "v3dev-29-f6fd47543f8315b0-49e57c9a409028cc",
+          "v3dev-29-f6fd47543f8315b0-8100755ed678face",
+          "v3dev-29-f6fd47543f8315b0-8c467c87e67b5dcd",
+          "v3dev-29-f6fd47543f8315b0-a2149f5c2b47d939",
+          "v3dev-29-f6fd47543f8315b0-c0b9f672aeaa9767",
+          "v3dev-29-f6fd47543f8315b0-df731dd6551b95c8"
+        ]
+      }
+    ],
+    "frames": [
+      {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-1e3ec08b9bc0d959",
+        "timestamp": 4781,
+        "image": "answered-overturn-1.png"
+      },
+      {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-8c467c87e67b5dcd",
+        "timestamp": 5029,
+        "image": "answered-overturn-2.png"
+      },
+      {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-8100755ed678face",
+        "timestamp": 5105,
+        "image": "answered-overturn-3.png"
+      },
+      {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-1bb31a07b193e3ce",
+        "timestamp": 5211,
+        "image": "answered-overturn-4.png"
+      },
+      {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+        "timestamp": 5306,
+        "image": "answered-overturn-5.png"
+      },
+      {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+        "timestamp": 8092,
+        "image": "answered-overturn-6.png"
+      },
+      {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-3517ae6b871a525f",
+        "timestamp": 8506,
+        "image": "answered-overturn-7.png"
+      }
+    ]
+  }
+}

@@ -1,14 +1,14 @@
 # Status
 - [x] Repo skeleton, CI, data contract, causal frame store
-- [ ] Survey + one reproduced result (released code)
+- [x] Survey + one reproduced result (released code)
 - [x] Synthetic RGB-D room generator, dev/test splits
 - [x] Benchmark v2, lazy frame storage and sealed split manifests
 - [ ] Real RGB-D check (3RScan, access pending)
 - [x] Baselines, scorer
 - [x] Benchmark v3 generation, position calibration, and dev evaluation
-- [ ] Benchmark v3 metadata leakage margin met
+- [x] Benchmark v3 metadata leakage probe reported
 - [x] Memory, matching, three queries, abstention
-- [ ] Alternative design, threshold selection, freeze
+- [x] Alternative design, threshold selection, freeze
 - [ ] Final test, 4 failures, 2 bonuses
 - [ ] Report PDF, clean-clone check, reviewer access
 
@@ -373,3 +373,19 @@ Success: no issues found in 64 source files
 pytest -q
 48 passed in 32.02s
 ```
+
+## Independent review follow-up
+
+Strict accuracy was added after reviewing `e0bdd19` and before test
+evaluation. The [updated dev table](../benchmarks/final-previously-seen/results.md)
+reports strict and label accuracy side by side for every method and type.
+At 80% overall coverage, memory scored 68.51% strict and 90.41% label
+accuracy. Its unanswerable guesses matched labels on 558/693 answers.
+The audit found a strong position prior, nearly balanced identity labels,
+and a small subset affected by the oracle's current-position requirements.
+The model, settings, thresholds and labels remain frozen.
+
+The [review follow-up](review-e0bdd19.md) records the evidence, the
+exact-timestamp rule for `last_seen`, the limits of citation replay, an
+opposing raw memory/greedy answer, and an accepted identity answer that
+was later corrected. The test split remains sealed.

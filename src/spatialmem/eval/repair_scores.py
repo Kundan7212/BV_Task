@@ -7,7 +7,7 @@ from math import ceil
 
 import numpy as np
 
-from spatialmem.eval.metrics import correct_answer, summarize
+from spatialmem.eval.metrics import correct_answer, strictly_correct, summarize
 from spatialmem.eval.risk import Scored, room_weights
 from spatialmem.eval.scorer import KINDS
 
@@ -56,10 +56,9 @@ def report(
     results: dict[str, object] = {}
     for kind in ("all", *KINDS):
         n, ranked = rank(rows, kind)
-        op = summarize(
-            [r.outcome for r in selected if kind == "all" or r.kind == kind],
-            position_tolerance_m=TOLERANCE,
-        )
+        group = [r.outcome for r in selected if kind == "all" or r.kind == kind]
+        op = summarize(group, position_tolerance_m=TOLERANCE)
+        answered = [row for row in group if row.prediction != "unknown"]
         matched: dict[str, dict[str, object] | None] = {}
         for target in (0.60, 0.80):
             k = ceil(target * n)
@@ -71,12 +70,20 @@ def report(
             correct = Counter(
                 r.room_id for r in chosen if correct_answer(r.outcome, TOLERANCE)
             )
+            strict = Counter(
+                r.room_id for r in chosen if strictly_correct(r.outcome, TOLERANCE)
+            )
             trial_n = weights @ np.array([den[name] for name in layouts])
             trial_right = weights @ np.array([correct[name] for name in layouts])
+            trial_strict = weights @ np.array([strict[name] for name in layouts])
             valid = trial_n > 0
             matched[str(target)] = {
                 "coverage": k / n,
                 "answered": k,
+                "strict_accuracy": sum(strict.values()) / k,
+                "strict_ci95": np.quantile(
+                    trial_strict[valid] / trial_n[valid], [0.025, 0.975]
+                ).tolist(),
                 "accuracy": sum(correct.values()) / k,
                 "ci95": np.quantile(
                     trial_right[valid] / trial_n[valid], [0.025, 0.975]
@@ -85,7 +92,15 @@ def report(
         results[kind] = {
             "queries": n,
             "raw_answered": len(ranked),
-            "operating": asdict(op),
+            "operating": {
+                "strict_accuracy": sum(
+                    strictly_correct(row, TOLERANCE) for row in answered
+                )
+                / len(answered)
+                if answered
+                else None,
+                **asdict(op),
+            },
             "matched": matched,
         }
     return results

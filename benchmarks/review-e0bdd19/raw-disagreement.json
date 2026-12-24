@@ -1,0 +1,145 @@
+{
+  "raw_boolean_disagreements": 35,
+  "episode": "v3dev-02-c30b43a7699db599",
+  "query_index": 18,
+  "query": {
+    "t": 3393,
+    "a": {
+      "frame_id": "v3dev-02-c30b43a7699db599-3e4571e204edeccb",
+      "det_id": "e4b2f67382876426"
+    },
+    "kind": "same_object",
+    "b": {
+      "frame_id": "v3dev-02-c30b43a7699db599-2e10d637a1167e76",
+      "det_id": "d5e60ad1d047a2f0"
+    }
+  },
+  "true_answer": false,
+  "answerable": true,
+  "memory": {
+    "answer": false,
+    "confidence": 0.6255855390035122,
+    "supporting_frame_ids": [
+      "v3dev-02-c30b43a7699db599-1c74c4f9c3b3cd50",
+      "v3dev-02-c30b43a7699db599-2e10d637a1167e76",
+      "v3dev-02-c30b43a7699db599-3e4571e204edeccb",
+      "v3dev-02-c30b43a7699db599-40453fb60b3949be",
+      "v3dev-02-c30b43a7699db599-4a040ad92021a435",
+      "v3dev-02-c30b43a7699db599-4cccca124c874ff7",
+      "v3dev-02-c30b43a7699db599-682d83159945e7ad",
+      "v3dev-02-c30b43a7699db599-a7757d7e82900de1",
+      "v3dev-02-c30b43a7699db599-b198c2b4b7d3719e",
+      "v3dev-02-c30b43a7699db599-b8ae638c66aca318",
+      "v3dev-02-c30b43a7699db599-bf9eeb7701524aaf",
+      "v3dev-02-c30b43a7699db599-cb899b3563c620ea",
+      "v3dev-02-c30b43a7699db599-f1ce2bb5808c4f53"
+    ],
+    "kind": "same_object"
+  },
+  "greedy": {
+    "answer": true,
+    "confidence": 0.37441446099648773,
+    "supporting_frame_ids": [
+      "v3dev-02-c30b43a7699db599-1c74c4f9c3b3cd50",
+      "v3dev-02-c30b43a7699db599-2e10d637a1167e76",
+      "v3dev-02-c30b43a7699db599-3e4571e204edeccb",
+      "v3dev-02-c30b43a7699db599-40453fb60b3949be",
+      "v3dev-02-c30b43a7699db599-4a040ad92021a435",
+      "v3dev-02-c30b43a7699db599-4cccca124c874ff7",
+      "v3dev-02-c30b43a7699db599-682d83159945e7ad",
+      "v3dev-02-c30b43a7699db599-a7757d7e82900de1",
+      "v3dev-02-c30b43a7699db599-b198c2b4b7d3719e",
+      "v3dev-02-c30b43a7699db599-b8ae638c66aca318",
+      "v3dev-02-c30b43a7699db599-bf9eeb7701524aaf",
+      "v3dev-02-c30b43a7699db599-cb899b3563c620ea",
+      "v3dev-02-c30b43a7699db599-f1ce2bb5808c4f53"
+    ],
+    "kind": "same_object"
+  },
+  "memory_worlds": [
+    {
+      "same_root": true,
+      "cost": -1.6096508402730798,
+      "weight": 0.3517345707972686
+    },
+    {
+      "same_root": false,
+      "cost": -1.224274625442027,
+      "weight": 0.23924798689976148
+    },
+    {
+      "same_root": false,
+      "cost": -0.7229755455194602,
+      "weight": 0.1449228506241665
+    },
+    {
+      "same_root": false,
+      "cost": -0.4988987722799103,
+      "weight": 0.11583013482379145
+    },
+    {
+      "same_root": true,
+      "cost": 0.09093707672498885,
+      "weight": 0.06421834476734953
+    },
+    {
+      "same_root": false,
+      "cost": 0.25223651831649185,
+      "weight": 0.05465220012783801
+    },
+    {
+      "same_root": false,
+      "cost": 0.9776123714786085,
+      "weight": 0.026459456529833062
+    },
+    {
+      "same_root": true,
+      "cost": 4.162736788248312,
+      "weight": 0.0010947096873353136
+    },
+    {
+      "same_root": false,
+      "cost": 4.548113003079365,
+      "weight": 0.0007446157150290409
+    },
+    {
+      "same_root": false,
+      "cost": 5.049412083001931,
+      "weight": 0.00045104593539076627
+    },
+    {
+      "same_root": false,
+      "cost": 5.273488856241482,
+      "weight": 0.0003605001646256847
+    },
+    {
+      "same_root": false,
+      "cost": 5.513473149314935,
+      "weight": 0.0002835839276105826
+    }
+  ],
+  "greedy_worlds": [
+    {
+      "same_root": true,
+      "cost": 0.04034915972691877,
+      "weight": 1.0
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": "v3dev-02-c30b43a7699db599-3e4571e204edeccb",
+      "timestamp": 880,
+      "image": "raw-disagreement-1.png"
+    },
+    {
+      "frame_id": "v3dev-02-c30b43a7699db599-2e10d637a1167e76",
+      "timestamp": 2835,
+      "image": "raw-disagreement-2.png"
+    },
+    {
+      "frame_id": "v3dev-02-c30b43a7699db599-4cccca124c874ff7",
+      "timestamp": 3334,
+      "image": "raw-disagreement-3.png"
+    }
+  ]
+}

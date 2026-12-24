@@ -303,3 +303,14 @@ Audit the earliest query of each type in each episode with at least two future
 frames. The audited predictions are made in fresh causal stores with a reader
 that fails on any later-frame access. Compare the full serialized operating
 answer after adding, altering or deleting a future observation.
+
+## Scoring added after the independent review
+
+Before any test evaluation, report strict accuracy first alongside the
+original physical-label agreement. Both metrics divide by answered
+queries. Strict accuracy requires the query to be answerable. Apply both
+metrics to the same ranked answer sets and keep abstention separate.
+`last_seen` still requires an exact timestamp and the frozen 0.33 m
+position tolerance. Citation-only replay preserves the answer at the
+cutoff, with potentially different confidence. The review is a dev audit
+and leaves the oracle and frozen inference policies intact.

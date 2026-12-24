@@ -41,6 +41,10 @@ def correct_answer(row: Outcome, position_tolerance_m: float) -> bool:
     return predicted == true
 
 
+def strictly_correct(row: Outcome, position_tolerance_m: float) -> bool:
+    return row.answerable and correct_answer(row, position_tolerance_m)
+
+
 def summarize(outcomes: list[Outcome], *, position_tolerance_m: float) -> Metrics:
     check_tolerance(position_tolerance_m)
     answered = [row for row in outcomes if row.prediction != "unknown"]

@@ -262,8 +262,10 @@ def _table(results: dict[str, dict[str, object]], label: str) -> str:
     lines = [
         f"# Memory repair on {label}",
         "",
-        "| Method | Type | Raw coverage | Operating accuracy | Operating coverage | Correct abstentions "
-        "| Accuracy at 60% | Accuracy at 80% |",
+        "Strict accuracy counts every answered unanswerable query as wrong. Both metrics divide by answered queries.",
+        "",
+        "| Method | Type | Operating strict / label accuracy | Raw coverage | Operating coverage | Correct abstentions "
+        "| At 60% strict / label | At 80% strict / label |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for method, kinds in results.items():
@@ -274,11 +276,11 @@ def _table(results: dict[str, dict[str, object]], label: str) -> str:
             a = matched["0.6"]
             b = matched["0.8"]
             lines.append(
-                f"| {method} | {kind} | {percent(data['raw_answered'] / data['queries'])} | "
-                f"{percent(op['accuracy'])} | {percent(op['coverage'])} | "
+                f"| {method} | {kind} | {percent(op['strict_accuracy'])} / {percent(op['accuracy'])} | "
+                f"{percent(data['raw_answered'] / data['queries'])} | {percent(op['coverage'])} | "
                 f"{op['correct_abstentions']}/{op['unanswerable']} | "
-                f"{percent(a['accuracy']) if a else 'Unattainable'} | "
-                f"{percent(b['accuracy']) if b else 'Unattainable'} |"
+                f"{percent(a['strict_accuracy']) + ' / ' + percent(a['accuracy']) if a else 'Unattainable'} | "
+                f"{percent(b['strict_accuracy']) + ' / ' + percent(b['accuracy']) if b else 'Unattainable'} |"
             )
     return "\n".join(lines) + "\n"
 

@@ -1,0 +1,70 @@
+{
+  "earlier_ms": 8293,
+  "earlier_raw": {
+    "answer": true,
+    "confidence": 0.9151492191553672,
+    "supporting_frame_ids": [
+      "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+      "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8"
+    ],
+    "kind": "same_object"
+  },
+  "earlier_operating": {
+    "answer": true,
+    "confidence": 0.9151492191553672,
+    "supporting_frame_ids": [
+      "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+      "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8"
+    ],
+    "kind": "same_object"
+  },
+  "later_ms": 8506,
+  "later_operating": {
+    "answer": false,
+    "confidence": 0.8596916673499526,
+    "supporting_frame_ids": [
+      "v3dev-29-f6fd47543f8315b0-1e3ec08b9bc0d959",
+      "v3dev-29-f6fd47543f8315b0-8c467c87e67b5dcd",
+      "v3dev-29-f6fd47543f8315b0-8100755ed678face",
+      "v3dev-29-f6fd47543f8315b0-1bb31a07b193e3ce",
+      "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+      "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+      "v3dev-29-f6fd47543f8315b0-3517ae6b871a525f"
+    ],
+    "kind": "same_object"
+  },
+  "revisions": [
+    {
+      "frame_id": "v3dev-29-f6fd47543f8315b0-3517ae6b871a525f",
+      "tracklet": {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-205e16ea361d77c5",
+        "det_id": "dcc69fb4e4462127"
+      },
+      "previous": {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-1e3ec08b9bc0d959",
+        "det_id": "56e700b17a4a3f9c"
+      },
+      "current": {
+        "frame_id": "v3dev-29-f6fd47543f8315b0-205e16ea361d77c5",
+        "det_id": "dcc69fb4e4462127"
+      },
+      "evidence": [
+        "v3dev-29-f6fd47543f8315b0-082d5a9dae0b1fcd",
+        "v3dev-29-f6fd47543f8315b0-1bb31a07b193e3ce",
+        "v3dev-29-f6fd47543f8315b0-1c08ae0fac4708cc",
+        "v3dev-29-f6fd47543f8315b0-1e3ec08b9bc0d959",
+        "v3dev-29-f6fd47543f8315b0-205e16ea361d77c5",
+        "v3dev-29-f6fd47543f8315b0-3221a0d8961411e8",
+        "v3dev-29-f6fd47543f8315b0-3260dab2a393221e",
+        "v3dev-29-f6fd47543f8315b0-3517ae6b871a525f",
+        "v3dev-29-f6fd47543f8315b0-475f1f9ccafd074d",
+        "v3dev-29-f6fd47543f8315b0-49e57c9a409028cc",
+        "v3dev-29-f6fd47543f8315b0-8100755ed678face",
+        "v3dev-29-f6fd47543f8315b0-8c467c87e67b5dcd",
+        "v3dev-29-f6fd47543f8315b0-a2149f5c2b47d939",
+        "v3dev-29-f6fd47543f8315b0-c0b9f672aeaa9767",
+        "v3dev-29-f6fd47543f8315b0-df731dd6551b95c8"
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@ from spatialmem.eval.frozen import CONFIG, FREEZE, HASHES, FrozenPredictor, load
 from spatialmem.eval.future_audit import check_episode
 from spatialmem.eval.memory_repair import METHODS, Method, _table
 from spatialmem.eval.metadata import dev_rooms, layout_split, sequences
-from spatialmem.eval.metrics import correct_answer
+from spatialmem.eval.metrics import correct_answer, strictly_correct
 from spatialmem.eval.repair_scores import TOLERANCE, rank, report
 from spatialmem.eval.risk import room_weights
 from spatialmem.eval.scorer import KINDS, score_saved
@@ -127,7 +127,15 @@ def _score(dataset: Path, layouts: tuple[str, ...], output: Path, split: str) ->
     ) as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(
-            ("method", "kind", "answered", "coverage", "risk", "rank_cutoff")
+            (
+                "method",
+                "kind",
+                "answered",
+                "coverage",
+                "strict_risk",
+                "risk",
+                "rank_cutoff",
+            )
         )
         for item in selected.methods:
             method = item.candidate.method
@@ -140,11 +148,22 @@ def _score(dataset: Path, layouts: tuple[str, ...], output: Path, split: str) ->
             results[method] = report(rows, item.threshold, layouts)
             for kind in ("all", *KINDS):
                 n, ordered = rank(rows, kind)
-                writer.writerow((method, kind, 0, 0.0, "", ""))
-                wrong = 0
+                writer.writerow((method, kind, 0, 0.0, "", "", ""))
+                wrong = strict_wrong = 0
                 for j, (_, row) in enumerate(ordered, start=1):
                     wrong += not correct_answer(row.outcome, TOLERANCE)
-                    writer.writerow((method, kind, j, j / n, wrong / j, row.confidence))
+                    strict_wrong += not strictly_correct(row.outcome, TOLERANCE)
+                    writer.writerow(
+                        (
+                            method,
+                            kind,
+                            j,
+                            j / n,
+                            strict_wrong / j,
+                            wrong / j,
+                            row.confidence,
+                        )
+                    )
     swaps = score_swaps(
         {method: output / f"{method}-links.jsonl" for method in METHODS},
         sequences(dataset, layouts),
@@ -163,6 +182,8 @@ def _score(dataset: Path, layouts: tuple[str, ...], output: Path, split: str) ->
             path.as_posix(): digest for path, digest in HASHES.items()
         },
         "position_tolerance_m": TOLERANCE,
+        "last_seen_timestamp_tolerance_ms": 0,
+        "strict_accuracy_added": "after review of e0bdd19 and before test evaluation",
         "results": results,
         "identity_swaps": swaps,
         "runtime_and_future_audit": runtime,

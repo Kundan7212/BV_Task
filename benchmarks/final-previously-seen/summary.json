@@ -26,12 +26,15 @@
     "configs/benchmark_v3/scoring.json": "e3f36a05b754da766d1324a2e759cc034da3bc220cb471ede2ab1719c1c73ded"
   },
   "position_tolerance_m": 0.33,
+  "last_seen_timestamp_tolerance_ms": 0,
+  "strict_accuracy_added": "after review of e0bdd19 and before test evaluation",
   "results": {
     "memory": {
       "all": {
         "queries": 5120,
         "raw_answered": 4936,
         "operating": {
+          "strict_accuracy": 0.7711561382598331,
           "accuracy": 0.9374255065554231,
           "coverage": 0.65546875,
           "correct_abstentions": 1126,
@@ -42,6 +45,11 @@
           "0.6": {
             "coverage": 0.6,
             "answered": 3072,
+            "strict_accuracy": 0.8079427083333334,
+            "strict_ci95": [
+              0.7853978258312998,
+              0.8294896546106224
+            ],
             "accuracy": 0.9469401041666666,
             "ci95": [
               0.9397572781397966,
@@ -51,6 +59,11 @@
           "0.8": {
             "coverage": 0.8,
             "answered": 4096,
+            "strict_accuracy": 0.68505859375,
+            "strict_ci95": [
+              0.6536995290992514,
+              0.7178307965938289
+            ],
             "accuracy": 0.904052734375,
             "ci95": [
               0.895170486232103,
@@ -63,6 +76,7 @@
         "queries": 1024,
         "raw_answered": 1024,
         "operating": {
+          "strict_accuracy": 0.7966321243523317,
           "accuracy": 0.9637305699481865,
           "coverage": 0.75390625,
           "correct_abstentions": 141,
@@ -73,6 +87,11 @@
           "0.6": {
             "coverage": 0.6005859375,
             "answered": 615,
+            "strict_accuracy": 0.8975609756097561,
+            "strict_ci95": [
+              0.8680661169687547,
+              0.9275368024649093
+            ],
             "accuracy": 0.9902439024390244,
             "ci95": [
               0.9821703495803191,
@@ -82,6 +101,11 @@
           "0.8": {
             "coverage": 0.80078125,
             "answered": 820,
+            "strict_accuracy": 0.7573170731707317,
+            "strict_ci95": [
+              0.7085707437284313,
+              0.8024889462048637
+            ],
             "accuracy": 0.9597560975609756,
             "ci95": [
               0.9448478538094204,
@@ -94,6 +118,7 @@
         "queries": 3072,
         "raw_answered": 2888,
         "operating": {
+          "strict_accuracy": 0.7862857142857143,
           "accuracy": 0.9748571428571429,
           "coverage": 0.5696614583333334,
           "correct_abstentions": 868,
@@ -104,6 +129,11 @@
           "0.6": {
             "coverage": 0.6002604166666666,
             "answered": 1844,
+            "strict_accuracy": 0.7657266811279827,
+            "strict_ci95": [
+              0.7379648053724661,
+              0.7991088045899988
+            ],
             "accuracy": 0.9685466377440347,
             "ci95": [
               0.9603854389721628,
@@ -113,6 +143,11 @@
           "0.8": {
             "coverage": 0.8001302083333334,
             "answered": 2458,
+            "strict_accuracy": 0.6590724165988608,
+            "strict_ci95": [
+              0.621284677209417,
+              0.6997642070222716
+            ],
             "accuracy": 0.9406021155410903,
             "ci95": [
               0.9303962854825628,
@@ -125,6 +160,7 @@
         "queries": 1024,
         "raw_answered": 1024,
         "operating": {
+          "strict_accuracy": 0.7158273381294964,
           "accuracy": 0.8345323741007195,
           "coverage": 0.814453125,
           "correct_abstentions": 117,
@@ -135,6 +171,11 @@
           "0.6": {
             "coverage": 0.6005859375,
             "answered": 615,
+            "strict_accuracy": 0.8455284552845529,
+            "strict_ci95": [
+              0.8208622122561626,
+              0.8745975015654712
+            ],
             "accuracy": 0.8813008130081301,
             "ci95": [
               0.8608961289294413,
@@ -144,6 +185,11 @@
           "0.8": {
             "coverage": 0.80078125,
             "answered": 820,
+            "strict_accuracy": 0.723170731707317,
+            "strict_ci95": [
+              0.6993865030674846,
+              0.7512453111040399
+            ],
             "accuracy": 0.8378048780487805,
             "ci95": [
               0.8207134339997966,
@@ -158,6 +204,7 @@
         "queries": 5120,
         "raw_answered": 4346,
         "operating": {
+          "strict_accuracy": 0.7099171191769077,
           "accuracy": 0.9262646470420121,
           "coverage": 0.6833984375,
           "correct_abstentions": 865,
@@ -168,6 +215,11 @@
           "0.6": {
             "coverage": 0.6,
             "answered": 3072,
+            "strict_accuracy": 0.7236328125,
+            "strict_ci95": [
+              0.6881648340194904,
+              0.7628302689090181
+            ],
             "accuracy": 0.927734375,
             "ci95": [
               0.9162007598909132,
@@ -177,6 +229,11 @@
           "0.8": {
             "coverage": 0.8,
             "answered": 4096,
+            "strict_accuracy": 0.669677734375,
+            "strict_ci95": [
+              0.6361384278397824,
+              0.70498023105137
+            ],
             "accuracy": 0.905029296875,
             "ci95": [
               0.8945928753732616,
@@ -189,6 +246,7 @@
         "queries": 1024,
         "raw_answered": 1024,
         "operating": {
+          "strict_accuracy": 0.8098404255319149,
           "accuracy": 0.9707446808510638,
           "coverage": 0.734375,
           "correct_abstentions": 154,
@@ -199,6 +257,11 @@
           "0.6": {
             "coverage": 0.6005859375,
             "answered": 615,
+            "strict_accuracy": 0.9024390243902439,
+            "strict_ci95": [
+              0.875,
+              0.9293665961367824
+            ],
             "accuracy": 0.9902439024390244,
             "ci95": [
               0.982142131242741,
@@ -208,6 +271,11 @@
           "0.8": {
             "coverage": 0.80078125,
             "answered": 820,
+            "strict_accuracy": 0.7573170731707317,
+            "strict_ci95": [
+              0.7125082863016031,
+              0.7976085856029158
+            ],
             "accuracy": 0.9621951219512195,
             "ci95": [
               0.9467776723060655,
@@ -220,6 +288,7 @@
         "queries": 3072,
         "raw_answered": 2298,
         "operating": {
+          "strict_accuracy": 0.676378772112383,
           "accuracy": 0.9438085327783559,
           "coverage": 0.6256510416666666,
           "correct_abstentions": 634,
@@ -230,6 +299,11 @@
           "0.6": {
             "coverage": 0.6002604166666666,
             "answered": 1844,
+            "strict_accuracy": 0.6800433839479393,
+            "strict_ci95": [
+              0.6417010578935132,
+              0.7260493844947671
+            ],
             "accuracy": 0.9425162689804772,
             "ci95": [
               0.9274076787346,
@@ -243,6 +317,7 @@
         "queries": 1024,
         "raw_answered": 1024,
         "operating": {
+          "strict_accuracy": 0.696969696969697,
           "accuracy": 0.8448484848484848,
           "coverage": 0.8056640625,
           "correct_abstentions": 77,
@@ -253,6 +328,11 @@
           "0.6": {
             "coverage": 0.6005859375,
             "answered": 615,
+            "strict_accuracy": 0.7073170731707317,
+            "strict_ci95": [
+              0.6681923267250178,
+              0.7450665957172342
+            ],
             "accuracy": 0.848780487804878,
             "ci95": [
               0.8181818181818182,
@@ -262,6 +342,11 @@
           "0.8": {
             "coverage": 0.80078125,
             "answered": 820,
+            "strict_accuracy": 0.6963414634146341,
+            "strict_ci95": [
+              0.6610882628707807,
+              0.7308830337690632
+            ],
             "accuracy": 0.8439024390243902,
             "ci95": [
               0.8193754683806999,
@@ -276,6 +361,7 @@
         "queries": 5120,
         "raw_answered": 1432,
         "operating": {
+          "strict_accuracy": 0.9622905027932961,
           "accuracy": 0.9678770949720671,
           "coverage": 0.2796875,
           "correct_abstentions": 1811,
@@ -291,6 +377,7 @@
         "queries": 1024,
         "raw_answered": 0,
         "operating": {
+          "strict_accuracy": null,
           "accuracy": null,
           "coverage": 0.0,
           "correct_abstentions": 292,
@@ -306,6 +393,7 @@
         "queries": 3072,
         "raw_answered": 1012,
         "operating": {
+          "strict_accuracy": 0.9920948616600791,
           "accuracy": 1.0,
           "coverage": 0.3294270833333333,
           "correct_abstentions": 1234,
@@ -321,6 +409,7 @@
         "queries": 1024,
         "raw_answered": 420,
         "operating": {
+          "strict_accuracy": 0.8904761904761904,
           "accuracy": 0.8904761904761904,
           "coverage": 0.41015625,
           "correct_abstentions": 285,
@@ -338,6 +427,7 @@
         "queries": 5120,
         "raw_answered": 4920,
         "operating": {
+          "strict_accuracy": 0.6139616824487998,
           "accuracy": 0.848931953314248,
           "coverage": 0.8869140625,
           "correct_abstentions": 390,
@@ -348,6 +438,11 @@
           "0.6": {
             "coverage": 0.6,
             "answered": 3072,
+            "strict_accuracy": 0.64453125,
+            "strict_ci95": [
+              0.6086780305012034,
+              0.6814206764192527
+            ],
             "accuracy": 0.8668619791666666,
             "ci95": [
               0.8566318308587673,
@@ -357,6 +452,11 @@
           "0.8": {
             "coverage": 0.8,
             "answered": 4096,
+            "strict_accuracy": 0.622314453125,
+            "strict_ci95": [
+              0.5894943748327575,
+              0.6555870267417293
+            ],
             "accuracy": 0.84521484375,
             "ci95": [
               0.8346722194335557,
@@ -369,6 +469,7 @@
         "queries": 1024,
         "raw_answered": 1024,
         "operating": {
+          "strict_accuracy": 0.5925553319919518,
           "accuracy": 0.8209255533199196,
           "coverage": 0.970703125,
           "correct_abstentions": 13,
@@ -379,6 +480,11 @@
           "0.6": {
             "coverage": 0.6005859375,
             "answered": 615,
+            "strict_accuracy": 0.6130081300813008,
+            "strict_ci95": [
+              0.5543116989444602,
+              0.6711063811489507
+            ],
             "accuracy": 0.8422764227642277,
             "ci95": [
               0.8262985107615389,
@@ -388,6 +494,11 @@
           "0.8": {
             "coverage": 0.80078125,
             "answered": 820,
+            "strict_accuracy": 0.598780487804878,
+            "strict_ci95": [
+              0.5399283942597295,
+              0.6550043103448276
+            ],
             "accuracy": 0.8195121951219512,
             "ci95": [
               0.8020040877100499,
@@ -400,6 +511,7 @@
         "queries": 3072,
         "raw_answered": 2872,
         "operating": {
+          "strict_accuracy": 0.6279620853080569,
           "accuracy": 0.9052132701421801,
           "coverage": 0.82421875,
           "correct_abstentions": 374,
@@ -410,6 +522,11 @@
           "0.6": {
             "coverage": 0.6002604166666666,
             "answered": 1844,
+            "strict_accuracy": 0.6420824295010846,
+            "strict_ci95": [
+              0.6024792113672152,
+              0.6837200437891506
+            ],
             "accuracy": 0.8991323210412148,
             "ci95": [
               0.8872306108442004,
@@ -419,6 +536,11 @@
           "0.8": {
             "coverage": 0.8001302083333334,
             "answered": 2458,
+            "strict_accuracy": 0.6310008136696501,
+            "strict_ci95": [
+              0.5913793020554479,
+              0.6723128096994544
+            ],
             "accuracy": 0.9056143205858421,
             "ci95": [
               0.8986212489862125,
@@ -431,6 +553,7 @@
         "queries": 1024,
         "raw_answered": 1024,
         "operating": {
+          "strict_accuracy": 0.6,
           "accuracy": 0.7359605911330049,
           "coverage": 0.9912109375,
           "correct_abstentions": 3,
@@ -441,6 +564,11 @@
           "0.6": {
             "coverage": 0.6005859375,
             "answered": 615,
+            "strict_accuracy": 0.6910569105691057,
+            "strict_ci95": [
+              0.6395132311207755,
+              0.7397084498832948
+            ],
             "accuracy": 0.8292682926829268,
             "ci95": [
               0.7870194957600474,
@@ -450,6 +578,11 @@
           "0.8": {
             "coverage": 0.80078125,
             "answered": 820,
+            "strict_accuracy": 0.6658536585365854,
+            "strict_ci95": [
+              0.6242342003792991,
+              0.7052464800211006
+            ],
             "accuracy": 0.8134146341463414,
             "ci95": [
               0.7819401765282772,

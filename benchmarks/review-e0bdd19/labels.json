@@ -1,0 +1,1310 @@
+{
+  "split": "previously seen dev",
+  "layouts": [
+    "v3dev-25",
+    "v3dev-20",
+    "v3dev-29",
+    "v3dev-31",
+    "v3dev-10",
+    "v3dev-13",
+    "v3dev-08",
+    "v3dev-11",
+    "v3dev-00",
+    "v3dev-23",
+    "v3dev-30",
+    "v3dev-22",
+    "v3dev-07",
+    "v3dev-01",
+    "v3dev-18",
+    "v3dev-02"
+  ],
+  "identity_control": "same iff public box centres within 0.55 m",
+  "methods": {
+    "memory": {
+      "all": {
+        "unanswerable": 1819,
+        "truth_right": 493,
+        "truth_left": 493,
+        "answered": 693,
+        "label_matches": 558,
+        "answered_truth_left": 169,
+        "truth_last_seen": 285,
+        "truth_None": 256,
+        "answered_truth_right": 169,
+        "truth_True": 149,
+        "truth_False": 143,
+        "answered_truth_True": 83,
+        "control_available_on_answered": 151,
+        "control_label_matches": 127,
+        "answered_truth_False": 68
+      },
+      "left_right": {
+        "unanswerable": 1242,
+        "truth_right": 493,
+        "truth_left": 493,
+        "answered": 374,
+        "label_matches": 330,
+        "answered_truth_left": 169,
+        "truth_None": 256,
+        "answered_truth_right": 169
+      },
+      "template/aux_order": {
+        "unanswerable": 756,
+        "truth_right": 314,
+        "truth_left": 314,
+        "answered": 218,
+        "label_matches": 182,
+        "answered_truth_left": 91,
+        "answered_truth_right": 91,
+        "truth_None": 128
+      },
+      "event/left_right/remove": {
+        "unanswerable": 210,
+        "truth_right": 41,
+        "truth_left": 41,
+        "answered": 20,
+        "label_matches": 20,
+        "answered_truth_left": 10,
+        "truth_None": 128,
+        "answered_truth_right": 10
+      },
+      "left_right/other_defined": {
+        "unanswerable": 976,
+        "truth_right": 488,
+        "truth_left": 488,
+        "answered": 332,
+        "label_matches": 324,
+        "answered_truth_left": 166,
+        "answered_truth_right": 166
+      },
+      "last_seen": {
+        "unanswerable": 285,
+        "truth_last_seen": 285,
+        "answered": 168,
+        "label_matches": 99
+      },
+      "template/last_sighting": {
+        "unanswerable": 285,
+        "truth_last_seen": 285,
+        "answered": 168,
+        "label_matches": 99
+      },
+      "event/last_seen/remove": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 24,
+        "label_matches": 20
+      },
+      "last_seen/label_sighting_detected": {
+        "unanswerable": 276,
+        "truth_last_seen": 276,
+        "answered": 163,
+        "label_matches": 99
+      },
+      "template/pair_order": {
+        "unanswerable": 476,
+        "truth_None": 128,
+        "truth_left": 174,
+        "truth_right": 174,
+        "answered": 150,
+        "label_matches": 142,
+        "answered_truth_left": 75,
+        "answered_truth_right": 75
+      },
+      "left_right/undefined": {
+        "unanswerable": 256,
+        "truth_None": 256,
+        "answered": 36,
+        "label_matches": 0
+      },
+      "event/left_right/miss": {
+        "unanswerable": 138,
+        "truth_right": 69,
+        "truth_left": 69,
+        "answered": 44,
+        "label_matches": 44,
+        "answered_truth_left": 22,
+        "answered_truth_right": 22
+      },
+      "event/last_seen/miss": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 20,
+        "label_matches": 15
+      },
+      "event/last_seen/add": {
+        "unanswerable": 41,
+        "truth_last_seen": 41,
+        "answered": 23,
+        "label_matches": 17
+      },
+      "event/left_right/add": {
+        "unanswerable": 194,
+        "truth_left": 97,
+        "truth_right": 97,
+        "answered": 80,
+        "label_matches": 80,
+        "answered_truth_right": 40,
+        "answered_truth_left": 40
+      },
+      "same_object": {
+        "unanswerable": 292,
+        "truth_True": 149,
+        "truth_False": 143,
+        "answered": 151,
+        "label_matches": 129,
+        "answered_truth_True": 83,
+        "control_available_on_answered": 151,
+        "control_label_matches": 127,
+        "answered_truth_False": 68
+      },
+      "template/cross_visit_identity": {
+        "unanswerable": 292,
+        "truth_True": 149,
+        "truth_False": 143,
+        "answered": 151,
+        "label_matches": 129,
+        "answered_truth_True": 83,
+        "control_available_on_answered": 151,
+        "control_label_matches": 127,
+        "answered_truth_False": 68
+      },
+      "event/same_object/add": {
+        "unanswerable": 52,
+        "truth_True": 29,
+        "truth_False": 23,
+        "answered": 18,
+        "label_matches": 18,
+        "answered_truth_True": 18,
+        "control_available_on_answered": 18,
+        "control_label_matches": 18
+      },
+      "event/left_right/stay": {
+        "unanswerable": 154,
+        "truth_left": 77,
+        "truth_right": 77,
+        "answered": 62,
+        "label_matches": 62,
+        "answered_truth_right": 31,
+        "answered_truth_left": 31
+      },
+      "event/same_object/stay": {
+        "unanswerable": 40,
+        "truth_True": 20,
+        "truth_False": 20,
+        "answered": 19,
+        "label_matches": 19,
+        "answered_truth_True": 11,
+        "control_available_on_answered": 19,
+        "control_label_matches": 19,
+        "answered_truth_False": 8
+      },
+      "event/last_seen/stay": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 24,
+        "label_matches": 20
+      },
+      "event/left_right/occlude": {
+        "unanswerable": 104,
+        "truth_left": 52,
+        "answered": 32,
+        "label_matches": 32,
+        "answered_truth_left": 16,
+        "truth_right": 52,
+        "answered_truth_right": 16
+      },
+      "event/same_object/occlude": {
+        "unanswerable": 18,
+        "truth_False": 9,
+        "truth_True": 9,
+        "answered": 13,
+        "label_matches": 13,
+        "answered_truth_True": 7,
+        "control_available_on_answered": 13,
+        "control_label_matches": 13,
+        "answered_truth_False": 6
+      },
+      "last_seen/label_sighting_missed": {
+        "unanswerable": 9,
+        "truth_last_seen": 9,
+        "answered": 5,
+        "label_matches": 0
+      },
+      "event/left_right/move": {
+        "unanswerable": 134,
+        "truth_right": 67,
+        "truth_left": 67,
+        "answered": 62,
+        "label_matches": 62,
+        "answered_truth_right": 31,
+        "answered_truth_left": 31
+      },
+      "event/same_object/move": {
+        "unanswerable": 46,
+        "truth_True": 23,
+        "answered": 26,
+        "label_matches": 26,
+        "answered_truth_True": 6,
+        "control_available_on_answered": 26,
+        "control_label_matches": 24,
+        "truth_False": 23,
+        "answered_truth_False": 20
+      },
+      "event/last_seen/replace": {
+        "unanswerable": 69,
+        "truth_last_seen": 69,
+        "answered": 40,
+        "label_matches": 4
+      },
+      "event/left_right/replace": {
+        "unanswerable": 166,
+        "truth_None": 128,
+        "answered": 52,
+        "label_matches": 16,
+        "truth_right": 19,
+        "answered_truth_right": 8,
+        "truth_left": 19,
+        "answered_truth_left": 8
+      },
+      "last_seen/label_is_query_frame": {
+        "unanswerable": 16,
+        "truth_last_seen": 16,
+        "answered": 10,
+        "label_matches": 3
+      },
+      "event/same_object/remove": {
+        "unanswerable": 30,
+        "truth_False": 15,
+        "truth_True": 15,
+        "answered": 12,
+        "label_matches": 12,
+        "answered_truth_False": 5,
+        "control_available_on_answered": 12,
+        "control_label_matches": 12,
+        "answered_truth_True": 7
+      },
+      "event/last_seen/occlude": {
+        "unanswerable": 21,
+        "truth_last_seen": 21,
+        "answered": 7,
+        "label_matches": 5
+      },
+      "event/left_right/swap": {
+        "unanswerable": 142,
+        "truth_right": 71,
+        "truth_left": 71,
+        "answered": 22,
+        "label_matches": 14,
+        "answered_truth_right": 11,
+        "answered_truth_left": 11
+      },
+      "event/last_seen/move": {
+        "unanswerable": 27,
+        "truth_last_seen": 27,
+        "answered": 15,
+        "label_matches": 13
+      },
+      "event/last_seen/swap": {
+        "unanswerable": 28,
+        "truth_last_seen": 28,
+        "answered": 15,
+        "label_matches": 5
+      },
+      "event/same_object/miss": {
+        "unanswerable": 34,
+        "truth_True": 17,
+        "answered": 18,
+        "label_matches": 18,
+        "answered_truth_True": 14,
+        "control_available_on_answered": 18,
+        "control_label_matches": 18,
+        "truth_False": 17,
+        "answered_truth_False": 4
+      },
+      "event/same_object/replace": {
+        "unanswerable": 34,
+        "truth_True": 17,
+        "answered": 23,
+        "label_matches": 23,
+        "answered_truth_True": 14,
+        "control_available_on_answered": 23,
+        "control_label_matches": 23,
+        "truth_False": 17,
+        "answered_truth_False": 9
+      },
+      "template/observed_order": {
+        "unanswerable": 10,
+        "truth_left": 5,
+        "truth_right": 5,
+        "answered": 6,
+        "label_matches": 6,
+        "answered_truth_left": 3,
+        "answered_truth_right": 3
+      },
+      "left_right/both_boxes_latest_fresh": {
+        "unanswerable": 6,
+        "truth_left": 3,
+        "truth_right": 3,
+        "answered": 2,
+        "label_matches": 2,
+        "answered_truth_left": 1,
+        "answered_truth_right": 1
+      },
+      "event/same_object/swap": {
+        "unanswerable": 38,
+        "truth_False": 19,
+        "truth_True": 19,
+        "answered": 22,
+        "label_matches": 0,
+        "answered_truth_True": 6,
+        "control_available_on_answered": 22,
+        "control_label_matches": 0,
+        "answered_truth_False": 16
+      },
+      "left_right/both_boxes_latest_stale": {
+        "unanswerable": 4,
+        "truth_left": 2,
+        "answered": 4,
+        "label_matches": 4,
+        "answered_truth_left": 2,
+        "truth_right": 2,
+        "answered_truth_right": 2
+      }
+    },
+    "greedy": {
+      "all": {
+        "unanswerable": 1819,
+        "truth_right": 493,
+        "truth_left": 493,
+        "truth_last_seen": 285,
+        "truth_None": 256,
+        "answered": 954,
+        "label_matches": 757,
+        "answered_truth_left": 275,
+        "answered_truth_right": 275,
+        "truth_True": 149,
+        "truth_False": 143,
+        "answered_truth_False": 62,
+        "control_available_on_answered": 138,
+        "control_label_matches": 119,
+        "answered_truth_True": 76
+      },
+      "left_right": {
+        "unanswerable": 1242,
+        "truth_right": 493,
+        "truth_left": 493,
+        "truth_None": 256,
+        "answered": 608,
+        "label_matches": 514,
+        "answered_truth_left": 275,
+        "answered_truth_right": 275
+      },
+      "template/aux_order": {
+        "unanswerable": 756,
+        "truth_right": 314,
+        "truth_left": 314,
+        "answered": 340,
+        "label_matches": 280,
+        "answered_truth_left": 141,
+        "answered_truth_right": 141,
+        "truth_None": 128
+      },
+      "event/left_right/remove": {
+        "unanswerable": 210,
+        "truth_right": 41,
+        "truth_left": 41,
+        "truth_None": 128,
+        "answered": 40,
+        "label_matches": 40,
+        "answered_truth_right": 20,
+        "answered_truth_left": 20
+      },
+      "left_right/other_defined": {
+        "unanswerable": 976,
+        "truth_right": 488,
+        "truth_left": 488,
+        "answered": 544,
+        "label_matches": 508,
+        "answered_truth_left": 272,
+        "answered_truth_right": 272
+      },
+      "last_seen": {
+        "unanswerable": 285,
+        "truth_last_seen": 285,
+        "answered": 208,
+        "label_matches": 122
+      },
+      "template/last_sighting": {
+        "unanswerable": 285,
+        "truth_last_seen": 285,
+        "answered": 208,
+        "label_matches": 122
+      },
+      "event/last_seen/remove": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 27,
+        "label_matches": 23
+      },
+      "last_seen/label_sighting_detected": {
+        "unanswerable": 276,
+        "truth_last_seen": 276,
+        "answered": 202,
+        "label_matches": 122
+      },
+      "template/pair_order": {
+        "unanswerable": 476,
+        "truth_None": 128,
+        "truth_left": 174,
+        "truth_right": 174,
+        "answered": 262,
+        "label_matches": 228,
+        "answered_truth_left": 131,
+        "answered_truth_right": 131
+      },
+      "left_right/undefined": {
+        "unanswerable": 256,
+        "truth_None": 256,
+        "answered": 58,
+        "label_matches": 0
+      },
+      "event/left_right/miss": {
+        "unanswerable": 138,
+        "truth_right": 69,
+        "truth_left": 69,
+        "answered": 72,
+        "label_matches": 72,
+        "answered_truth_left": 36,
+        "answered_truth_right": 36
+      },
+      "event/last_seen/miss": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 28,
+        "label_matches": 19
+      },
+      "event/last_seen/add": {
+        "unanswerable": 41,
+        "truth_last_seen": 41,
+        "answered": 31,
+        "label_matches": 24
+      },
+      "event/left_right/add": {
+        "unanswerable": 194,
+        "truth_left": 97,
+        "truth_right": 97,
+        "answered": 84,
+        "label_matches": 84,
+        "answered_truth_left": 42,
+        "answered_truth_right": 42
+      },
+      "same_object": {
+        "unanswerable": 292,
+        "truth_True": 149,
+        "truth_False": 143,
+        "answered": 138,
+        "label_matches": 121,
+        "answered_truth_False": 62,
+        "control_available_on_answered": 138,
+        "control_label_matches": 119,
+        "answered_truth_True": 76
+      },
+      "template/cross_visit_identity": {
+        "unanswerable": 292,
+        "truth_True": 149,
+        "truth_False": 143,
+        "answered": 138,
+        "label_matches": 121,
+        "answered_truth_False": 62,
+        "control_available_on_answered": 138,
+        "control_label_matches": 119,
+        "answered_truth_True": 76
+      },
+      "event/same_object/add": {
+        "unanswerable": 52,
+        "truth_True": 29,
+        "truth_False": 23,
+        "answered": 13,
+        "label_matches": 13,
+        "answered_truth_True": 13,
+        "control_available_on_answered": 13,
+        "control_label_matches": 13
+      },
+      "event/left_right/stay": {
+        "unanswerable": 154,
+        "truth_left": 77,
+        "answered": 102,
+        "label_matches": 102,
+        "answered_truth_left": 51,
+        "truth_right": 77,
+        "answered_truth_right": 51
+      },
+      "event/same_object/stay": {
+        "unanswerable": 40,
+        "truth_True": 20,
+        "truth_False": 20,
+        "answered": 19,
+        "label_matches": 19,
+        "answered_truth_False": 8,
+        "control_available_on_answered": 19,
+        "control_label_matches": 19,
+        "answered_truth_True": 11
+      },
+      "event/last_seen/stay": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 23,
+        "label_matches": 21
+      },
+      "event/left_right/occlude": {
+        "unanswerable": 104,
+        "truth_left": 52,
+        "answered": 60,
+        "label_matches": 60,
+        "answered_truth_left": 30,
+        "truth_right": 52,
+        "answered_truth_right": 30
+      },
+      "event/same_object/occlude": {
+        "unanswerable": 18,
+        "truth_False": 9,
+        "truth_True": 9,
+        "answered": 14,
+        "label_matches": 14,
+        "answered_truth_True": 8,
+        "control_available_on_answered": 14,
+        "control_label_matches": 14,
+        "answered_truth_False": 6
+      },
+      "last_seen/label_sighting_missed": {
+        "unanswerable": 9,
+        "truth_last_seen": 9,
+        "answered": 6,
+        "label_matches": 0
+      },
+      "event/left_right/move": {
+        "unanswerable": 134,
+        "truth_right": 67,
+        "answered": 78,
+        "label_matches": 78,
+        "answered_truth_right": 39,
+        "truth_left": 67,
+        "answered_truth_left": 39
+      },
+      "event/same_object/move": {
+        "unanswerable": 46,
+        "truth_True": 23,
+        "answered": 24,
+        "label_matches": 24,
+        "answered_truth_True": 5,
+        "control_available_on_answered": 24,
+        "control_label_matches": 22,
+        "truth_False": 23,
+        "answered_truth_False": 19
+      },
+      "event/last_seen/replace": {
+        "unanswerable": 69,
+        "truth_last_seen": 69,
+        "answered": 42,
+        "label_matches": 4
+      },
+      "event/left_right/replace": {
+        "unanswerable": 166,
+        "truth_None": 128,
+        "answered": 96,
+        "label_matches": 38,
+        "truth_right": 19,
+        "answered_truth_right": 19,
+        "truth_left": 19,
+        "answered_truth_left": 19
+      },
+      "last_seen/label_is_query_frame": {
+        "unanswerable": 16,
+        "truth_last_seen": 16,
+        "answered": 10,
+        "label_matches": 3
+      },
+      "event/same_object/remove": {
+        "unanswerable": 30,
+        "truth_False": 15,
+        "truth_True": 15,
+        "answered": 13,
+        "label_matches": 13,
+        "answered_truth_True": 8,
+        "control_available_on_answered": 13,
+        "control_label_matches": 13,
+        "answered_truth_False": 5
+      },
+      "event/last_seen/occlude": {
+        "unanswerable": 21,
+        "truth_last_seen": 21,
+        "answered": 16,
+        "label_matches": 9
+      },
+      "event/left_right/swap": {
+        "unanswerable": 142,
+        "truth_right": 71,
+        "truth_left": 71,
+        "answered": 76,
+        "label_matches": 40,
+        "answered_truth_left": 38,
+        "answered_truth_right": 38
+      },
+      "event/last_seen/move": {
+        "unanswerable": 27,
+        "truth_last_seen": 27,
+        "answered": 18,
+        "label_matches": 16
+      },
+      "event/last_seen/swap": {
+        "unanswerable": 28,
+        "truth_last_seen": 28,
+        "answered": 23,
+        "label_matches": 6
+      },
+      "event/same_object/miss": {
+        "unanswerable": 34,
+        "truth_True": 17,
+        "answered": 15,
+        "label_matches": 15,
+        "answered_truth_True": 11,
+        "control_available_on_answered": 15,
+        "control_label_matches": 15,
+        "truth_False": 17,
+        "answered_truth_False": 4
+      },
+      "event/same_object/replace": {
+        "unanswerable": 34,
+        "truth_True": 17,
+        "answered": 23,
+        "label_matches": 23,
+        "answered_truth_True": 14,
+        "control_available_on_answered": 23,
+        "control_label_matches": 23,
+        "truth_False": 17,
+        "answered_truth_False": 9
+      },
+      "template/observed_order": {
+        "unanswerable": 10,
+        "truth_left": 5,
+        "truth_right": 5,
+        "answered": 6,
+        "label_matches": 6,
+        "answered_truth_left": 3,
+        "answered_truth_right": 3
+      },
+      "left_right/both_boxes_latest_fresh": {
+        "unanswerable": 6,
+        "truth_left": 3,
+        "truth_right": 3,
+        "answered": 2,
+        "label_matches": 2,
+        "answered_truth_left": 1,
+        "answered_truth_right": 1
+      },
+      "event/same_object/swap": {
+        "unanswerable": 38,
+        "truth_False": 19,
+        "truth_True": 19,
+        "answered": 17,
+        "label_matches": 0,
+        "answered_truth_True": 6,
+        "control_available_on_answered": 17,
+        "control_label_matches": 0,
+        "answered_truth_False": 11
+      },
+      "left_right/both_boxes_latest_stale": {
+        "unanswerable": 4,
+        "truth_left": 2,
+        "answered": 4,
+        "label_matches": 4,
+        "answered_truth_left": 2,
+        "truth_right": 2,
+        "answered_truth_right": 2
+      }
+    },
+    "latest-view": {
+      "all": {
+        "unanswerable": 1819,
+        "truth_right": 493,
+        "truth_left": 493,
+        "truth_last_seen": 285,
+        "truth_None": 256,
+        "truth_True": 149,
+        "truth_False": 143,
+        "answered": 8,
+        "label_matches": 8,
+        "answered_truth_left": 4,
+        "answered_truth_right": 4
+      },
+      "left_right": {
+        "unanswerable": 1242,
+        "truth_right": 493,
+        "truth_left": 493,
+        "truth_None": 256,
+        "answered": 8,
+        "label_matches": 8,
+        "answered_truth_left": 4,
+        "answered_truth_right": 4
+      },
+      "template/aux_order": {
+        "unanswerable": 756,
+        "truth_right": 314,
+        "truth_left": 314,
+        "truth_None": 128
+      },
+      "event/left_right/remove": {
+        "unanswerable": 210,
+        "truth_right": 41,
+        "truth_left": 41,
+        "truth_None": 128
+      },
+      "left_right/other_defined": {
+        "unanswerable": 976,
+        "truth_right": 488,
+        "truth_left": 488
+      },
+      "last_seen": {
+        "unanswerable": 285,
+        "truth_last_seen": 285
+      },
+      "template/last_sighting": {
+        "unanswerable": 285,
+        "truth_last_seen": 285
+      },
+      "event/last_seen/remove": {
+        "unanswerable": 33,
+        "truth_last_seen": 33
+      },
+      "last_seen/label_sighting_detected": {
+        "unanswerable": 276,
+        "truth_last_seen": 276
+      },
+      "template/pair_order": {
+        "unanswerable": 476,
+        "truth_None": 128,
+        "truth_left": 174,
+        "truth_right": 174
+      },
+      "left_right/undefined": {
+        "unanswerable": 256,
+        "truth_None": 256
+      },
+      "event/left_right/miss": {
+        "unanswerable": 138,
+        "truth_right": 69,
+        "truth_left": 69
+      },
+      "event/last_seen/miss": {
+        "unanswerable": 33,
+        "truth_last_seen": 33
+      },
+      "event/last_seen/add": {
+        "unanswerable": 41,
+        "truth_last_seen": 41
+      },
+      "event/left_right/add": {
+        "unanswerable": 194,
+        "truth_left": 97,
+        "truth_right": 97,
+        "answered": 4,
+        "label_matches": 4,
+        "answered_truth_left": 2,
+        "answered_truth_right": 2
+      },
+      "same_object": {
+        "unanswerable": 292,
+        "truth_True": 149,
+        "truth_False": 143
+      },
+      "template/cross_visit_identity": {
+        "unanswerable": 292,
+        "truth_True": 149,
+        "truth_False": 143
+      },
+      "event/same_object/add": {
+        "unanswerable": 52,
+        "truth_True": 29,
+        "truth_False": 23
+      },
+      "event/left_right/stay": {
+        "unanswerable": 154,
+        "truth_left": 77,
+        "truth_right": 77
+      },
+      "event/same_object/stay": {
+        "unanswerable": 40,
+        "truth_True": 20,
+        "truth_False": 20
+      },
+      "event/last_seen/stay": {
+        "unanswerable": 33,
+        "truth_last_seen": 33
+      },
+      "event/left_right/occlude": {
+        "unanswerable": 104,
+        "truth_left": 52,
+        "truth_right": 52
+      },
+      "event/same_object/occlude": {
+        "unanswerable": 18,
+        "truth_False": 9,
+        "truth_True": 9
+      },
+      "last_seen/label_sighting_missed": {
+        "unanswerable": 9,
+        "truth_last_seen": 9
+      },
+      "event/left_right/move": {
+        "unanswerable": 134,
+        "truth_right": 67,
+        "truth_left": 67,
+        "answered": 2,
+        "label_matches": 2,
+        "answered_truth_left": 1,
+        "answered_truth_right": 1
+      },
+      "event/same_object/move": {
+        "unanswerable": 46,
+        "truth_True": 23,
+        "truth_False": 23
+      },
+      "event/last_seen/replace": {
+        "unanswerable": 69,
+        "truth_last_seen": 69
+      },
+      "event/left_right/replace": {
+        "unanswerable": 166,
+        "truth_None": 128,
+        "truth_right": 19,
+        "truth_left": 19
+      },
+      "last_seen/label_is_query_frame": {
+        "unanswerable": 16,
+        "truth_last_seen": 16
+      },
+      "event/same_object/remove": {
+        "unanswerable": 30,
+        "truth_False": 15,
+        "truth_True": 15
+      },
+      "event/last_seen/occlude": {
+        "unanswerable": 21,
+        "truth_last_seen": 21
+      },
+      "event/left_right/swap": {
+        "unanswerable": 142,
+        "truth_right": 71,
+        "truth_left": 71,
+        "answered": 2,
+        "label_matches": 2,
+        "answered_truth_right": 1,
+        "answered_truth_left": 1
+      },
+      "event/last_seen/move": {
+        "unanswerable": 27,
+        "truth_last_seen": 27
+      },
+      "event/last_seen/swap": {
+        "unanswerable": 28,
+        "truth_last_seen": 28
+      },
+      "event/same_object/miss": {
+        "unanswerable": 34,
+        "truth_True": 17,
+        "truth_False": 17
+      },
+      "event/same_object/replace": {
+        "unanswerable": 34,
+        "truth_True": 17,
+        "truth_False": 17
+      },
+      "template/observed_order": {
+        "unanswerable": 10,
+        "truth_left": 5,
+        "truth_right": 5,
+        "answered": 8,
+        "label_matches": 8,
+        "answered_truth_left": 4,
+        "answered_truth_right": 4
+      },
+      "left_right/both_boxes_latest_fresh": {
+        "unanswerable": 6,
+        "truth_left": 3,
+        "truth_right": 3,
+        "answered": 4,
+        "label_matches": 4,
+        "answered_truth_left": 2,
+        "answered_truth_right": 2
+      },
+      "event/same_object/swap": {
+        "unanswerable": 38,
+        "truth_False": 19,
+        "truth_True": 19
+      },
+      "left_right/both_boxes_latest_stale": {
+        "unanswerable": 4,
+        "truth_left": 2,
+        "answered": 4,
+        "label_matches": 4,
+        "answered_truth_left": 2,
+        "truth_right": 2,
+        "answered_truth_right": 2
+      }
+    },
+    "last-sighting": {
+      "all": {
+        "unanswerable": 1819,
+        "truth_right": 493,
+        "truth_left": 493,
+        "answered": 1429,
+        "label_matches": 1067,
+        "answered_truth_left": 377,
+        "truth_last_seen": 285,
+        "truth_None": 256,
+        "answered_truth_right": 377,
+        "truth_True": 149,
+        "answered_truth_True": 143,
+        "control_available_on_answered": 279,
+        "control_label_matches": 219,
+        "truth_False": 143,
+        "answered_truth_False": 136
+      },
+      "left_right": {
+        "unanswerable": 1242,
+        "truth_right": 493,
+        "truth_left": 493,
+        "answered": 868,
+        "label_matches": 702,
+        "answered_truth_left": 377,
+        "truth_None": 256,
+        "answered_truth_right": 377
+      },
+      "template/aux_order": {
+        "unanswerable": 756,
+        "truth_right": 314,
+        "truth_left": 314,
+        "answered": 546,
+        "label_matches": 450,
+        "answered_truth_left": 225,
+        "answered_truth_right": 225,
+        "truth_None": 128
+      },
+      "event/left_right/remove": {
+        "unanswerable": 210,
+        "truth_right": 41,
+        "truth_left": 41,
+        "answered": 74,
+        "label_matches": 56,
+        "answered_truth_left": 28,
+        "truth_None": 128,
+        "answered_truth_right": 28
+      },
+      "left_right/other_defined": {
+        "unanswerable": 976,
+        "truth_right": 488,
+        "truth_left": 488,
+        "answered": 748,
+        "label_matches": 696,
+        "answered_truth_left": 374,
+        "answered_truth_right": 374
+      },
+      "last_seen": {
+        "unanswerable": 285,
+        "truth_last_seen": 285,
+        "answered": 282,
+        "label_matches": 138
+      },
+      "template/last_sighting": {
+        "unanswerable": 285,
+        "truth_last_seen": 285,
+        "answered": 282,
+        "label_matches": 138
+      },
+      "event/last_seen/remove": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 33,
+        "label_matches": 27
+      },
+      "last_seen/label_sighting_detected": {
+        "unanswerable": 276,
+        "truth_last_seen": 276,
+        "answered": 273,
+        "label_matches": 138
+      },
+      "template/pair_order": {
+        "unanswerable": 476,
+        "truth_None": 128,
+        "truth_left": 174,
+        "answered": 316,
+        "label_matches": 246,
+        "answered_truth_left": 149,
+        "truth_right": 174,
+        "answered_truth_right": 149
+      },
+      "left_right/undefined": {
+        "unanswerable": 256,
+        "truth_None": 256,
+        "answered": 114,
+        "label_matches": 0
+      },
+      "event/left_right/miss": {
+        "unanswerable": 138,
+        "truth_right": 69,
+        "answered": 98,
+        "label_matches": 98,
+        "answered_truth_right": 49,
+        "truth_left": 69,
+        "answered_truth_left": 49
+      },
+      "event/last_seen/miss": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 33,
+        "label_matches": 18
+      },
+      "event/last_seen/add": {
+        "unanswerable": 41,
+        "truth_last_seen": 41,
+        "answered": 38,
+        "label_matches": 25
+      },
+      "event/left_right/add": {
+        "unanswerable": 194,
+        "truth_left": 97,
+        "answered": 144,
+        "label_matches": 144,
+        "answered_truth_left": 72,
+        "truth_right": 97,
+        "answered_truth_right": 72
+      },
+      "same_object": {
+        "unanswerable": 292,
+        "truth_True": 149,
+        "answered": 279,
+        "label_matches": 227,
+        "answered_truth_True": 143,
+        "control_available_on_answered": 279,
+        "control_label_matches": 219,
+        "truth_False": 143,
+        "answered_truth_False": 136
+      },
+      "template/cross_visit_identity": {
+        "unanswerable": 292,
+        "truth_True": 149,
+        "answered": 279,
+        "label_matches": 227,
+        "answered_truth_True": 143,
+        "control_available_on_answered": 279,
+        "control_label_matches": 219,
+        "truth_False": 143,
+        "answered_truth_False": 136
+      },
+      "event/same_object/add": {
+        "unanswerable": 52,
+        "truth_True": 29,
+        "answered": 39,
+        "label_matches": 37,
+        "answered_truth_True": 23,
+        "control_available_on_answered": 39,
+        "control_label_matches": 34,
+        "truth_False": 23,
+        "answered_truth_False": 16
+      },
+      "event/left_right/stay": {
+        "unanswerable": 154,
+        "truth_left": 77,
+        "answered": 122,
+        "label_matches": 122,
+        "answered_truth_left": 61,
+        "truth_right": 77,
+        "answered_truth_right": 61
+      },
+      "event/same_object/stay": {
+        "unanswerable": 40,
+        "truth_True": 20,
+        "answered": 40,
+        "label_matches": 40,
+        "answered_truth_True": 20,
+        "control_available_on_answered": 40,
+        "control_label_matches": 40,
+        "truth_False": 20,
+        "answered_truth_False": 20
+      },
+      "event/last_seen/stay": {
+        "unanswerable": 33,
+        "truth_last_seen": 33,
+        "answered": 33,
+        "label_matches": 23
+      },
+      "event/left_right/occlude": {
+        "unanswerable": 104,
+        "truth_left": 52,
+        "answered": 86,
+        "label_matches": 86,
+        "answered_truth_left": 43,
+        "truth_right": 52,
+        "answered_truth_right": 43
+      },
+      "event/same_object/occlude": {
+        "unanswerable": 18,
+        "truth_False": 9,
+        "answered": 18,
+        "label_matches": 18,
+        "answered_truth_False": 9,
+        "control_available_on_answered": 18,
+        "control_label_matches": 18,
+        "truth_True": 9,
+        "answered_truth_True": 9
+      },
+      "last_seen/label_sighting_missed": {
+        "unanswerable": 9,
+        "truth_last_seen": 9,
+        "answered": 9,
+        "label_matches": 0
+      },
+      "event/left_right/move": {
+        "unanswerable": 134,
+        "truth_right": 67,
+        "truth_left": 67,
+        "answered": 90,
+        "label_matches": 90,
+        "answered_truth_left": 45,
+        "answered_truth_right": 45
+      },
+      "event/same_object/move": {
+        "unanswerable": 46,
+        "truth_True": 23,
+        "answered": 46,
+        "label_matches": 43,
+        "answered_truth_True": 23,
+        "control_available_on_answered": 46,
+        "control_label_matches": 29,
+        "truth_False": 23,
+        "answered_truth_False": 23
+      },
+      "event/last_seen/replace": {
+        "unanswerable": 69,
+        "truth_last_seen": 69,
+        "answered": 69,
+        "label_matches": 8
+      },
+      "event/left_right/replace": {
+        "unanswerable": 166,
+        "truth_None": 128,
+        "answered": 130,
+        "label_matches": 34,
+        "truth_right": 19,
+        "answered_truth_right": 17,
+        "truth_left": 19,
+        "answered_truth_left": 17
+      },
+      "last_seen/label_is_query_frame": {
+        "unanswerable": 16,
+        "truth_last_seen": 16,
+        "answered": 16,
+        "label_matches": 3
+      },
+      "event/same_object/remove": {
+        "unanswerable": 30,
+        "truth_False": 15,
+        "answered": 30,
+        "label_matches": 27,
+        "answered_truth_False": 15,
+        "control_available_on_answered": 30,
+        "control_label_matches": 30,
+        "truth_True": 15,
+        "answered_truth_True": 15
+      },
+      "event/last_seen/occlude": {
+        "unanswerable": 21,
+        "truth_last_seen": 21,
+        "answered": 21,
+        "label_matches": 9
+      },
+      "event/left_right/swap": {
+        "unanswerable": 142,
+        "truth_right": 71,
+        "truth_left": 71,
+        "answered": 124,
+        "label_matches": 72,
+        "answered_truth_left": 62,
+        "answered_truth_right": 62
+      },
+      "event/last_seen/move": {
+        "unanswerable": 27,
+        "truth_last_seen": 27,
+        "answered": 27,
+        "label_matches": 20
+      },
+      "event/last_seen/swap": {
+        "unanswerable": 28,
+        "truth_last_seen": 28,
+        "answered": 28,
+        "label_matches": 8
+      },
+      "event/same_object/miss": {
+        "unanswerable": 34,
+        "truth_True": 17,
+        "answered": 34,
+        "label_matches": 30,
+        "answered_truth_True": 17,
+        "control_available_on_answered": 34,
+        "control_label_matches": 34,
+        "truth_False": 17,
+        "answered_truth_False": 17
+      },
+      "event/same_object/replace": {
+        "unanswerable": 34,
+        "truth_True": 17,
+        "answered": 34,
+        "label_matches": 32,
+        "answered_truth_True": 17,
+        "control_available_on_answered": 34,
+        "control_label_matches": 34,
+        "truth_False": 17,
+        "answered_truth_False": 17
+      },
+      "template/observed_order": {
+        "unanswerable": 10,
+        "truth_left": 5,
+        "truth_right": 5,
+        "answered": 6,
+        "label_matches": 6,
+        "answered_truth_left": 3,
+        "answered_truth_right": 3
+      },
+      "left_right/both_boxes_latest_fresh": {
+        "unanswerable": 6,
+        "truth_left": 3,
+        "truth_right": 3,
+        "answered": 2,
+        "label_matches": 2,
+        "answered_truth_left": 1,
+        "answered_truth_right": 1
+      },
+      "event/same_object/swap": {
+        "unanswerable": 38,
+        "truth_False": 19,
+        "answered": 38,
+        "label_matches": 0,
+        "answered_truth_False": 19,
+        "control_available_on_answered": 38,
+        "control_label_matches": 0,
+        "truth_True": 19,
+        "answered_truth_True": 19
+      },
+      "left_right/both_boxes_latest_stale": {
+        "unanswerable": 4,
+        "truth_left": 2,
+        "answered": 4,
+        "label_matches": 4,
+        "answered_truth_left": 2,
+        "truth_right": 2,
+        "answered_truth_right": 2
+      }
+    }
+  }
+}
